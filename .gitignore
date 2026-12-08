@@ -1,0 +1,28 @@
+# Konfigurasi rahasia
+.env
+.env.*
+!.env.example
+/config/database.local.php
+
+# File upload pelanggan dan petugas
+/storage/bukti_pembayaran/*
+/storage/bukti_pemeriksaan/*
+/storage/bukti_laporan/*
+
+# Pertahankan struktur folder
+!.gitkeep
+
+# Backup database
+*.sql
+!/database/schema.sql
+!/database/seed.sql
+
+# File log
+*.log
+
+# Konfigurasi editor
+.vscode/
+
+# File sistem operasi
+.DS_Store
+Thumbs.db
