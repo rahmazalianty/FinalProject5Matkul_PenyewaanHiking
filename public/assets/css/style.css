@@ -1,0 +1,141 @@
+/* ======================================
+   HIKING RENTAL - CUSTOM STYLESHEET
+====================================== */
+
+/* Color Palette */
+:root {
+    --primary-color: #234D35;
+    --secondary-color: #3F7250;
+    --accent-color: #D9A441;
+    --background-color: #F6F5EF;
+    --text-color: #242924;
+}
+
+/* General Styling */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: var(--text-color);
+    background-color: #ffffff;
+    line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+}
+
+.navbar .nav-link {
+    transition: color 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+    color: var(--accent-color);
+}
+
+/* Section */
+section {
+    scroll-margin-top: 20px;
+}
+
+section h2 {
+    letter-spacing: -0.5px;
+}
+
+/* Category and Equipment Cards */
+#kategori .card,
+#katalog .card {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+#kategori .card:hover,
+#katalog .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 28px
+        rgba(35, 77, 53, 0.15) !important;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 8px;
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.btn:not(:disabled):hover {
+    transform: translateY(-2px);
+}
+
+.btn:disabled {
+    cursor: not-allowed;
+}
+
+/* Footer */
+footer a {
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: var(--accent-color) !important;
+}
+
+/* Text Selection */
+::selection {
+    background-color: var(--accent-color);
+    color: var(--text-color);
+}
+
+/* Responsive Styling */
+@media (max-width: 767.98px) {
+
+    .display-4 {
+        font-size: 2.2rem;
+    }
+
+    .lead {
+        font-size: 1rem;
+    }
+
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+
+    section h2 {
+        font-size: 1.8rem;
+    }
+
+    footer {
+        text-align: center;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .card,
+    .btn,
+    .nav-link,
+    footer a {
+        transition: none !important;
+    }
+
+    #kategori .card:hover,
+    #katalog .card:hover,
+    .btn:not(:disabled):hover {
+        transform: none;
+    }
+}
