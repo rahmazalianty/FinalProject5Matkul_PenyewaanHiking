@@ -26,3 +26,6 @@
 # File sistem operasi
 .DS_Store
 Thumbs.db
+
+# Local testing accounts
+/scripts/create_test_staff.php
