@@ -20,7 +20,7 @@ $menus = [
         [
             'label' => 'Pengelolaan Pengguna',
             'icon' => 'bi-people',
-            'page' => null
+            'page' => 'pengguna'
         ],
         [
             'label' => 'Kategori',
