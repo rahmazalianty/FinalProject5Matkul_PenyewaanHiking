@@ -13,7 +13,7 @@ require_once __DIR__ . '/../app/Models/Pengguna.php';
 
 require_once __DIR__ . '/../app/Controllers/HomeController.php';
 require_once __DIR__ . '/../app/Controllers/AuthController.php';
-
+require_once __DIR__ . '/../app/Controllers/DashboardController.php';
 require_once __DIR__ . '/../app/Middleware/AuthMiddleware.php';
 
 try {
@@ -34,6 +34,9 @@ try {
     );
 
     $authController = new AuthController(
+        $connection
+    );
+    $dashboardController = new DashboardController(
         $connection
     );
 
@@ -131,11 +134,9 @@ try {
         // Dashboard Admin
         case 'admin-dashboard':
 
-            AuthMiddleware::requireRole([
-                'Admin'
-            ]);
+            AuthMiddleware::requireRole(['Admin']);
 
-            tampilkanDashboardSementara();
+            $dashboardController->admin();
 
             break;
 
@@ -146,7 +147,7 @@ try {
                 'Petugas Administrasi'
             ]);
 
-            tampilkanDashboardSementara();
+            $dashboardController->administrasi();
 
             break;
 
@@ -157,18 +158,16 @@ try {
                 'Petugas Gudang'
             ]);
 
-            tampilkanDashboardSementara();
+            $dashboardController->gudang();
 
             break;
 
         // Dashboard Pelanggan
         case 'pelanggan-dashboard':
 
-            AuthMiddleware::requireRole([
-                'Pelanggan'
-            ]);
+            AuthMiddleware::requireRole(['Pelanggan']);
 
-            tampilkanDashboardSementara();
+            $dashboardController->pelanggan();
 
             break;
 
@@ -204,48 +203,4 @@ try {
 }
 
 // Fungsi dashboard sementara
-function tampilkanDashboardSementara(): void
-{
-    $user = Session::user();
 
-    $nama = htmlspecialchars(
-        $user['nama_lengkap'],
-        ENT_QUOTES,
-        'UTF-8'
-    );
-
-    $peran = htmlspecialchars(
-        $user['nama_peran'],
-        ENT_QUOTES,
-        'UTF-8'
-    );
-
-    $token = htmlspecialchars(
-        Session::csrfToken(),
-        ENT_QUOTES,
-        'UTF-8'
-    );
-
-    echo "<h1>Selamat datang, {$nama}!</h1>";
-
-    echo "<p>Hak akses: {$peran}</p>";
-
-    echo '<a href="index.php">
-            Kembali ke Beranda
-          </a>';
-
-    echo '<br><br>';
-
-    echo '<form method="POST"
-                action="index.php?page=logout">';
-
-    echo '<input type="hidden"
-                 name="csrf_token"
-                 value="' . $token . '">';
-
-    echo '<button type="submit">
-            Keluar
-          </button>';
-
-    echo '</form>';
-}

@@ -1,0 +1,520 @@
+/* ==========================================
+   DASHBOARD HIKING RENTAL
+   ========================================== */
+
+/* Variabel warna dan ukuran */
+:root {
+    --primary-color: #234D35;
+    --secondary-color: #3F7250;
+    --accent-color: #D9A441;
+    --background-color: #F6F5EF;
+    --text-color: #242924;
+    --muted-color: #6C757D;
+
+    --sidebar-width: 260px;
+    --topbar-height: 76px;
+}
+
+/* Pengaturan dasar */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+/* ==========================================
+   DASHBOARD WRAPPER
+   ========================================== */
+
+.dashboard-wrapper {
+    min-height: 100vh;
+}
+
+/* ==========================================
+   SIDEBAR
+   ========================================== */
+
+.dashboard-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: var(--sidebar-width);
+
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+
+    overflow-y: auto;
+    z-index: 1050;
+
+    transition: transform 0.3s ease;
+}
+
+.sidebar-brand {
+    padding: 25px 20px;
+
+    font-size: 21px;
+    font-weight: 700;
+
+    border-bottom: 1px solid
+        rgba(255, 255, 255, 0.15);
+}
+
+.sidebar-brand i {
+    color: var(--accent-color);
+}
+
+.sidebar-role {
+    padding: 18px 20px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: var(--accent-color);
+}
+
+.sidebar-navigation {
+    padding: 5px 12px 25px;
+}
+
+.sidebar-label {
+    padding: 12px 10px;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    color: rgba(255, 255, 255, 0.65);
+}
+
+/* Menu sidebar */
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 5px;
+
+    border-radius: 8px;
+    border: none;
+
+    background-color: transparent;
+    color: rgba(255, 255, 255, 0.9);
+
+    font-size: 14px;
+    text-decoration: none;
+    text-align: left;
+
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.sidebar-link i {
+    width: 22px;
+
+    font-size: 18px;
+    text-align: center;
+}
+
+.sidebar-link span {
+    flex: 1;
+}
+
+.sidebar-link:not(.disabled):hover {
+    background-color: var(--secondary-color);
+    color: #FFFFFF;
+}
+
+/* Menu yang sedang aktif */
+.sidebar-link.active {
+    background-color: var(--secondary-color);
+    color: #FFFFFF;
+
+    font-weight: 600;
+    border-left: 3px solid var(--accent-color);
+}
+
+/* Menu yang belum tersedia */
+.sidebar-link.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Tombol logout */
+.sidebar-logout {
+    cursor: pointer;
+}
+
+.sidebar-logout:hover {
+    background-color: rgba(220, 53, 69, 0.25);
+    color: #FFFFFF;
+}
+
+.sidebar-link:focus-visible,
+.sidebar-brand a:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* ==========================================
+   AREA UTAMA DASHBOARD
+   ========================================== */
+
+.dashboard-main {
+    min-height: 100vh;
+    min-width: 0;
+
+    margin-left: var(--sidebar-width);
+
+    display: flex;
+    flex-direction: column;
+
+    transition: margin-left 0.3s ease;
+}
+
+/* ==========================================
+   TOPBAR
+   ========================================== */
+
+.dashboard-topbar {
+    position: sticky;
+    top: 0;
+
+    min-height: var(--topbar-height);
+    padding: 14px 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    background-color: #FFFFFF;
+
+    border-bottom: 1px solid #E5E7EB;
+
+    box-shadow: 0 2px 8px
+        rgba(0, 0, 0, 0.04);
+
+    z-index: 1020;
+}
+
+.dashboard-topbar h5 {
+    color: var(--primary-color);
+    overflow-wrap: anywhere;
+}
+
+.sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #E8EFE8;
+    color: var(--primary-color);
+}
+
+.sidebar-toggle:hover {
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+}
+
+/* Informasi pengguna */
+.dashboard-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.dashboard-user .fw-semibold {
+    overflow-wrap: anywhere;
+}
+
+.user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background-color: #E8EFE8;
+    color: var(--primary-color);
+
+    font-size: 22px;
+}
+
+/* ==========================================
+   KONTEN DASHBOARD
+   ========================================== */
+
+.dashboard-content {
+    flex: 1;
+    min-width: 0;
+
+    padding: 25px;
+}
+
+/* Judul konten */
+.content-title {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.content-subtitle {
+    color: var(--muted-color);
+    font-size: 14px;
+}
+
+/* ==========================================
+   KARTU STATISTIK
+   ========================================== */
+
+.stat-card {
+    height: 100%;
+
+    padding: 22px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #ECECEC;
+    border-radius: 14px;
+
+    box-shadow: 0 3px 12px
+        rgba(0, 0, 0, 0.04);
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 20px
+        rgba(0, 0, 0, 0.08);
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background-color: #E8EFE8;
+    color: var(--primary-color);
+
+    font-size: 24px;
+}
+
+.stat-label {
+    margin-bottom: 5px;
+
+    color: var(--muted-color);
+    font-size: 14px;
+}
+
+.stat-value {
+    margin-bottom: 0;
+
+    color: var(--primary-color);
+
+    font-size: 30px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   PANEL KONTEN
+   ========================================== */
+
+.dashboard-panel {
+    padding: 24px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #ECECEC;
+    border-radius: 14px;
+
+    box-shadow: 0 3px 12px
+        rgba(0, 0, 0, 0.04);
+}
+
+.dashboard-panel-title {
+    margin-bottom: 18px;
+
+    color: var(--primary-color);
+
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* ==========================================
+   FOOTER DASHBOARD
+   ========================================== */
+
+.dashboard-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    padding: 18px 25px;
+
+    background-color: #FFFFFF;
+
+    border-top: 1px solid #E5E7EB;
+
+    color: var(--muted-color);
+    font-size: 13px;
+}
+
+/* ==========================================
+   SIDEBAR COLLAPSED - DESKTOP
+   ========================================== */
+
+.dashboard-wrapper.sidebar-collapsed
+.dashboard-sidebar {
+    transform: translateX(-100%);
+    visibility: hidden;
+}
+
+.dashboard-wrapper.sidebar-collapsed
+.dashboard-main {
+    margin-left: 0;
+}
+
+/* Overlay untuk perangkat mobile */
+.sidebar-overlay {
+    display: none;
+}
+
+/* ==========================================
+   RESPONSIVE - TABLET DAN SMARTPHONE
+   ========================================== */
+
+@media (max-width: 991.98px) {
+
+    .dashboard-sidebar {
+        transform: translateX(-100%);
+        visibility: hidden;
+    }
+
+    .dashboard-sidebar.show {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .dashboard-main {
+        margin-left: 0;
+    }
+
+    .dashboard-wrapper.sidebar-collapsed
+    .dashboard-sidebar.show {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .sidebar-overlay.show {
+        display: block;
+
+        position: fixed;
+        inset: 0;
+
+        background-color: rgba(0, 0, 0, 0.45);
+
+        z-index: 1040;
+    }
+
+    .dashboard-topbar {
+        padding: 12px 18px;
+    }
+
+    .dashboard-content {
+        padding: 20px;
+    }
+}
+
+/* Smartphone */
+@media (max-width: 575.98px) {
+
+    .dashboard-sidebar {
+        width: min(260px, 85vw);
+    }
+
+    .dashboard-topbar {
+        min-height: 65px;
+        padding: 10px 12px;
+    }
+
+    .dashboard-topbar h5 {
+        font-size: 16px;
+    }
+
+    .dashboard-topbar small {
+        font-size: 11px;
+    }
+
+    .dashboard-content {
+        padding: 15px;
+    }
+
+    .dashboard-footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .stat-value {
+        font-size: 25px;
+    }
+
+    .dashboard-panel {
+        padding: 16px;
+    }
+
+    .user-avatar {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+    }
+}
+
+/* Aksesibilitas animasi */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .stat-card:hover {
+        transform: none;
+    }
+}
