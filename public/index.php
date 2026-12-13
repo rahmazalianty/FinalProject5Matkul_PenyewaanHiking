@@ -14,6 +14,7 @@ require_once __DIR__ . '/../app/Models/Pengguna.php';
 require_once __DIR__ . '/../app/Controllers/HomeController.php';
 require_once __DIR__ . '/../app/Controllers/AuthController.php';
 require_once __DIR__ . '/../app/Controllers/DashboardController.php';
+require_once __DIR__ . '/../app/Controllers/UserManagementController.php';
 require_once __DIR__ . '/../app/Middleware/AuthMiddleware.php';
 
 try {
@@ -37,6 +38,10 @@ try {
         $connection
     );
     $dashboardController = new DashboardController(
+        $connection
+    );
+
+    $userManagementController = new UserManagementController(
         $connection
     );
 
@@ -169,6 +174,42 @@ try {
 
             $dashboardController->pelanggan();
 
+            break;
+        
+        // Routing pengelolaan pengguna.
+        case 'pengguna':
+            AuthMiddleware::requireRole(['Admin']);
+            $userManagementController->index();
+            break;
+
+        case 'pengguna-create':
+            AuthMiddleware::requireRole(['Admin']);
+            $userManagementController->create();
+            break;
+
+        case 'pengguna-store':
+            AuthMiddleware::requireRole(['Admin']);
+            $userManagementController->store();
+            break;
+
+        case 'pengguna-detail':
+            AuthMiddleware::requireRole(['Admin']);
+            $userManagementController->detail();
+            break;
+
+        case 'pengguna-edit':
+            AuthMiddleware::requireRole(['Admin']);
+            $userManagementController->edit();
+            break;
+
+        case 'pengguna-update':
+            AuthMiddleware::requireRole(['Admin']);
+            $userManagementController->update();
+            break;
+
+        case 'pengguna-update-status':
+            AuthMiddleware::requireRole(['Admin']);
+            $userManagementController->updateStatus();
             break;
 
         // Proses logout
