@@ -92,7 +92,7 @@ $menus = [
         [
             'label' => 'Unit Inventaris',
             'icon' => 'bi-box-seam',
-            'page' => null
+            'page' => 'unit-inventaris'
         ],
         [
             'label' => 'Alokasi Unit',
