@@ -294,6 +294,21 @@
 
                         $ikon = $ikonKategori[$namaKategori]
                             ?? 'bi-box-seam';
+
+                        // Mengambil lokasi foto peralatan.
+                        $lokasiFoto = (string) (
+                            $item['lokasi_foto'] ?? ''
+                        );
+
+                        // Memastikan lokasi dan file foto valid.
+                        $fotoTersedia = preg_match(
+                            '/\Auploads\/peralatan\/[a-f0-9]{32}\.(jpg|png|webp)\z/',
+                            $lokasiFoto
+                        ) === 1
+                        && is_file(
+                            __DIR__ . '/../../public/'
+                            . $lokasiFoto
+                        );
                         ?>
 
                         <div class="col-12 col-md-6 col-lg-4">
@@ -302,19 +317,42 @@
                                         shadow-sm rounded-4
                                         overflow-hidden">
 
-                                <!-- Ilustrasi Peralatan -->
-                                <div class="d-flex
-                                            align-items-center
-                                            justify-content-center"
-                                     style="height: 220px;
-                                            background-color: #E8EFE8;">
+                                <!-- Foto atau Ilustrasi Peralatan -->
 
-                                    <i class="bi <?= $ikon; ?>"
-                                       style="font-size: 80px;
-                                              color: #3F7250;">
-                                    </i>
+                                <?php if ($fotoTersedia): ?>
 
-                                </div>
+                                    <img src="<?= htmlspecialchars(
+                                             $lokasiFoto,
+                                             ENT_QUOTES,
+                                             'UTF-8'
+                                         ); ?>"
+                                         alt="<?= htmlspecialchars(
+                                             $item['nama_peralatan'],
+                                             ENT_QUOTES,
+                                             'UTF-8'
+                                         ); ?>"
+                                         class="card-img-top"
+                                         style="height: 220px;
+                                                object-fit: contain;
+                                                background-color: #E8EFE8;"
+                                         loading="lazy">
+
+                                <?php else: ?>
+
+                                    <div class="d-flex
+                                                align-items-center
+                                                justify-content-center"
+                                         style="height: 220px;
+                                                background-color: #E8EFE8;">
+
+                                        <i class="bi <?= $ikon; ?>"
+                                           style="font-size: 80px;
+                                                  color: #3F7250;">
+                                        </i>
+
+                                    </div>
+
+                                <?php endif; ?>
 
                                 <div class="card-body p-4
                                             d-flex flex-column">

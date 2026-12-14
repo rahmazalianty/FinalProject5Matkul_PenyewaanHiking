@@ -25,12 +25,12 @@ $menus = [
         [
             'label' => 'Kategori',
             'icon' => 'bi-tags',
-            'page' => null
+            'page' => 'kategori'
         ],
         [
             'label' => 'Peralatan',
             'icon' => 'bi-backpack',
-            'page' => null
+            'page' => 'peralatan'
         ],
         [
             'label' => 'Verifikasi Laporan',
