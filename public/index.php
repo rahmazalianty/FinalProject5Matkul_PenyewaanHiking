@@ -17,6 +17,7 @@ require_once __DIR__ . '/../app/Controllers/DashboardController.php';
 require_once __DIR__ . '/../app/Controllers/UserManagementController.php';
 require_once __DIR__ . '/../app/Controllers/KategoriController.php';
 require_once __DIR__ . '/../app/Controllers/PeralatanController.php';
+require_once __DIR__ . '/../app/Controllers/UnitInventarisController.php';
 require_once __DIR__ . '/../app/Middleware/AuthMiddleware.php';
 
 try {
@@ -52,6 +53,10 @@ try {
     );
 
     $peralatanController = new PeralatanController(
+        $connection
+    );
+
+    $unitInventarisController = new UnitInventarisController(
         $connection
     );
 
@@ -311,6 +316,51 @@ try {
         case 'peralatan-delete':
             AuthMiddleware::requireRole(['Admin']);
             $peralatanController->delete();
+            break;
+        
+        /*
+        |--------------------------------------------------------------------------
+        | PENGELOLAAN UNIT INVENTARIS
+        |--------------------------------------------------------------------------
+        */
+        case 'unit-inventaris':
+            AuthMiddleware::requireRole(['Petugas Gudang']);
+            $unitInventarisController->index();
+            break;
+
+        case 'unit-inventaris-create':
+            AuthMiddleware::requireRole(['Petugas Gudang']);
+            $unitInventarisController->create();
+            break;
+
+        case 'unit-inventaris-store':
+            AuthMiddleware::requireRole(['Petugas Gudang']);
+            $unitInventarisController->store();
+            break;
+
+        case 'unit-inventaris-detail':
+            AuthMiddleware::requireRole(['Petugas Gudang']);
+            $unitInventarisController->detail();
+            break;
+
+        case 'unit-inventaris-edit':
+            AuthMiddleware::requireRole(['Petugas Gudang']);
+            $unitInventarisController->edit();
+            break;
+
+        case 'unit-inventaris-update':
+            AuthMiddleware::requireRole(['Petugas Gudang']);
+            $unitInventarisController->update();
+            break;
+
+        case 'unit-inventaris-update-kondisi-status':
+            AuthMiddleware::requireRole(['Petugas Gudang']);
+            $unitInventarisController->updateKondisiStatus();
+            break;
+
+        case 'unit-inventaris-delete':
+            AuthMiddleware::requireRole(['Petugas Gudang']);
+            $unitInventarisController->delete();
             break;
 
         // Proses logout
