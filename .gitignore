@@ -29,3 +29,8 @@ Thumbs.db
 
 # Local testing accounts
 /scripts/create_test_staff.php
+
+# Uploaded equipment photos
+/public/uploads/peralatan/*
+!/public/uploads/peralatan/.gitkeep
+!/public/uploads/peralatan/.htaccess

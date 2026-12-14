@@ -15,6 +15,8 @@ require_once __DIR__ . '/../app/Controllers/HomeController.php';
 require_once __DIR__ . '/../app/Controllers/AuthController.php';
 require_once __DIR__ . '/../app/Controllers/DashboardController.php';
 require_once __DIR__ . '/../app/Controllers/UserManagementController.php';
+require_once __DIR__ . '/../app/Controllers/KategoriController.php';
+require_once __DIR__ . '/../app/Controllers/PeralatanController.php';
 require_once __DIR__ . '/../app/Middleware/AuthMiddleware.php';
 
 try {
@@ -42,6 +44,14 @@ try {
     );
 
     $userManagementController = new UserManagementController(
+        $connection
+    );
+
+    $kategoriController = new KategoriController(
+        $connection
+    );
+
+    $peralatanController = new PeralatanController(
         $connection
     );
 
@@ -211,6 +221,97 @@ try {
             AuthMiddleware::requireRole(['Admin']);
             $userManagementController->updateStatus();
             break;
+        
+        /*
+        |--------------------------------------------------------------------------
+        | PENGELOLAAN KATEGORI
+        |--------------------------------------------------------------------------
+        */
+
+        case 'kategori':
+            AuthMiddleware::requireRole(['Admin']);
+            $kategoriController->index();
+            break;
+
+        case 'kategori-create':
+            AuthMiddleware::requireRole(['Admin']);
+            $kategoriController->create();
+            break;
+
+        case 'kategori-store':
+            AuthMiddleware::requireRole(['Admin']);
+            $kategoriController->store();
+            break;
+
+        case 'kategori-detail':
+            AuthMiddleware::requireRole(['Admin']);
+            $kategoriController->detail();
+            break;
+
+        case 'kategori-edit':
+            AuthMiddleware::requireRole(['Admin']);
+            $kategoriController->edit();
+            break;
+
+        case 'kategori-update':
+            AuthMiddleware::requireRole(['Admin']);
+            $kategoriController->update();
+            break;
+
+        case 'kategori-update-status':
+            AuthMiddleware::requireRole(['Admin']);
+            $kategoriController->updateStatus();
+            break;
+
+        case 'kategori-delete':
+            AuthMiddleware::requireRole(['Admin']);
+            $kategoriController->delete();
+            break;
+
+        /*
+        |--------------------------------------------------------------------------
+        | PENGELOLAAN PERALATAN
+        |--------------------------------------------------------------------------
+        */
+        case 'peralatan':
+            AuthMiddleware::requireRole(['Admin']);
+            $peralatanController->index();
+            break;
+
+        case 'peralatan-create':
+            AuthMiddleware::requireRole(['Admin']);
+            $peralatanController->create();
+            break;
+
+        case 'peralatan-store':
+            AuthMiddleware::requireRole(['Admin']);
+            $peralatanController->store();
+            break;
+
+        case 'peralatan-detail':
+            AuthMiddleware::requireRole(['Admin']);
+            $peralatanController->detail();
+            break;
+
+        case 'peralatan-edit':
+            AuthMiddleware::requireRole(['Admin']);
+            $peralatanController->edit();
+            break;
+
+        case 'peralatan-update':
+            AuthMiddleware::requireRole(['Admin']);
+            $peralatanController->update();
+            break;
+
+        case 'peralatan-update-status':
+            AuthMiddleware::requireRole(['Admin']);
+            $peralatanController->updateStatus();
+            break;
+
+        case 'peralatan-delete':
+            AuthMiddleware::requireRole(['Admin']);
+            $peralatanController->delete();
+            break;
 
         // Proses logout
         case 'logout':
@@ -242,6 +343,3 @@ try {
     echo 'Terjadi kesalahan pada sistem. '
         . 'Silakan coba kembali nanti.';
 }
-
-// Fungsi dashboard sementara
-
