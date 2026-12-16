@@ -88,7 +88,7 @@ $currentUser = Session::user();
                 <li class="nav-item">
 
                     <a class="nav-link text-white"
-                       href="index.php#katalog">
+                       href="index.php?page=katalog">
 
                         Katalog
 
