@@ -18,6 +18,7 @@ require_once __DIR__ . '/../app/Controllers/UserManagementController.php';
 require_once __DIR__ . '/../app/Controllers/KategoriController.php';
 require_once __DIR__ . '/../app/Controllers/PeralatanController.php';
 require_once __DIR__ . '/../app/Controllers/UnitInventarisController.php';
+require_once __DIR__ . '/../app/Controllers/KatalogController.php';
 require_once __DIR__ . '/../app/Middleware/AuthMiddleware.php';
 
 try {
@@ -60,6 +61,10 @@ try {
         $connection
     );
 
+    $katalogController = new KatalogController(
+        $connection
+    );
+
     // Mengambil halaman dari URL
     $page = $_GET['page'] ?? 'home';
 
@@ -77,6 +82,20 @@ try {
 
             $homeController->index();
 
+            break;
+
+        // Halaman katalog publik
+        case 'katalog':
+
+            $katalogController->index();
+
+            break;
+
+        // Halaman detail dan pengecekan ketersediaan
+        case 'katalog-detail':
+
+            $katalogController->detail();
+            
             break;
 
         // Halaman login

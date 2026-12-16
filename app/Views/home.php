@@ -435,17 +435,12 @@
                                         </div>
 
                                         <!-- Tombol Penyewaan -->
-                                        <button type="button"
-                                                class="btn w-100
-                                                       text-white
-                                                       fw-semibold"
-                                                style="background-color: #234D35;"
-                                                disabled>
-
-                                            <i class="bi bi-calendar-check me-2"></i>
-                                            Sewa Sekarang
-
-                                        </button>
+                                        <a
+                                            href="index.php?page=katalog-detail&id=<?= (int) $item['id_peralatan'] ?>"
+                                            class="btn btn-outline-success w-100">
+                                            <i class="bi bi-eye me-1"></i>
+                                            Lihat Detail
+                                        </a>
 
                                     </div>
 
@@ -458,6 +453,18 @@
                     <?php endforeach; ?>
 
                 <?php endif; ?>
+
+            </div>
+            
+            <div class="text-center mt-4">
+
+                <a
+                    href="index.php?page=katalog"
+                    class="btn btn-success px-4"
+                >
+                    Lihat Semua Peralatan
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </a>
 
             </div>
 

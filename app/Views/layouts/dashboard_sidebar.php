@@ -133,7 +133,7 @@ $menus = [
         [
             'label' => 'Katalog Peralatan',
             'icon' => 'bi-backpack',
-            'page' => 'home#katalog'
+            'page' => 'katalog'
         ],
         [
             'label' => 'Pengajuan Penyewaan',
