@@ -66,7 +66,7 @@ $menus = [
         [
             'label' => 'Konfirmasi Penyewaan',
             'icon' => 'bi-clipboard-check',
-            'page' => null
+            'page' => 'konfirmasi-penyewaan'
         ],
         [
             'label' => 'Verifikasi Pembayaran',
@@ -138,7 +138,7 @@ $menus = [
         [
             'label' => 'Pengajuan Penyewaan',
             'icon' => 'bi-calendar-plus',
-            'page' => null
+            'page' => 'null'
         ],
         [
             'label' => 'Pembayaran',

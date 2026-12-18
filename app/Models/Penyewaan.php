@@ -361,4 +361,305 @@ class Penyewaan
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+        /**
+     * Mengambil daftar pengajuan penyewaan
+     * untuk Petugas Administrasi.
+     */
+    public function getDaftarPengajuan(
+        string $keyword = '',
+        ?string $status = null
+    ): array {
+        $sql = "SELECT
+                    p.id_penyewaan,
+                    p.kode_penyewaan,
+                    p.id_pelanggan,
+                    u.nama_lengkap AS nama_pelanggan,
+                    u.nomor_telepon AS telepon_pelanggan,
+                    p.tanggal_pengajuan,
+                    p.tanggal_mulai,
+                    p.tanggal_selesai,
+                    p.status_penyewaan,
+                    (
+                        DATEDIFF(
+                            p.tanggal_selesai,
+                            p.tanggal_mulai
+                        ) + 1
+                    ) AS durasi_hari,
+                    (
+                        SELECT COUNT(*)
+                        FROM detail_penyewaan dp
+                        WHERE dp.id_penyewaan = p.id_penyewaan
+                    ) AS total_jenis_peralatan,
+                    (
+                        SELECT COALESCE(
+                            SUM(dp.jumlah),
+                            0
+                        )
+                        FROM detail_penyewaan dp
+                        WHERE dp.id_penyewaan = p.id_penyewaan
+                    ) AS total_unit,
+                    (
+                        SELECT COALESCE(
+                            SUM(
+                                dp.jumlah
+                                * dp.harga_sewa_per_hari
+                                * (
+                                    DATEDIFF(
+                                        p.tanggal_selesai,
+                                        p.tanggal_mulai
+                                    ) + 1
+                                )
+                            ),
+                            0
+                        )
+                        FROM detail_penyewaan dp
+                        WHERE dp.id_penyewaan = p.id_penyewaan
+                    ) AS total_biaya_sewa
+                FROM penyewaan p
+                INNER JOIN pengguna u
+                    ON p.id_pelanggan = u.id_pengguna
+                WHERE 1 = 1";
+
+        $params = [];
+
+        // Pencarian berdasarkan kode dan nama pelanggan.
+        if ($keyword !== '') {
+            $sql .= " AND (
+                        p.kode_penyewaan LIKE :keyword_kode
+                        OR u.nama_lengkap LIKE :keyword_nama
+                    )";
+
+            $params['keyword_kode'] = '%' . $keyword . '%';
+
+            $params['keyword_nama'] = '%' . $keyword . '%';
+        }
+
+        // Filter status penyewaan.
+        if ($status !== null) {
+            $sql .= " AND p.status_penyewaan = :status";
+
+            $params['status'] = $status;
+        }
+
+        // Memprioritaskan pengajuan yang masih menunggu.
+        $sql .= " ORDER BY
+                    CASE
+                        WHEN p.status_penyewaan = 'Menunggu'
+                        THEN 0
+                        ELSE 1
+                    END ASC,
+                    p.tanggal_pengajuan DESC,
+                    p.id_penyewaan DESC";
+
+        $stmt = $this->connection->prepare($sql);
+
+        $stmt->execute($params);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+        /**
+     * Mengambil statistik pengajuan penyewaan
+     * berdasarkan status transaksi saat ini.
+     */
+    public function getStatistikPengajuan(): array
+    {
+        $sql = "SELECT
+                    COUNT(*) AS total_pengajuan,
+                    COALESCE(
+                        SUM(
+                            CASE
+                                WHEN status_penyewaan = 'Menunggu'
+                                THEN 1
+                                ELSE 0
+                            END
+                        ),
+                        0
+                    ) AS total_menunggu,
+                    COALESCE(
+                        SUM(
+                            CASE
+                                WHEN status_penyewaan = 'Dikonfirmasi'
+                                THEN 1
+                                ELSE 0
+                            END
+                        ),
+                        0
+                    ) AS total_dikonfirmasi,
+                    COALESCE(
+                        SUM(
+                            CASE
+                                WHEN status_penyewaan = 'Ditolak'
+                                THEN 1
+                                ELSE 0
+                            END
+                        ),
+                        0
+                    ) AS total_ditolak
+                FROM penyewaan";
+
+        $stmt = $this->connection->query($sql);
+
+        $statistik = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return [
+            'total_pengajuan' =>
+                (int) ($statistik['total_pengajuan'] ?? 0),
+
+            'total_menunggu' =>
+                (int) ($statistik['total_menunggu'] ?? 0),
+
+            'total_dikonfirmasi' =>
+                (int) ($statistik['total_dikonfirmasi'] ?? 0),
+
+            'total_ditolak' =>
+                (int) ($statistik['total_ditolak'] ?? 0)
+        ];
+    }
+        /**
+     * Mengunci data penyewaan selama
+     * transaksi konfirmasi berlangsung.
+     */
+    public function lockPenyewaan(
+        int $idPenyewaan
+    ): ?array {
+        // Penguncian hanya dilakukan dalam transaksi.
+        if (!$this->connection->inTransaction()) {
+            throw new LogicException(
+                'Penguncian penyewaan memerlukan transaksi database.'
+            );
+        }
+
+        $sql = "SELECT
+                    id_penyewaan,
+                    id_pelanggan,
+                    tanggal_mulai,
+                    tanggal_selesai,
+                    status_penyewaan
+                FROM penyewaan
+                WHERE id_penyewaan = :id_penyewaan
+                FOR UPDATE";
+
+        $stmt = $this->connection->prepare($sql);
+
+        $stmt->bindValue(
+            ':id_penyewaan',
+            $idPenyewaan,
+            PDO::PARAM_INT
+        );
+
+        $stmt->execute();
+
+        $penyewaan = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $penyewaan !== false
+            ? $penyewaan
+            : null;
+    }
+        /**
+     * Mengonfirmasi pengajuan penyewaan
+     * yang masih berstatus Menunggu.
+     */
+    public function konfirmasiPengajuan(
+        int $idPenyewaan,
+        int $idPetugas
+    ): bool {
+        // Memastikan proses dilakukan dalam transaksi.
+        if (!$this->connection->inTransaction()) {
+            throw new LogicException(
+                'Konfirmasi penyewaan memerlukan transaksi database.'
+            );
+        }
+
+        $sql = "UPDATE penyewaan
+                SET
+                    status_penyewaan = 'Dikonfirmasi',
+                    id_petugas_konfirmasi = :id_petugas,
+                    tanggal_konfirmasi = CURRENT_TIMESTAMP
+                WHERE id_penyewaan = :id_penyewaan
+                    AND status_penyewaan = 'Menunggu'";
+
+        $stmt = $this->connection->prepare($sql);
+
+        $stmt->bindValue(
+            ':id_petugas',
+            $idPetugas,
+            PDO::PARAM_INT
+        );
+
+        $stmt->bindValue(
+            ':id_penyewaan',
+            $idPenyewaan,
+            PDO::PARAM_INT
+        );
+
+        $stmt->execute();
+
+        return $stmt->rowCount() === 1;
+    }
+        /**
+     * Menolak pengajuan penyewaan
+     * yang masih berstatus Menunggu.
+     */
+    public function tolakPengajuan(
+        int $idPenyewaan
+    ): bool {
+        // Memastikan proses dilakukan dalam transaksi.
+        if (!$this->connection->inTransaction()) {
+            throw new LogicException(
+                'Penolakan penyewaan memerlukan transaksi database.'
+            );
+        }
+
+        $sql = "UPDATE penyewaan
+                SET
+                    status_penyewaan = 'Ditolak'
+                WHERE id_penyewaan = :id_penyewaan
+                    AND status_penyewaan = 'Menunggu'";
+
+        $stmt = $this->connection->prepare($sql);
+
+        $stmt->bindValue(
+            ':id_penyewaan',
+            $idPenyewaan,
+            PDO::PARAM_INT
+        );
+
+        $stmt->execute();
+
+        return $stmt->rowCount() === 1;
+    }
+        /**
+     * Mengunci dan mengambil detail penyewaan
+     * sebelum melakukan konfirmasi.
+     */
+    public function lockDetailPenyewaan(
+        int $idPenyewaan
+    ): array {
+        if (!$this->connection->inTransaction()) {
+            throw new LogicException(
+                'Penguncian detail memerlukan transaksi database.'
+            );
+        }
+
+        $sql = "SELECT
+                    id_detail_penyewaan,
+                    id_peralatan,
+                    jumlah
+                FROM detail_penyewaan
+                WHERE id_penyewaan = :id_penyewaan
+                ORDER BY id_peralatan ASC
+                FOR UPDATE";
+
+        $stmt = $this->connection->prepare($sql);
+
+        $stmt->bindValue(
+            ':id_penyewaan',
+            $idPenyewaan,
+            PDO::PARAM_INT
+        );
+
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

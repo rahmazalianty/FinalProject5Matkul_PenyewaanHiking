@@ -20,6 +20,7 @@ require_once __DIR__ . '/../app/Controllers/PeralatanController.php';
 require_once __DIR__ . '/../app/Controllers/UnitInventarisController.php';
 require_once __DIR__ . '/../app/Controllers/KatalogController.php';
 require_once __DIR__ . '/../app/Controllers/PenyewaanController.php';
+require_once __DIR__ . '/../app/Controllers/KonfirmasiPenyewaanController.php';
 require_once __DIR__ . '/../app/Middleware/AuthMiddleware.php';
 
 try {
@@ -70,6 +71,11 @@ try {
         $connection
     );
 
+    $konfirmasiPenyewaanController =
+        new KonfirmasiPenyewaanController(
+            $connection
+    );
+
     // Mengambil halaman dari URL
     $page = $_GET['page'] ?? 'home';
 
@@ -100,7 +106,7 @@ try {
         case 'katalog-detail':
 
             $katalogController->detail();
-            
+
             break;
 
         // Halaman login
@@ -237,7 +243,7 @@ try {
             $dashboardController->pelanggan();
 
             break;
-        
+
         // Routing pengelolaan pengguna.
         case 'pengguna':
             AuthMiddleware::requireRole(['Admin']);
@@ -273,7 +279,7 @@ try {
             AuthMiddleware::requireRole(['Admin']);
             $userManagementController->updateStatus();
             break;
-        
+
         /*
         |--------------------------------------------------------------------------
         | PENGELOLAAN KATEGORI
@@ -364,7 +370,7 @@ try {
             AuthMiddleware::requireRole(['Admin']);
             $peralatanController->delete();
             break;
-        
+
         /*
         |--------------------------------------------------------------------------
         | PENGELOLAAN UNIT INVENTARIS
@@ -470,7 +476,39 @@ try {
         case 'penyewaan-detail':
             AuthMiddleware::requireRole(['Pelanggan']);
             $penyewaanController->detail();
-            break;    
+            break;
+        /*
+        |--------------------------------------------------------------------------
+        | KONFIRMASI PENYEWAAN
+        |--------------------------------------------------------------------------
+        */
+        case 'konfirmasi-penyewaan':
+            AuthMiddleware::requireRole([
+                'Petugas Administrasi'
+            ]);
+            $konfirmasiPenyewaanController->index();
+            break;
+
+        case 'konfirmasi-penyewaan-detail':
+            AuthMiddleware::requireRole([
+                'Petugas Administrasi'
+            ]);
+            $konfirmasiPenyewaanController->detail();
+            break;
+
+        case 'konfirmasi-penyewaan-konfirmasi':
+            AuthMiddleware::requireRole([
+                'Petugas Administrasi'
+            ]);
+            $konfirmasiPenyewaanController->konfirmasi();
+            break;
+
+        case 'konfirmasi-penyewaan-tolak':
+            AuthMiddleware::requireRole([
+                'Petugas Administrasi'
+            ]);
+            $konfirmasiPenyewaanController->tolak();
+            break;
 
         // Proses logout
         case 'logout':
