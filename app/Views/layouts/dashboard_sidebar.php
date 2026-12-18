@@ -148,7 +148,7 @@ $menus = [
         [
             'label' => 'Riwayat Penyewaan',
             'icon' => 'bi-clock-history',
-            'page' => null
+            'page' => 'penyewaan'
         ],
         [
             'label' => 'Informasi Denda',

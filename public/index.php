@@ -19,6 +19,7 @@ require_once __DIR__ . '/../app/Controllers/KategoriController.php';
 require_once __DIR__ . '/../app/Controllers/PeralatanController.php';
 require_once __DIR__ . '/../app/Controllers/UnitInventarisController.php';
 require_once __DIR__ . '/../app/Controllers/KatalogController.php';
+require_once __DIR__ . '/../app/Controllers/PenyewaanController.php';
 require_once __DIR__ . '/../app/Middleware/AuthMiddleware.php';
 
 try {
@@ -62,6 +63,10 @@ try {
     );
 
     $katalogController = new KatalogController(
+        $connection
+    );
+
+    $penyewaanController = new PenyewaanController(
         $connection
     );
 
@@ -155,6 +160,29 @@ try {
             ];
 
             $role = $user['nama_peran'] ?? '';
+                        // Melanjutkan pengajuan setelah pelanggan login.
+            if (isset($_SESSION['pengajuan_setelah_login'])) {
+
+                $pilihan = $_SESSION['pengajuan_setelah_login'];
+
+                unset(
+                    $_SESSION['pengajuan_setelah_login']
+                );
+
+                if (
+                    $role === 'Pelanggan'
+                    && is_array($pilihan)
+                ) {
+                    $url = 'index.php?' . http_build_query(
+                        ['page' => 'penyewaan-create']
+                        + $pilihan
+                    );
+
+                    header('Location: ' . $url);
+
+                    exit;
+                }
+            }
 
             if (!isset($dashboardRoutes[$role])) {
 
@@ -381,6 +409,68 @@ try {
             AuthMiddleware::requireRole(['Petugas Gudang']);
             $unitInventarisController->delete();
             break;
+
+                /*
+        |--------------------------------------------------------------------------
+        | PENYEWAAN PELANGGAN
+        |--------------------------------------------------------------------------
+        */
+
+        case 'penyewaan':
+            AuthMiddleware::requireRole(['Pelanggan']);
+            $penyewaanController->index();
+            break;
+
+                case 'penyewaan-create':
+
+            // Menyimpan pilihan pengunjung sebelum login.
+            if (!Session::isLoggedIn()) {
+
+                $pilihan = [];
+
+                $parameter = [
+                    'id',
+                    'tanggal_mulai',
+                    'tanggal_selesai',
+                    'jumlah'
+                ];
+
+                foreach ($parameter as $key) {
+                    $value = $_GET[$key] ?? '';
+
+                    if (
+                        is_string($value)
+                        && strlen($value) <= 32
+                    ) {
+                        $pilihan[$key] = $value;
+                    }
+                }
+
+                $_SESSION['pengajuan_setelah_login'] =
+                    $pilihan;
+
+                header(
+                    'Location: index.php?page=login'
+                );
+
+                exit;
+            }
+
+            AuthMiddleware::requireRole(['Pelanggan']);
+
+            $penyewaanController->create();
+
+            break;
+
+        case 'penyewaan-store':
+            AuthMiddleware::requireRole(['Pelanggan']);
+            $penyewaanController->store();
+            break;
+
+        case 'penyewaan-detail':
+            AuthMiddleware::requireRole(['Pelanggan']);
+            $penyewaanController->detail();
+            break;    
 
         // Proses logout
         case 'logout':
