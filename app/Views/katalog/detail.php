@@ -657,27 +657,40 @@ $fotoValid =
                                     $hasilKetersediaan['tersedia']
                                 ): ?>
 
-                                    <!-- Tombol penyewaan
-                                         sementara belum aktif -->
-                                    <button
-                                        type="button"
-                                        class="btn btn-success w-100"
-                                        disabled
+                                    <?php
+
+                                    $urlPengajuan = 'index.php?' . http_build_query([
+                                        'page' => 'penyewaan-create',
+
+                                        'id' => is_string($_GET['id'] ?? null)
+                                            ? $_GET['id']
+                                            : '',
+
+                                        'tanggal_mulai' => is_string($_GET['tanggal_mulai'] ?? null)
+                                            ? $_GET['tanggal_mulai']
+                                            : date('Y-m-d'),
+
+                                        'tanggal_selesai' => is_string($_GET['tanggal_selesai'] ?? null)
+                                            ? $_GET['tanggal_selesai']
+                                            : date('Y-m-d'),
+
+                                        'jumlah' => is_string($_GET['jumlah'] ?? null)
+                                            ? $_GET['jumlah']
+                                            : '1'
+                                    ]);
+
+                                    ?>
+
+                                    <a
+                                        href="<?= htmlspecialchars($urlPengajuan, ENT_QUOTES, 'UTF-8') ?>"
+                                        class="btn btn-success w-100 mt-3"
                                     >
 
-                                        <i class="bi bi-cart-plus me-1"></i>
+                                        <i class="bi bi-send me-2"></i>
 
                                         Ajukan Penyewaan
 
-                                    </button>
-
-                                    <p class="text-muted small text-center mt-2 mb-0">
-
-                                        Fitur pengajuan penyewaan
-                                        belum diaktifkan.
-
-                                    </p>
-
+                                    </a>
                                 <?php endif; ?>
 
                                 <div class="alert alert-light border small mt-3 mb-0">

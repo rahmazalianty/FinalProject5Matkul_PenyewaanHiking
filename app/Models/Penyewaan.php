@@ -1,0 +1,364 @@
+<?php
+
+declare(strict_types=1);
+
+class Penyewaan
+{
+    private PDO $connection;
+
+    /**
+     * Inisialisasi koneksi database.
+     */
+    public function __construct(PDO $connection)
+    {
+        $this->connection = $connection;
+    }
+        /**
+     * Menyimpan pengajuan penyewaan baru
+     * dengan status Menunggu.
+     */
+    public function createPengajuan(
+        string $kodePenyewaan,
+        int $idPelanggan,
+        string $tanggalMulai,
+        string $tanggalSelesai,
+        ?string $catatan = null
+    ): int {
+        $sql = "INSERT INTO penyewaan (
+                    kode_penyewaan,
+                    id_pelanggan,
+                    id_pembuat,
+                    tanggal_mulai,
+                    tanggal_selesai,
+                    status_penyewaan,
+                    catatan
+                ) VALUES (
+                    :kode_penyewaan,
+                    :id_pelanggan,
+                    :id_pembuat,
+                    :tanggal_mulai,
+                    :tanggal_selesai,
+                    'Menunggu',
+                    :catatan
+                )";
+
+        $stmt = $this->connection->prepare($sql);
+
+        $berhasil = $stmt->execute([
+            'kode_penyewaan' => $kodePenyewaan,
+            'id_pelanggan' => $idPelanggan,
+            'id_pembuat' => $idPelanggan,
+            'tanggal_mulai' => $tanggalMulai,
+            'tanggal_selesai' => $tanggalSelesai,
+            'catatan' => $catatan
+        ]);
+
+        if (!$berhasil) {
+            throw new RuntimeException(
+                'Pengajuan penyewaan gagal disimpan.'
+            );
+        }
+
+        return (int) $this->connection->lastInsertId();
+    }
+        /**
+     * Menyimpan detail peralatan yang diajukan
+     * dalam transaksi penyewaan.
+     */
+    public function createDetail(
+        int $idPenyewaan,
+        int $idPeralatan,
+        int $jumlah,
+        string $hargaSewaPerHari,
+        string $dendaPerHari
+    ): bool {
+        $sql = "INSERT INTO detail_penyewaan (
+                    id_penyewaan,
+                    id_peralatan,
+                    jumlah,
+                    harga_sewa_per_hari,
+                    denda_per_hari
+                ) VALUES (
+                    :id_penyewaan,
+                    :id_peralatan,
+                    :jumlah,
+                    :harga_sewa_per_hari,
+                    :denda_per_hari
+                )";
+
+        $stmt = $this->connection->prepare($sql);
+
+        return $stmt->execute([
+            'id_penyewaan' => $idPenyewaan,
+            'id_peralatan' => $idPeralatan,
+            'jumlah' => $jumlah,
+            'harga_sewa_per_hari' => $hargaSewaPerHari,
+            'denda_per_hari' => $dendaPerHari
+        ]);
+    }
+        /**
+     * Mencatat perubahan status penyewaan
+     * ke dalam riwayat status transaksi.
+     */
+    public function createRiwayatStatus(
+        int $idPenyewaan,
+        ?int $idPengubah,
+        ?string $statusSebelumnya,
+        string $statusBaru,
+        ?string $catatan = null
+    ): bool {
+        $sql = "INSERT INTO riwayat_status_penyewaan (
+                    id_penyewaan,
+                    id_pengubah,
+                    status_sebelumnya,
+                    status_baru,
+                    catatan
+                ) VALUES (
+                    :id_penyewaan,
+                    :id_pengubah,
+                    :status_sebelumnya,
+                    :status_baru,
+                    :catatan
+                )";
+
+        $stmt = $this->connection->prepare($sql);
+
+        return $stmt->execute([
+            'id_penyewaan' => $idPenyewaan,
+            'id_pengubah' => $idPengubah,
+            'status_sebelumnya' => $statusSebelumnya,
+            'status_baru' => $statusBaru,
+            'catatan' => $catatan
+        ]);
+    }
+        /**
+     * Mengambil daftar penyewaan berdasarkan
+     * ID pelanggan yang sedang login.
+     */
+    public function getByPelanggan(
+        int $idPelanggan
+    ): array {
+        $sql = "SELECT
+                    p.id_penyewaan,
+                    p.kode_penyewaan,
+                    p.tanggal_pengajuan,
+                    p.tanggal_mulai,
+                    p.tanggal_selesai,
+                    p.status_penyewaan,
+                    (
+                        DATEDIFF(
+                            p.tanggal_selesai,
+                            p.tanggal_mulai
+                        ) + 1
+                    ) AS durasi_hari,
+                    (
+                        SELECT COUNT(*)
+                        FROM detail_penyewaan dp
+                        WHERE dp.id_penyewaan = p.id_penyewaan
+                    ) AS total_jenis_peralatan,
+                    (
+                        SELECT COALESCE(
+                            SUM(dp.jumlah),
+                            0
+                        )
+                        FROM detail_penyewaan dp
+                        WHERE dp.id_penyewaan = p.id_penyewaan
+                    ) AS total_unit,
+                    (
+                        SELECT COALESCE(
+                            SUM(
+                                dp.jumlah
+                                * dp.harga_sewa_per_hari
+                                * (
+                                    DATEDIFF(
+                                        p.tanggal_selesai,
+                                        p.tanggal_mulai
+                                    ) + 1
+                                )
+                            ),
+                            0
+                        )
+                        FROM detail_penyewaan dp
+                        WHERE dp.id_penyewaan = p.id_penyewaan
+                    ) AS total_biaya_sewa
+                FROM penyewaan p
+                WHERE p.id_pelanggan = :id_pelanggan
+                ORDER BY
+                    p.tanggal_pengajuan DESC,
+                    p.id_penyewaan DESC";
+
+        $stmt = $this->connection->prepare($sql);
+
+        $stmt->bindValue(
+            ':id_pelanggan',
+            $idPelanggan,
+            PDO::PARAM_INT
+        );
+
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+        /**
+     * Mengambil informasi utama penyewaan
+     * berdasarkan ID penyewaan.
+     *
+     * Parameter idPelanggan digunakan untuk
+     * membatasi akses berdasarkan pemilik transaksi.
+     */
+    public function getDetailById(
+        int $idPenyewaan,
+        ?int $idPelanggan = null
+    ): ?array {
+        $sql = "SELECT
+                    p.id_penyewaan,
+                    p.kode_penyewaan,
+                    p.id_pelanggan,
+                    p.id_pembuat,
+                    p.id_petugas_konfirmasi,
+                    p.tanggal_pengajuan,
+                    p.tanggal_mulai,
+                    p.tanggal_selesai,
+                    p.status_penyewaan,
+                    p.tanggal_konfirmasi,
+                    p.catatan,
+                    pelanggan.nama_lengkap AS nama_pelanggan,
+                    pelanggan.email AS email_pelanggan,
+                    pelanggan.nomor_telepon AS telepon_pelanggan,
+                    pelanggan.alamat AS alamat_pelanggan,
+                    pembuat.nama_lengkap AS nama_pembuat,
+                    petugas.nama_lengkap AS nama_petugas_konfirmasi,
+                    (
+                        DATEDIFF(
+                            p.tanggal_selesai,
+                            p.tanggal_mulai
+                        ) + 1
+                    ) AS durasi_hari
+                FROM penyewaan p
+                INNER JOIN pengguna pelanggan
+                    ON p.id_pelanggan = pelanggan.id_pengguna
+                INNER JOIN pengguna pembuat
+                    ON p.id_pembuat = pembuat.id_pengguna
+                LEFT JOIN pengguna petugas
+                    ON p.id_petugas_konfirmasi = petugas.id_pengguna
+                WHERE p.id_penyewaan = :id_penyewaan";
+
+        if ($idPelanggan !== null) {
+            $sql .= " AND p.id_pelanggan = :id_pelanggan";
+        }
+
+        $stmt = $this->connection->prepare($sql);
+
+        $stmt->bindValue(
+            ':id_penyewaan',
+            $idPenyewaan,
+            PDO::PARAM_INT
+        );
+
+        if ($idPelanggan !== null) {
+            $stmt->bindValue(
+                ':id_pelanggan',
+                $idPelanggan,
+                PDO::PARAM_INT
+            );
+        }
+
+        $stmt->execute();
+
+        $penyewaan = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $penyewaan !== false
+            ? $penyewaan
+            : null;
+    }
+        /**
+     * Mengambil daftar peralatan dalam
+     * satu transaksi penyewaan.
+     */
+    public function getDetailPeralatan(
+        int $idPenyewaan
+    ): array {
+        $sql = "SELECT
+                    dp.id_detail_penyewaan,
+                    dp.id_penyewaan,
+                    dp.id_peralatan,
+                    pr.nama_peralatan,
+                    k.nama_kategori,
+                    dp.jumlah,
+                    dp.harga_sewa_per_hari,
+                    dp.denda_per_hari,
+                    (
+                        DATEDIFF(
+                            p.tanggal_selesai,
+                            p.tanggal_mulai
+                        ) + 1
+                    ) AS durasi_hari,
+                    (
+                        dp.jumlah
+                        * dp.harga_sewa_per_hari
+                        * (
+                            DATEDIFF(
+                                p.tanggal_selesai,
+                                p.tanggal_mulai
+                            ) + 1
+                        )
+                    ) AS subtotal
+                FROM detail_penyewaan dp
+                INNER JOIN penyewaan p
+                    ON dp.id_penyewaan = p.id_penyewaan
+                INNER JOIN peralatan pr
+                    ON dp.id_peralatan = pr.id_peralatan
+                INNER JOIN kategori k
+                    ON pr.id_kategori = k.id_kategori
+                WHERE dp.id_penyewaan = :id_penyewaan
+                ORDER BY dp.id_detail_penyewaan ASC";
+
+        $stmt = $this->connection->prepare($sql);
+
+        $stmt->bindValue(
+            ':id_penyewaan',
+            $idPenyewaan,
+            PDO::PARAM_INT
+        );
+
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+        /**
+     * Mengambil riwayat perubahan status
+     * berdasarkan ID penyewaan.
+     */
+    public function getRiwayatStatus(
+        int $idPenyewaan
+    ): array {
+        $sql = "SELECT
+                    r.id_riwayat,
+                    r.id_penyewaan,
+                    r.id_pengubah,
+                    r.status_sebelumnya,
+                    r.status_baru,
+                    r.catatan,
+                    r.tanggal_perubahan,
+                    u.nama_lengkap AS nama_pengubah
+                FROM riwayat_status_penyewaan r
+                LEFT JOIN pengguna u
+                    ON r.id_pengubah = u.id_pengguna
+                WHERE r.id_penyewaan = :id_penyewaan
+                ORDER BY
+                    r.tanggal_perubahan ASC,
+                    r.id_riwayat ASC";
+
+        $stmt = $this->connection->prepare($sql);
+
+        $stmt->bindValue(
+            ':id_penyewaan',
+            $idPenyewaan,
+            PDO::PARAM_INT
+        );
+
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+}
