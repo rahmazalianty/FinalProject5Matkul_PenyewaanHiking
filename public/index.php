@@ -21,6 +21,7 @@ require_once __DIR__ . '/../app/Controllers/UnitInventarisController.php';
 require_once __DIR__ . '/../app/Controllers/KatalogController.php';
 require_once __DIR__ . '/../app/Controllers/PenyewaanController.php';
 require_once __DIR__ . '/../app/Controllers/KonfirmasiPenyewaanController.php';
+require_once __DIR__ . '/../app/Controllers/PembayaranController.php';
 require_once __DIR__ . '/../app/Middleware/AuthMiddleware.php';
 
 try {
@@ -74,6 +75,10 @@ try {
     $konfirmasiPenyewaanController =
         new KonfirmasiPenyewaanController(
             $connection
+    );
+
+    $pembayaranController = new PembayaranController(
+        $connection
     );
 
     // Mengambil halaman dari URL
@@ -508,6 +513,27 @@ try {
                 'Petugas Administrasi'
             ]);
             $konfirmasiPenyewaanController->tolak();
+            break;
+
+        /*
+        |--------------------------------------------------------------------------
+        | PEMBAYARAN PENYEWAAN
+        |--------------------------------------------------------------------------
+        */
+
+        case 'pembayaran':
+            AuthMiddleware::requireRole(['Pelanggan']);
+            $pembayaranController->index();
+            break;
+
+        case 'pembayaran-store':
+            AuthMiddleware::requireRole(['Pelanggan']);
+            $pembayaranController->store();
+            break;
+
+        case 'pembayaran-bukti':
+            AuthMiddleware::requireRole(['Pelanggan']);
+            $pembayaranController->bukti();
             break;
 
         // Proses logout
