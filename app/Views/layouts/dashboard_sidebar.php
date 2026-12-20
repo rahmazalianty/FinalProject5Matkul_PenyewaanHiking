@@ -97,7 +97,7 @@ $menus = [
         [
             'label' => 'Alokasi Unit',
             'icon' => 'bi-clipboard-data',
-            'page' => null
+            'page' => 'alokasi-unit'
         ],
         [
             'label' => 'Penyerahan Barang',

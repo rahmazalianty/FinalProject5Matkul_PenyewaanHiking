@@ -888,6 +888,124 @@ try {
             && $hasil['jumlah_tersedia'] === 2
     );
 
+        judul('I.1. PENGUJIAN KELAYAKAN ALOKASI UNIT');
+
+    // Reservasi tetap pada unit pertama.
+    $sewaTetapAlokasi = buatPenyewaan(
+        $connection,
+        $idPelanggan,
+        $idPeralatan,
+        1,
+        tanggal(60),
+        tanggal(61),
+        'Dikonfirmasi'
+    );
+
+    buatAlokasi(
+        $connection,
+        $sewaTetapAlokasi['id_detail'],
+        $idUnits[0],
+        $idPetugas
+    );
+
+    // Reservasi yang belum mendapat alokasi fisik.
+    $sewaReservasi = buatPenyewaan(
+        $connection,
+        $idPelanggan,
+        $idPeralatan,
+        1,
+        tanggal(61),
+        tanggal(64),
+        'Dikonfirmasi'
+    );
+
+    // Penyewaan yang akan mendapatkan alokasi.
+    $sewaTarget = buatPenyewaan(
+        $connection,
+        $idPelanggan,
+        $idPeralatan,
+        1,
+        tanggal(64),
+        tanggal(65),
+        'Dikonfirmasi'
+    );
+
+    // Memeriksa kelayakan sebelum alokasi fisik.
+    $hasil = $service->cekKelayakanAlokasi(
+        $idPeralatan,
+        tanggal(64),
+        tanggal(65)
+    );
+
+    periksa(
+        'Reservasi awal masih dapat dipenuhi',
+        $hasil['success'] === true
+            && $hasil['tersedia'] === true
+    );
+
+    // Simulasi pemilihan unit yang salah.
+    $idAlokasiSalah = buatAlokasi(
+        $connection,
+        $sewaTarget['id_detail'],
+        $idUnits[1],
+        $idPetugas
+    );
+
+    $hasil = $service->cekKelayakanAlokasi(
+        $idPeralatan,
+        tanggal(64),
+        tanggal(65)
+    );
+
+    periksa(
+        'Menolak kombinasi alokasi yang mengganggu reservasi',
+        $hasil['success'] === true
+            && $hasil['tersedia'] === false
+    );
+
+    // Membatalkan alokasi yang salah.
+    $stmt = $connection->prepare(
+        "UPDATE alokasi_unit
+         SET status_alokasi = 'Dibatalkan'
+         WHERE id_alokasi = ?"
+    );
+
+    $stmt->execute([$idAlokasiSalah]);
+
+    // Memilih unit yang tepat.
+    buatAlokasi(
+        $connection,
+        $sewaTarget['id_detail'],
+        $idUnits[0],
+        $idPetugas
+    );
+
+    $hasil = $service->cekKelayakanAlokasi(
+        $idPeralatan,
+        tanggal(64),
+        tanggal(65)
+    );
+
+    periksa(
+        'Menerima kombinasi alokasi yang tepat',
+        $hasil['success'] === true
+            && $hasil['tersedia'] === true
+    );
+
+    // Memeriksa kapasitas tambahan pada tanggal penuh.
+    $hasil = $service->cekKetersediaan(
+        $idPeralatan,
+        tanggal(64),
+        tanggal(64),
+        1
+    );
+
+    periksa(
+        'Alokasi valid tidak menyebabkan overbooking',
+        $hasil['success'] === true
+            && $hasil['tersedia'] === false
+    );
+
     judul('J. PEMERIKSAAN ROLLBACK');
 
     $connection->rollBack();
