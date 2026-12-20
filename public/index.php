@@ -22,6 +22,7 @@ require_once __DIR__ . '/../app/Controllers/KatalogController.php';
 require_once __DIR__ . '/../app/Controllers/PenyewaanController.php';
 require_once __DIR__ . '/../app/Controllers/KonfirmasiPenyewaanController.php';
 require_once __DIR__ . '/../app/Controllers/PembayaranController.php';
+require_once __DIR__ . '/../app/Controllers/VerifikasiPembayaranController.php';
 require_once __DIR__ . '/../app/Middleware/AuthMiddleware.php';
 
 try {
@@ -79,6 +80,11 @@ try {
 
     $pembayaranController = new PembayaranController(
         $connection
+    );
+
+    $verifikasiPembayaranController =
+        new VerifikasiPembayaranController(
+            $connection
     );
 
     // Mengambil halaman dari URL
@@ -534,6 +540,52 @@ try {
         case 'pembayaran-bukti':
             AuthMiddleware::requireRole(['Pelanggan']);
             $pembayaranController->bukti();
+            break;
+
+        /*
+        |--------------------------------------------------------------------------
+        | VERIFIKASI PEMBAYARAN
+        |--------------------------------------------------------------------------
+        */
+
+        case 'verifikasi-pembayaran':
+            AuthMiddleware::requireRole([
+                'Petugas Administrasi'
+            ]);
+
+            $verifikasiPembayaranController->index();
+            break;
+
+        case 'verifikasi-pembayaran-detail':
+            AuthMiddleware::requireRole([
+                'Petugas Administrasi'
+            ]);
+
+            $verifikasiPembayaranController->detail();
+            break;
+
+        case 'verifikasi-pembayaran-proses':
+            AuthMiddleware::requireRole([
+                'Petugas Administrasi'
+            ]);
+
+            $verifikasiPembayaranController->verifikasi();
+            break;
+
+        case 'verifikasi-pembayaran-tolak':
+            AuthMiddleware::requireRole([
+                'Petugas Administrasi'
+            ]);
+
+            $verifikasiPembayaranController->tolak();
+            break;
+
+        case 'verifikasi-pembayaran-bukti':
+            AuthMiddleware::requireRole([
+                'Petugas Administrasi'
+            ]);
+
+            $verifikasiPembayaranController->bukti();
             break;
 
         // Proses logout

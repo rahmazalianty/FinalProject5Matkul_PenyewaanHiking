@@ -290,4 +290,246 @@ class Pembayaran
 
         return (string) $stmt->fetchColumn();
     }
+        /**
+     * Mengambil daftar pembayaran penyewaan
+     * berdasarkan pencarian dan status pembayaran.
+     */
+    public function getDaftarVerifikasi(
+        string $keyword = '',
+        ?string $status = null
+    ): array {
+        $sql = "SELECT
+                    p.id_pembayaran,
+                    p.id_penyewaan,
+                    p.id_pengunggah,
+                    p.id_petugas_verifikasi,
+                    p.jenis_pembayaran,
+                    p.jumlah_pembayaran,
+                    p.nama_pengirim,
+                    p.bank_pengirim,
+                    p.status_pembayaran,
+                    p.tanggal_transfer,
+                    p.tanggal_pengunggahan,
+                    p.tanggal_verifikasi,
+                    s.kode_penyewaan,
+                    s.status_penyewaan,
+                    pelanggan.nama_lengkap
+                        AS nama_pelanggan,
+                    petugas.nama_lengkap
+                        AS nama_petugas_verifikasi
+                FROM pembayaran p
+                INNER JOIN penyewaan s
+                    ON p.id_penyewaan = s.id_penyewaan
+                INNER JOIN pengguna pelanggan
+                    ON s.id_pelanggan = pelanggan.id_pengguna
+                LEFT JOIN pengguna petugas
+                    ON p.id_petugas_verifikasi =
+                        petugas.id_pengguna
+                WHERE p.jenis_pembayaran = 'Sewa'";
+
+        $params = [];
+
+        // Pencarian berdasarkan kode penyewaan,
+        // nama pelanggan, atau nama pengirim.
+        if ($keyword !== '') {
+            $sql .= " AND (
+                        s.kode_penyewaan LIKE :keyword_kode
+                        OR pelanggan.nama_lengkap
+                            LIKE :keyword_pelanggan
+                        OR p.nama_pengirim
+                            LIKE :keyword_pengirim
+                    )";
+
+            $params['keyword_kode'] =
+                '%' . $keyword . '%';
+
+            $params['keyword_pelanggan'] =
+                '%' . $keyword . '%';
+
+            $params['keyword_pengirim'] =
+                '%' . $keyword . '%';
+        }
+
+        // Filter berdasarkan status pembayaran.
+        if ($status !== null) {
+            $sql .= " AND p.status_pembayaran = :status";
+
+            $params['status'] = $status;
+        }
+
+        // Mendahulukan pembayaran yang belum diverifikasi.
+        $sql .= " ORDER BY
+                    CASE
+                        WHEN p.status_pembayaran =
+                            'Menunggu Verifikasi'
+                        THEN 0
+                        ELSE 1
+                    END ASC,
+                    p.tanggal_pengunggahan DESC,
+                    p.id_pembayaran DESC";
+
+        $stmt = $this->connection->prepare($sql);
+
+        $stmt->execute($params);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+        /**
+     * Mengambil statistik pembayaran sewa
+     * untuk halaman verifikasi pembayaran.
+     */
+    public function getStatistikVerifikasi(): array
+    {
+        $sql = "SELECT
+                    COUNT(*) AS total_pembayaran,
+
+                    COALESCE(
+                        SUM(
+                            CASE
+                                WHEN status_pembayaran =
+                                    'Menunggu Verifikasi'
+                                THEN 1
+                                ELSE 0
+                            END
+                        ),
+                        0
+                    ) AS total_menunggu,
+
+                    COALESCE(
+                        SUM(
+                            CASE
+                                WHEN status_pembayaran =
+                                    'Terverifikasi'
+                                THEN 1
+                                ELSE 0
+                            END
+                        ),
+                        0
+                    ) AS total_terverifikasi,
+
+                    COALESCE(
+                        SUM(
+                            CASE
+                                WHEN status_pembayaran =
+                                    'Ditolak'
+                                THEN 1
+                                ELSE 0
+                            END
+                        ),
+                        0
+                    ) AS total_ditolak
+
+                FROM pembayaran
+                WHERE jenis_pembayaran = 'Sewa'";
+
+        $stmt = $this->connection->prepare($sql);
+
+        $stmt->execute();
+
+        $statistik = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return [
+            'total_pembayaran' =>
+                (int) ($statistik['total_pembayaran'] ?? 0),
+
+            'total_menunggu' =>
+                (int) ($statistik['total_menunggu'] ?? 0),
+
+            'total_terverifikasi' =>
+                (int) ($statistik['total_terverifikasi'] ?? 0),
+
+            'total_ditolak' =>
+                (int) ($statistik['total_ditolak'] ?? 0)
+        ];
+    }
+        /**
+     * Mengunci data pembayaran selama transaksi
+     * untuk mencegah verifikasi secara bersamaan.
+     */
+    public function lockPembayaran(
+        int $idPembayaran
+    ): ?array {
+        // Memastikan transaksi database sudah dimulai.
+        if (!$this->connection->inTransaction()) {
+            throw new LogicException(
+                'Penguncian pembayaran memerlukan transaksi database.'
+            );
+        }
+
+        $sql = "SELECT
+                    id_pembayaran,
+                    id_penyewaan,
+                    id_pengunggah,
+                    id_petugas_verifikasi,
+                    jenis_pembayaran,
+                    jumlah_pembayaran,
+                    lokasi_bukti_transfer,
+                    status_pembayaran,
+                    tanggal_transfer,
+                    tanggal_pengunggahan,
+                    tanggal_verifikasi,
+                    catatan_verifikasi
+                FROM pembayaran
+                WHERE id_pembayaran = :id_pembayaran
+                FOR UPDATE";
+
+        $stmt = $this->connection->prepare($sql);
+
+        $stmt->bindValue(
+            ':id_pembayaran',
+            $idPembayaran,
+            PDO::PARAM_INT
+        );
+
+        $stmt->execute();
+
+        $pembayaran = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $pembayaran !== false
+            ? $pembayaran
+            : null;
+    }
+        /**
+     * Menyimpan keputusan verifikasi pembayaran
+     * oleh Petugas Administrasi.
+     */
+    public function updateVerifikasi(
+        int $idPembayaran,
+        int $idPetugas,
+        string $statusPembayaran,
+        ?string $catatanVerifikasi = null
+    ): bool {
+        // Memastikan status keputusan valid.
+        if (
+            !in_array(
+                $statusPembayaran,
+                ['Terverifikasi', 'Ditolak'],
+                true
+            )
+        ) {
+            return false;
+        }
+
+        $sql = "UPDATE pembayaran
+                SET
+                    status_pembayaran = :status_pembayaran,
+                    id_petugas_verifikasi = :id_petugas,
+                    tanggal_verifikasi = CURRENT_TIMESTAMP,
+                    catatan_verifikasi = :catatan_verifikasi
+                WHERE id_pembayaran = :id_pembayaran
+                    AND jenis_pembayaran = 'Sewa'
+                    AND status_pembayaran =
+                        'Menunggu Verifikasi'";
+
+        $stmt = $this->connection->prepare($sql);
+
+        $stmt->execute([
+            'status_pembayaran' => $statusPembayaran,
+            'id_petugas' => $idPetugas,
+            'catatan_verifikasi' => $catatanVerifikasi,
+            'id_pembayaran' => $idPembayaran
+        ]);
+
+        return $stmt->rowCount() === 1;
+    }
 }
