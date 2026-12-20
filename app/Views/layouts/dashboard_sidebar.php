@@ -71,7 +71,7 @@ $menus = [
         [
             'label' => 'Verifikasi Pembayaran',
             'icon' => 'bi-credit-card',
-            'page' => null
+            'page' => 'verifikasi-pembayaran'
         ],
         [
             'label' => 'Data Pelanggan',
@@ -138,7 +138,7 @@ $menus = [
         [
             'label' => 'Pengajuan Penyewaan',
             'icon' => 'bi-calendar-plus',
-            'page' => 'null'
+            'page' => 'penyewaan-create'
         ],
         [
             'label' => 'Pembayaran',
