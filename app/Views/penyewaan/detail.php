@@ -638,6 +638,30 @@ require __DIR__ . '/../layouts/dashboard_header.php';
 
                         </div>
 
+                    <?php elseif (
+                        in_array(
+                            $status,
+                            [
+                                'Dikonfirmasi',
+                                'Aktif',
+                                'Dikembalikan',
+                                'Selesai'
+                            ],
+                            true
+                        )
+                    ): ?>
+
+                        <a
+                            href="index.php?page=pembayaran&id=<?= (int) $penyewaan['id_penyewaan'] ?>"
+                            class="btn btn-success w-100 mt-3"
+                        >
+                            <i class="bi bi-credit-card me-2"></i>
+
+                            <?= $status === 'Dikonfirmasi'
+                                ? 'Pembayaran Penyewaan'
+                                : 'Lihat Pembayaran' ?>
+                        </a>
+
                     <?php endif; ?>
 
                 </div>
