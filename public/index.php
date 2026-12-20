@@ -23,6 +23,7 @@ require_once __DIR__ . '/../app/Controllers/PenyewaanController.php';
 require_once __DIR__ . '/../app/Controllers/KonfirmasiPenyewaanController.php';
 require_once __DIR__ . '/../app/Controllers/PembayaranController.php';
 require_once __DIR__ . '/../app/Controllers/VerifikasiPembayaranController.php';
+require_once __DIR__ . '/../app/Controllers/AlokasiUnitController.php';
 require_once __DIR__ . '/../app/Middleware/AuthMiddleware.php';
 
 try {
@@ -85,6 +86,10 @@ try {
     $verifikasiPembayaranController =
         new VerifikasiPembayaranController(
             $connection
+    );
+
+    $alokasiUnitController = new AlokasiUnitController(
+        $connection
     );
 
     // Mengambil halaman dari URL
@@ -586,6 +591,36 @@ try {
             ]);
 
             $verifikasiPembayaranController->bukti();
+            break;
+
+        /*
+        |--------------------------------------------------------------------------
+        | ALOKASI UNIT INVENTARIS
+        |--------------------------------------------------------------------------
+        */
+
+        case 'alokasi-unit':
+            AuthMiddleware::requireRole([
+                'Petugas Gudang'
+            ]);
+
+            $alokasiUnitController->index();
+            break;
+
+        case 'alokasi-unit-detail':
+            AuthMiddleware::requireRole([
+                'Petugas Gudang'
+            ]);
+
+            $alokasiUnitController->detail();
+            break;
+
+        case 'alokasi-unit-store':
+            AuthMiddleware::requireRole([
+                'Petugas Gudang'
+            ]);
+
+            $alokasiUnitController->store();
             break;
 
         // Proses logout

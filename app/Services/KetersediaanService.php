@@ -24,21 +24,70 @@ class KetersediaanService
      * Memeriksa ketersediaan peralatan berdasarkan
      * jumlah unit dan periode penyewaan.
      */
-    public function cekKetersediaan(
+        public function cekKetersediaan(
         int $idPeralatan,
         string $tanggalMulai,
         string $tanggalSelesai,
         int $jumlah = 1,
         ?int $excludeIdPenyewaan = null
     ): array {
-        $tanggalMulai = trim($tanggalMulai);
-        $tanggalSelesai = trim($tanggalSelesai);
-
-        $errors = $this->validasiInput(
+        return $this->periksaKetersediaan(
             $idPeralatan,
             $tanggalMulai,
             $tanggalSelesai,
-            $jumlah
+            $jumlah,
+            $excludeIdPenyewaan
+        );
+    }
+
+    /**
+     * Memeriksa kelayakan reservasi setelah
+     * pemilihan unit fisik oleh Petugas Gudang.
+     */
+    public function cekKelayakanAlokasi(
+        int $idPeralatan,
+        string $tanggalMulai,
+        string $tanggalSelesai
+    ): array {
+        $tanggalSelesai = trim($tanggalSelesai);
+
+        if ($tanggalSelesai < date('Y-m-d')) {
+            return $this->hasilGagal(
+                'Periode penyewaan telah berakhir.'
+            );
+        }
+
+        return $this->periksaKetersediaan(
+            $idPeralatan,
+            $tanggalMulai,
+            $tanggalSelesai,
+            0,
+            null,
+            true
+        );
+    }
+
+    /**
+     * Logika utama pemeriksaan ketersediaan
+     * peralatan dan kelayakan reservasi.
+     */
+    private function periksaKetersediaan(
+        int $idPeralatan,
+        string $tanggalMulai,
+        string $tanggalSelesai,
+        int $jumlah,
+        ?int $excludeIdPenyewaan = null,
+        bool $periksaReservasiSaja = false
+    ): array {
+        $tanggalMulai = trim($tanggalMulai);
+        $tanggalSelesai = trim($tanggalSelesai);
+
+       $errors = $this->validasiInput(
+            $idPeralatan,
+            $tanggalMulai,
+            $tanggalSelesai,
+            $periksaReservasiSaja ? 1 : $jumlah,
+            $periksaReservasiSaja
         );
 
         if (!empty($errors)) {
@@ -283,6 +332,34 @@ class KetersediaanService
              * setiap pemeriksaan ketersediaan.
              */
             $this->jumlahLangkah = 0;
+                        /*
+             * Memeriksa kelayakan reservasi yang sudah ada
+             * tanpa menambahkan permintaan penyewaan baru.
+             */
+            if ($periksaReservasiSaja) {
+
+                $reservasiLayak =
+                    $this->periksaPenempatanReservasi(
+                        $jadwalUnit,
+                        $reservasiBelumDialokasikan
+                    );
+
+                return [
+                    'success' => true,
+
+                    'tersedia' => $reservasiLayak,
+
+                    'message' => $reservasiLayak
+                        ? 'Alokasi unit tidak mengganggu '
+                            . 'reservasi penyewaan lainnya.'
+                        : 'Pemilihan unit menyebabkan '
+                            . 'reservasi lain tidak dapat dipenuhi.',
+
+                    'jumlah_tersedia' => 0,
+
+                    'errors' => []
+                ];
+            }
 
             /*
              * Menghitung batas jumlah unit yang
@@ -765,7 +842,8 @@ class KetersediaanService
         int $idPeralatan,
         string $tanggalMulai,
         string $tanggalSelesai,
-        int $jumlah
+        int $jumlah,
+        bool $izinkanMulaiLampau = false
     ): array {
         $errors = [];
 
@@ -790,6 +868,8 @@ class KetersediaanService
         }
 
         if (
+            !$izinkanMulaiLampau
+            &&
             !isset($errors['tanggal_mulai'])
             &&
             $tanggalMulai < date('Y-m-d')
@@ -855,5 +935,86 @@ class KetersediaanService
             'jumlah_tersedia' => 0,
             'errors' => $errors
         ];
+    }
+        /**
+     * Memeriksa apakah seluruh slot reservasi terkait
+     * dapat ditempatkan pada unit yang masih tersedia.
+     */
+    private function periksaPenempatanReservasi(
+        array $jadwalUnit,
+        array $permintaan
+    ): bool {
+        // Tidak ada reservasi tersisa.
+        if (empty($permintaan)) {
+            return true;
+        }
+
+        // Membatasi jumlah slot yang diperiksa.
+        $this->periksaBatasReservasi(
+            count($permintaan)
+        );
+
+        // Menghitung jumlah kandidat setiap reservasi.
+        foreach ($permintaan as &$item) {
+
+            $jumlahKandidat = 0;
+
+            foreach ($jadwalUnit as $jadwal) {
+
+                if ($this->periodeBebas(
+                    $jadwal,
+                    $item['mulai'],
+                    $item['selesai']
+                )) {
+                    $jumlahKandidat++;
+                }
+            }
+
+            $item['jumlah_kandidat'] =
+                $jumlahKandidat;
+        }
+
+        unset($item);
+
+        // Mendahulukan reservasi dengan
+        // jumlah kandidat unit paling sedikit.
+        usort(
+            $permintaan,
+            static function (
+                array $a,
+                array $b
+            ): int {
+                $hasil =
+                    $a['jumlah_kandidat']
+                    <=>
+                    $b['jumlah_kandidat'];
+
+                if ($hasil !== 0) {
+                    return $hasil;
+                }
+
+                $hasil = strcmp(
+                    $a['mulai'],
+                    $b['mulai']
+                );
+
+                if ($hasil !== 0) {
+                    return $hasil;
+                }
+
+                return strcmp(
+                    $b['selesai'],
+                    $a['selesai']
+                );
+            }
+        );
+
+        // Memeriksa kombinasi penempatan
+        // menggunakan algoritma Backtracking.
+        return $this->tempatkanReservasi(
+            $permintaan,
+            $jadwalUnit,
+            0
+        );
     }
 }
