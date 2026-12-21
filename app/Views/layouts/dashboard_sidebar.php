@@ -102,7 +102,7 @@ $menus = [
         [
             'label' => 'Penyerahan Barang',
             'icon' => 'bi-box-arrow-up',
-            'page' => null
+            'page' => 'penyerahan'
         ],
         [
             'label' => 'Pengembalian Barang',
