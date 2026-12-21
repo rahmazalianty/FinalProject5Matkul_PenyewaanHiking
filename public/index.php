@@ -24,6 +24,7 @@ require_once __DIR__ . '/../app/Controllers/KonfirmasiPenyewaanController.php';
 require_once __DIR__ . '/../app/Controllers/PembayaranController.php';
 require_once __DIR__ . '/../app/Controllers/VerifikasiPembayaranController.php';
 require_once __DIR__ . '/../app/Controllers/AlokasiUnitController.php';
+require_once __DIR__ . '/../app/Controllers/PenyerahanController.php';
 require_once __DIR__ . '/../app/Middleware/AuthMiddleware.php';
 
 try {
@@ -89,6 +90,10 @@ try {
     );
 
     $alokasiUnitController = new AlokasiUnitController(
+        $connection
+    );
+
+    $penyerahanController = new PenyerahanController(
         $connection
     );
 
@@ -621,6 +626,44 @@ try {
             ]);
 
             $alokasiUnitController->store();
+            break;
+
+        /*
+        |--------------------------------------------------------------------------
+        | PEMERIKSAAN DAN PENYERAHAN PERALATAN
+        |--------------------------------------------------------------------------
+        */
+
+        case 'penyerahan':
+            AuthMiddleware::requireRole([
+                'Petugas Gudang'
+            ]);
+
+            $penyerahanController->index();
+            break;
+
+        case 'penyerahan-detail':
+            AuthMiddleware::requireRole([
+                'Petugas Gudang'
+            ]);
+
+            $penyerahanController->detail();
+            break;
+
+        case 'penyerahan-store':
+            AuthMiddleware::requireRole([
+                'Petugas Gudang'
+            ]);
+
+            $penyerahanController->store();
+            break;
+
+        case 'penyerahan-foto':
+            AuthMiddleware::requireRole([
+                'Petugas Gudang'
+            ]);
+
+            $penyerahanController->foto();
             break;
 
         // Proses logout
