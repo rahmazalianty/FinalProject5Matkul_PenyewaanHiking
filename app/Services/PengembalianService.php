@@ -277,10 +277,12 @@ class PengembalianService
         // Menentukan tanggal pengembalian.
         $tanggalPengembalian = date('Y-m-d H:i:s');
 
-        // Jika pengembalian sudah tercatat,
-        // gunakan tanggal aktual yang tersimpan.
-        if (!empty($riwayatPengembalian)) {
-
+        // Menggunakan tanggal pengembalian terakhir
+        // jika seluruh unit telah diproses.
+        if (
+            $penyewaan['status_penyewaan'] !== 'Aktif'
+            && !empty($riwayatPengembalian)
+        ) {
             $tanggalPengembalian =
                 $riwayatPengembalian[0]
                     ['tanggal_pengembalian'];
@@ -305,19 +307,21 @@ class PengembalianService
             $pesan =
                 'Pengembalian peralatan sudah diproses.';
 
-        } elseif (!empty($riwayatPengembalian)) {
-
-            $pesan =
-                'Penyewaan sudah memiliki data pengembalian.';
-
         } elseif (
             $totalUnit <= 0
-            || $totalDiserahkan !== $totalUnit
-            || $totalDikembalikan > 0
-            || $totalHilang > 0
+            || (
+                $totalDiserahkan
+                + $totalDikembalikan
+                + $totalHilang
+            ) !== $totalUnit
         ) {
             $pesan =
-                'Data unit yang diserahkan tidak lengkap.';
+                'Data unit penyewaan tidak lengkap.';
+
+        } elseif ($totalDiserahkan <= 0) {
+
+            $pesan =
+                'Seluruh unit telah diproses pengembaliannya.';
 
         } else {
 
@@ -473,13 +477,21 @@ class PengembalianService
                 return 'Data alokasi unit tidak valid.';
             }
 
-            // Memastikan unit sudah diserahkan.
+            // Memastikan unit telah melalui penyerahan
+            // atau sudah diproses pengembaliannya.
             if (
-                $alokasi['status_alokasi']
-                !== 'Diserahkan'
+                !in_array(
+                    $alokasi['status_alokasi'],
+                    [
+                        'Diserahkan',
+                        'Dikembalikan',
+                        'Hilang'
+                    ],
+                    true
+                )
             ) {
                 return 'Terdapat unit yang belum diserahkan '
-                    . 'atau sudah diproses pengembaliannya.';
+                    . 'atau memiliki status alokasi tidak valid.';
             }
 
             // Memeriksa data penyerahan sebelumnya.
@@ -625,6 +637,29 @@ class PengembalianService
             $statusPengembalian =
                 $item['status_pengembalian'] ?? '';
 
+            // Mengabaikan unit yang masih dipinjam.
+            if (
+                $statusPengembalian
+                === 'Belum Dikembalikan'
+            ) {
+                $file = $daftarFoto[$idAlokasi] ?? null;
+
+                if (
+                    $file !== null
+                    && (
+                        !is_array($file)
+                        || ($file['error'] ?? null)
+                            !== UPLOAD_ERR_NO_FILE
+                    )
+                ) {
+                    $errors[$keyError] =
+                        'Unit yang belum dikembalikan '
+                        . 'tidak boleh memiliki foto pengembalian.';
+                }
+
+                continue;
+            }
+
             if (
                 !is_string($statusPengembalian)
                 || !in_array(
@@ -769,6 +804,17 @@ class PengembalianService
             ];
         }
 
+        // Memastikan minimal satu unit diproses
+        // dalam setiap transaksi pengembalian.
+        if (
+            empty($dataValid)
+            && empty($errors)
+        ) {
+            $errors['pengembalian'] =
+                'Pilih minimal satu unit yang dikembalikan '
+                . 'atau dinyatakan hilang.';
+        }
+
         return [
             'errors' => $errors,
             'data' => $dataValid
@@ -812,9 +858,10 @@ class PengembalianService
             'jumlah_hari_terlambat' => 0
         ];
     }
-        /**
-     * Memproses pengembalian seluruh unit
-     * dalam satu transaksi penyewaan.
+
+    /**
+     * Memproses pengembalian sebagian atau
+     * seluruh unit dalam transaksi penyewaan.
      */
     public function prosesPengembalian(
         int $idPenyewaan,
@@ -949,20 +996,6 @@ class PengembalianService
             if ($pesanAlokasi !== null) {
                 throw new DomainException(
                     $pesanAlokasi
-                );
-            }
-
-            // Mencegah pengembalian ganda.
-            $riwayatPengembalian =
-                $this->pengembalianModel
-                    ->getByPenyewaan(
-                        $idPenyewaan
-                    );
-
-            if (!empty($riwayatPengembalian)) {
-                throw new DomainException(
-                    'Penyewaan sudah memiliki '
-                    . 'data pengembalian.'
                 );
             }
 
@@ -1275,16 +1308,57 @@ class PengembalianService
                 }
             }
 
-            // Memperbarui status penyewaan.
-            $berhasil = $this->pengembalianModel
-                ->ubahStatusDikembalikan(
-                    $idPenyewaan
-                );
+            // Menghitung unit yang masih dipinjam.
+            $jumlahBelumKembali =
+                $this->pengembalianModel
+                    ->getJumlahUnitBelumKembali(
+                        $idPenyewaan
+                    );
 
-            if (!$berhasil) {
-                throw new RuntimeException(
-                    'Status penyewaan gagal diperbarui.'
-                );
+            // Status penyewaan hanya berubah apabila
+            // seluruh unit telah diproses.
+            if ($jumlahBelumKembali === 0) {
+
+                $berhasil = $this->pengembalianModel
+                    ->ubahStatusDikembalikan(
+                        $idPenyewaan
+                    );
+
+                if (!$berhasil) {
+                    throw new RuntimeException(
+                        'Status penyewaan gagal diperbarui.'
+                    );
+                }
+
+                // Menyiapkan catatan perubahan status.
+                $catatanRiwayat =
+                    'Seluruh unit penyewaan telah diproses. '
+                    . 'Pada pengembalian terakhir, '
+                    . 'unit dikembalikan: '
+                    . $jumlahDikembalikan
+                    . ', unit hilang: '
+                    . $jumlahHilang
+                    . ', unit mengalami penurunan kondisi: '
+                    . $jumlahKerusakan
+                    . ', keterlambatan: '
+                    . $jumlahHariTerlambat
+                    . ' hari.';
+
+                // Mencatat perubahan status penyewaan.
+                $berhasil = $this->penyewaanModel
+                    ->createRiwayatStatus(
+                        $idPenyewaan,
+                        $idPetugas,
+                        'Aktif',
+                        'Dikembalikan',
+                        $catatanRiwayat
+                    );
+
+                if (!$berhasil) {
+                    throw new RuntimeException(
+                        'Riwayat status gagal disimpan.'
+                    );
+                }
             }
 
             // Menyiapkan catatan riwayat status.
@@ -1323,7 +1397,13 @@ class PengembalianService
                 'success' => true,
 
                 'message' =>
-                    'Pengembalian peralatan berhasil diproses.',
+                    $jumlahBelumKembali > 0
+                        ? 'Pengembalian sebagian berhasil. '
+                            . 'Masih terdapat '
+                            . $jumlahBelumKembali
+                            . ' unit yang belum dikembalikan.'
+                        : 'Seluruh pengembalian peralatan '
+                            . 'berhasil diproses.',
 
                 'errors' => [],
 

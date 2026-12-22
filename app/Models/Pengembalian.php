@@ -523,8 +523,38 @@ class Pengembalian
     }
 
     /**
+     * Menghitung jumlah unit yang masih dipinjam
+     * dan belum diproses pengembaliannya.
+     */
+    public function getJumlahUnitBelumKembali(
+        int $idPenyewaan
+    ): int {
+        $sql = "SELECT COUNT(*)
+                FROM alokasi_unit au
+
+                INNER JOIN detail_penyewaan dp
+                    ON au.id_detail_penyewaan =
+                        dp.id_detail_penyewaan
+
+                WHERE dp.id_penyewaan =
+                    :id_penyewaan
+
+                    AND au.status_alokasi =
+                        'Diserahkan'";
+
+        $stmt = $this->connection->prepare($sql);
+
+        $stmt->execute([
+            'id_penyewaan' => $idPenyewaan
+        ]);
+
+        return (int) $stmt->fetchColumn();
+    }
+
+        /**
      * Mengubah status penyewaan menjadi
-     * Dikembalikan setelah seluruh unit diproses.
+     * Dikembalikan hanya jika seluruh alokasi
+     * yang tidak dibatalkan telah diproses.
      */
     public function ubahStatusDikembalikan(
         int $idPenyewaan
@@ -544,7 +574,25 @@ class Pengembalian
                     :id_penyewaan
 
                     AND status_penyewaan =
-                        'Aktif'";
+                        'Aktif'
+
+                    AND NOT EXISTS (
+                        SELECT 1
+                        FROM alokasi_unit au
+
+                        INNER JOIN detail_penyewaan dp
+                            ON au.id_detail_penyewaan =
+                                dp.id_detail_penyewaan
+
+                        WHERE dp.id_penyewaan =
+                            penyewaan.id_penyewaan
+
+                            AND au.status_alokasi NOT IN (
+                                'Dikembalikan',
+                                'Hilang',
+                                'Dibatalkan'
+                            )
+                    )";
 
         $stmt = $this->connection->prepare($sql);
 
