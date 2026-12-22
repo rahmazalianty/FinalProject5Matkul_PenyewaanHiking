@@ -35,7 +35,7 @@ $menus = [
         [
             'label' => 'Verifikasi Laporan',
             'icon' => 'bi-clipboard-check',
-            'page' => null
+            'page' => 'laporan-kerusakan'
         ],
         [
             'label' => 'Persetujuan Denda',
@@ -117,7 +117,7 @@ $menus = [
         [
             'label' => 'Kerusakan dan Kehilangan',
             'icon' => 'bi-exclamation-triangle',
-            'page' => null
+            'page' => 'laporan-kerusakan'
         ]
 
     ],

@@ -26,6 +26,7 @@ require_once __DIR__ . '/../app/Controllers/VerifikasiPembayaranController.php';
 require_once __DIR__ . '/../app/Controllers/AlokasiUnitController.php';
 require_once __DIR__ . '/../app/Controllers/PenyerahanController.php';
 require_once __DIR__ . '/../app/Controllers/PengembalianController.php';
+require_once __DIR__ . '/../app/Controllers/LaporanKerusakanKehilanganController.php';
 require_once __DIR__ . '/../app/Middleware/AuthMiddleware.php';
 
 try {
@@ -100,6 +101,11 @@ try {
 
     $pengembalianController = new PengembalianController(
         $connection
+    );
+
+    $laporanKerusakanKehilanganController =
+        new LaporanKerusakanKehilanganController(
+            $connection
     );
 
     // Mengambil halaman dari URL
@@ -706,6 +712,79 @@ try {
             ]);
 
             $pengembalianController->foto();
+            break;
+
+        /*
+        |--------------------------------------------------------------------------
+        | LAPORAN KERUSAKAN DAN KEHILANGAN
+        |--------------------------------------------------------------------------
+        */
+
+        case 'laporan-kerusakan':
+            AuthMiddleware::requireRole([
+                'Admin',
+                'Petugas Gudang'
+            ]);
+
+            $laporanKerusakanKehilanganController->index();
+            break;
+
+        case 'laporan-kerusakan-create':
+            AuthMiddleware::requireRole([
+                'Petugas Gudang'
+            ]);
+
+            $laporanKerusakanKehilanganController->create();
+            break;
+
+        case 'laporan-kerusakan-store':
+            AuthMiddleware::requireRole([
+                'Petugas Gudang'
+            ]);
+
+            $laporanKerusakanKehilanganController->store();
+            break;
+
+        case 'laporan-kerusakan-detail':
+            AuthMiddleware::requireRole([
+                'Admin',
+                'Petugas Gudang'
+            ]);
+
+            $laporanKerusakanKehilanganController->detail();
+            break;
+
+        case 'laporan-kerusakan-edit':
+            AuthMiddleware::requireRole([
+                'Petugas Gudang'
+            ]);
+
+            $laporanKerusakanKehilanganController->edit();
+            break;
+
+        case 'laporan-kerusakan-update':
+            AuthMiddleware::requireRole([
+                'Petugas Gudang'
+            ]);
+
+            $laporanKerusakanKehilanganController->update();
+            break;
+
+        case 'laporan-kerusakan-verifikasi':
+            AuthMiddleware::requireRole([
+                'Admin'
+            ]);
+
+            $laporanKerusakanKehilanganController->verifikasi();
+            break;
+
+        case 'laporan-kerusakan-foto':
+            AuthMiddleware::requireRole([
+                'Admin',
+                'Petugas Gudang'
+            ]);
+
+            $laporanKerusakanKehilanganController->foto();
             break;
 
         // Proses logout
