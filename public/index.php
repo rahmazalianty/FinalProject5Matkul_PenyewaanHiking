@@ -25,6 +25,7 @@ require_once __DIR__ . '/../app/Controllers/PembayaranController.php';
 require_once __DIR__ . '/../app/Controllers/VerifikasiPembayaranController.php';
 require_once __DIR__ . '/../app/Controllers/AlokasiUnitController.php';
 require_once __DIR__ . '/../app/Controllers/PenyerahanController.php';
+require_once __DIR__ . '/../app/Controllers/PengembalianController.php';
 require_once __DIR__ . '/../app/Middleware/AuthMiddleware.php';
 
 try {
@@ -94,6 +95,10 @@ try {
     );
 
     $penyerahanController = new PenyerahanController(
+        $connection
+    );
+
+    $pengembalianController = new PengembalianController(
         $connection
     );
 
@@ -664,6 +669,43 @@ try {
             ]);
 
             $penyerahanController->foto();
+            break;
+
+        /*
+        |--------------------------------------------------------------------------
+        | PENGEMBALIAN PERALATAN
+        |--------------------------------------------------------------------------
+        */
+        case 'pengembalian':
+            AuthMiddleware::requireRole([
+                'Petugas Gudang'
+            ]);
+
+            $pengembalianController->index();
+            break;
+
+        case 'pengembalian-detail':
+            AuthMiddleware::requireRole([
+                'Petugas Gudang'
+            ]);
+
+            $pengembalianController->detail();
+            break;
+
+        case 'pengembalian-store':
+            AuthMiddleware::requireRole([
+                'Petugas Gudang'
+            ]);
+
+            $pengembalianController->store();
+            break;
+
+        case 'pengembalian-foto':
+            AuthMiddleware::requireRole([
+                'Petugas Gudang'
+            ]);
+
+            $pengembalianController->foto();
             break;
 
         // Proses logout

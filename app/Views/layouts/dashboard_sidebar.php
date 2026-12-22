@@ -100,14 +100,14 @@ $menus = [
             'page' => 'alokasi-unit'
         ],
         [
-            'label' => 'Penyerahan Barang',
+            'label' => 'Penyerahan Peralatan',
             'icon' => 'bi-box-arrow-up',
             'page' => 'penyerahan'
         ],
         [
-            'label' => 'Pengembalian Barang',
+            'label' => 'Pengembalian Peralatan',
             'icon' => 'bi-box-arrow-in-down',
-            'page' => null
+            'page' => 'pengembalian'
         ],
         [
             'label' => 'Pemeriksaan Kondisi',
