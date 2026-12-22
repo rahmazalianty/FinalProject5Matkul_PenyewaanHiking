@@ -279,9 +279,10 @@ require __DIR__ . '/../layouts/dashboard_header.php';
 
                     <small class="text-muted">
 
-                        <?= empty($riwayatPengembalian)
+                        <?= $penyewaan['status_penyewaan']
+                            === 'Aktif'
                             ? 'Tanggal Hari Ini'
-                            : 'Tanggal Aktual Pengembalian' ?>
+                            : 'Tanggal Pengembalian Terakhir' ?>
 
                     </small>
 
@@ -635,9 +636,15 @@ require __DIR__ . '/../layouts/dashboard_header.php';
                                     class="form-select status-pengembalian"
                                     required
                                 >
-
-                                    <option value="">
-                                        Pilih status
+                                    <option
+                                        value="Belum Dikembalikan"
+                                        <?= ($inputLama['status_pengembalian']
+                                            ?? 'Belum Dikembalikan')
+                                            === 'Belum Dikembalikan'
+                                            ? 'selected'
+                                            : '' ?>
+                                    >
+                                        Belum Dikembalikan
                                     </option>
 
                                     <option
@@ -832,8 +839,8 @@ require __DIR__ . '/../layouts/dashboard_header.php';
 
                         <i class="bi bi-info-circle me-2"></i>
 
-                        Pastikan seluruh unit sudah diperiksa
-                        sebelum menyimpan pengembalian.
+                        Pastikan unit yang dikembalikan sudah diperiksa.
+                        Pilih Belum Dikembalikan untuk unit yang masih dipinjam.
 
                     </div>
 
@@ -964,6 +971,7 @@ require __DIR__ . '/../layouts/dashboard_header.php';
                             <tr>
 
                                 <th>Unit</th>
+                                <th>Tanggal Pengembalian</th>
                                 <th>Status</th>
                                 <th>Kondisi Sebelum</th>
                                 <th>Kondisi Setelah</th>
@@ -996,6 +1004,25 @@ require __DIR__ . '/../layouts/dashboard_header.php';
 
                                             <?= $escape(
                                                 $item['nama_peralatan']
+                                            ) ?>
+
+                                        </small>
+
+                                    </td>
+                                    <td>
+
+                                        <div class="fw-semibold">
+
+                                            <?= $formatWaktu(
+                                                $item['tanggal_pengembalian']
+                                            ) ?>
+
+                                        </div>
+
+                                        <small class="text-muted">
+
+                                            <?= $escape(
+                                                $item['kode_pengembalian']
                                             ) ?>
 
                                         </small>
@@ -1148,14 +1175,29 @@ document.addEventListener('DOMContentLoaded', function () {
             const kembali =
                 status.value === 'Dikembalikan';
 
+            const belumKembali =
+                !hilang && !kembali;
+
+            const catatanWrapper =
+                catatan.closest('.col-12');
+
+            // Menampilkan pemeriksaan hanya
+            // untuk unit yang dikembalikan.
             kondisiWrapper.classList.toggle(
                 'd-none',
-                hilang
+                !kembali
             );
 
             fotoWrapper.classList.toggle(
                 'd-none',
-                hilang
+                !kembali
+            );
+
+            // Menampilkan catatan hanya untuk
+            // unit yang dikembalikan atau hilang.
+            catatanWrapper.classList.toggle(
+                'd-none',
+                belumKembali
             );
 
             pesanHilang.classList.toggle(
@@ -1163,17 +1205,24 @@ document.addEventListener('DOMContentLoaded', function () {
                 !hilang
             );
 
-            kondisi.disabled = hilang;
+            // Mengatur validasi formulir.
+            kondisi.disabled = !kembali;
 
             kondisi.required = kembali;
 
-            foto.disabled = hilang;
+            foto.disabled = !kembali;
+
+            catatan.disabled = belumKembali;
 
             catatan.required = hilang;
 
-            if (hilang) {
-
+            // Menghapus foto jika unit tidak
+            // sedang dikembalikan.
+            if (!kembali) {
                 foto.value = '';
+            }
+
+            if (hilang) {
 
                 labelCatatan.textContent =
                     'Catatan Kehilangan (Wajib)';
