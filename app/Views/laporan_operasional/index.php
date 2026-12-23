@@ -137,7 +137,7 @@ require __DIR__ . '/../layouts/dashboard_header.php';
         <div class="col-md-4">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body">
-                    <small class="text-muted">Total Pendapatan Bersih (Terverifikasi)</small>
+                    <small class="text-muted">Total Pendapatan Terverifikasi</small>
                     <h4 class="fw-bold text-primary mt-1 mb-0">
                         <?= $rupiah($ringkasanPendapatan['total_pendapatan']) ?>
                     </h4>
