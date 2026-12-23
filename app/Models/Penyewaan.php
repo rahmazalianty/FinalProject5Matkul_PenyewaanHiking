@@ -662,4 +662,95 @@ class Penyewaan
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+    /**
+     * Memeriksa apakah masih terdapat alokasi unit
+     * selain Dikembalikan, Hilang, atau Dibatalkan.
+     */
+    public function hasAlokasiBelumSelesai(
+        int $idPenyewaan
+    ): bool {
+        $sql = "SELECT 1
+                FROM alokasi_unit au
+                INNER JOIN detail_penyewaan dp
+                    ON au.id_detail_penyewaan =
+                        dp.id_detail_penyewaan
+                WHERE dp.id_penyewaan = :id_penyewaan
+                    AND au.status_alokasi NOT IN (
+                        'Dikembalikan',
+                        'Hilang',
+                        'Dibatalkan'
+                    )
+                LIMIT 1";
+
+        $stmt = $this->connection->prepare($sql);
+        $stmt->bindValue(
+            ':id_penyewaan',
+            $idPenyewaan,
+            PDO::PARAM_INT
+        );
+        $stmt->execute();
+
+        return $stmt->fetchColumn() !== false;
+    }
+
+    /**
+     * Memeriksa apakah seluruh unit berstatus Dikembalikan
+     * sudah memiliki pemeriksaan Setelah Pengembalian.
+     */
+    public function hasUnitDikembalikanBelumDiperiksa(
+        int $idPenyewaan
+    ): bool {
+        $sql = "SELECT 1
+                FROM alokasi_unit au
+                INNER JOIN detail_penyewaan dp
+                    ON au.id_detail_penyewaan =
+                        dp.id_detail_penyewaan
+                LEFT JOIN pemeriksaan pm
+                    ON au.id_alokasi = pm.id_alokasi
+                    AND pm.jenis_pemeriksaan =
+                        'Setelah Pengembalian'
+                WHERE dp.id_penyewaan = :id_penyewaan
+                    AND au.status_alokasi = 'Dikembalikan'
+                    AND pm.id_pemeriksaan IS NULL
+                LIMIT 1";
+
+        $stmt = $this->connection->prepare($sql);
+        $stmt->bindValue(
+            ':id_penyewaan',
+            $idPenyewaan,
+            PDO::PARAM_INT
+        );
+        $stmt->execute();
+
+        return $stmt->fetchColumn() !== false;
+    }
+
+    /**
+     * Mengubah status penyewaan menjadi Selesai
+     * hanya jika status saat ini adalah Dikembalikan.
+     */
+    public function selesaikanPenyewaan(
+        int $idPenyewaan
+    ): bool {
+        if (!$this->connection->inTransaction()) {
+            throw new LogicException(
+                'Penyelesaian penyewaan memerlukan transaksi database.'
+            );
+        }
+
+        $sql = "UPDATE penyewaan
+                SET status_penyewaan = 'Selesai'
+                WHERE id_penyewaan = :id_penyewaan
+                    AND status_penyewaan = 'Dikembalikan'";
+
+        $stmt = $this->connection->prepare($sql);
+        $stmt->bindValue(
+            ':id_penyewaan',
+            $idPenyewaan,
+            PDO::PARAM_INT
+        );
+        $stmt->execute();
+
+        return $stmt->rowCount() === 1;
+    }
 }

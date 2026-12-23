@@ -928,4 +928,33 @@ class Denda
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+    /**
+     * Memeriksa apakah masih terdapat denda
+     * berstatus Diusulkan pada transaksi penyewaan.
+     */
+    public function hasDendaDiusulkanByPenyewaan(
+        int $idPenyewaan
+    ): bool {
+        $sql = "SELECT 1
+                FROM denda d
+                INNER JOIN detail_pengembalian dpg
+                    ON d.id_detail_pengembalian =
+                        dpg.id_detail_pengembalian
+                INNER JOIN pengembalian pg
+                    ON dpg.id_pengembalian =
+                        pg.id_pengembalian
+                WHERE pg.id_penyewaan = :id_penyewaan
+                    AND d.status_denda = 'Diusulkan'
+                LIMIT 1";
+
+        $stmt = $this->connection->prepare($sql);
+        $stmt->bindValue(
+            ':id_penyewaan',
+            $idPenyewaan,
+            PDO::PARAM_INT
+        );
+        $stmt->execute();
+
+        return $stmt->fetchColumn() !== false;
+    }
 }

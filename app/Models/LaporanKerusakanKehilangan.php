@@ -912,4 +912,36 @@ class LaporanKerusakanKehilangan
                 (int) ($statistik['total_ditolak'] ?? 0)
         ];
     }
+    /**
+     * Memeriksa apakah terdapat laporan kerusakan
+     * atau kehilangan yang masih membutuhkan keputusan.
+     */
+    public function hasLaporanBelumSelesaiByPenyewaan(
+        int $idPenyewaan
+    ): bool {
+        $sql = "SELECT 1
+                FROM laporan_kerusakan_kehilangan lkk
+                INNER JOIN detail_pengembalian dpg
+                    ON lkk.id_detail_pengembalian =
+                        dpg.id_detail_pengembalian
+                INNER JOIN pengembalian pg
+                    ON dpg.id_pengembalian =
+                        pg.id_pengembalian
+                WHERE pg.id_penyewaan = :id_penyewaan
+                    AND lkk.status_laporan IN (
+                        'Menunggu Verifikasi',
+                        'Perlu Revisi'
+                    )
+                LIMIT 1";
+
+        $stmt = $this->connection->prepare($sql);
+        $stmt->bindValue(
+            ':id_penyewaan',
+            $idPenyewaan,
+            PDO::PARAM_INT
+        );
+        $stmt->execute();
+
+        return $stmt->fetchColumn() !== false;
+    }
 }

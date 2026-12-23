@@ -6,6 +6,9 @@ require_once __DIR__ . '/../Models/Penyewaan.php';
 require_once __DIR__ . '/../Models/Pengguna.php';
 require_once __DIR__ . '/../Models/Ketersediaan.php';
 require_once __DIR__ . '/KetersediaanService.php';
+require_once __DIR__ . '/../Models/Pembayaran.php';
+require_once __DIR__ . '/../Models/Denda.php';
+require_once __DIR__ . '/../Models/LaporanKerusakanKehilangan.php';
 
 class KonfirmasiPenyewaanService
 {
@@ -18,6 +21,12 @@ class KonfirmasiPenyewaanService
     private Ketersediaan $ketersediaanModel;
 
     private KetersediaanService $ketersediaanService;
+
+    private Pembayaran $pembayaranModel;
+
+    private Denda $dendaModel;
+
+    private LaporanKerusakanKehilangan $laporanModel;
 
     /**
      * Inisialisasi Model dan Service
@@ -40,6 +49,18 @@ class KonfirmasiPenyewaanService
         );
 
         $this->ketersediaanService = new KetersediaanService(
+            $connection
+        );
+
+        $this->pembayaranModel = new Pembayaran(
+            $connection
+        );
+
+        $this->dendaModel = new Denda(
+            $connection
+        );
+
+        $this->laporanModel = new LaporanKerusakanKehilangan(
             $connection
         );
     }
@@ -88,7 +109,8 @@ class KonfirmasiPenyewaanService
         return $this->penyewaanModel
             ->getStatistikPengajuan();
     }
-        /**
+
+    /**
      * Mengambil detail pengajuan untuk
      * diperiksa oleh Petugas Administrasi.
      */
@@ -115,10 +137,23 @@ class KonfirmasiPenyewaanService
         $riwayatStatus = $this->penyewaanModel
             ->getRiwayatStatus($idPenyewaan);
 
+        $kelayakanPenyelesaian =
+            $penyewaan['status_penyewaan'] === 'Dikembalikan'
+                ? $this->evaluasiSyaratPenyelesaian(
+                    $idPenyewaan,
+                    $penyewaan['status_penyewaan'],
+                    false
+                )
+                : [
+                    'boleh_selesai' => false,
+                    'kendala' => []
+                ];
+
         return [
             'penyewaan' => $penyewaan,
             'detail_peralatan' => $detailPeralatan,
-            'riwayat_status' => $riwayatStatus
+            'riwayat_status' => $riwayatStatus,
+            'kelayakan_penyelesaian' => $kelayakanPenyelesaian
         ];
     }
         /**
@@ -436,5 +471,219 @@ class KonfirmasiPenyewaanService
                 'errors' => []
             ];
         }
+    }
+    /**
+     * Mengubah nominal desimal ke satuan sen integer.
+     */
+    private function nominalKeSen(
+        string $nominal
+    ): ?int {
+        $nominal = trim($nominal);
+
+        if (!preg_match(
+            '/\A[0-9]{1,16}(?:\.[0-9]{1,2})?\z/',
+            $nominal
+        )) {
+            return null;
+        }
+
+        $bagian = explode('.', $nominal, 2);
+        $rupiah = (int) $bagian[0];
+        $desimal = (int) str_pad(
+            $bagian[1] ?? '',
+            2,
+            '0',
+            STR_PAD_RIGHT
+        );
+
+        return ($rupiah * 100) + $desimal;
+    }
+
+    /**
+     * Memeriksa seluruh syarat penyelesaian transaksi.
+     */
+    private function evaluasiSyaratPenyelesaian(
+        int $idPenyewaan,
+        string $statusPenyewaan,
+        bool $kunciPembayaran
+    ): array {
+        $kendala = [];
+
+        if ($statusPenyewaan !== 'Dikembalikan') {
+            $kendala[] =
+                'Status penyewaan harus Dikembalikan.';
+        }
+
+        if ($this->penyewaanModel
+            ->hasAlokasiBelumSelesai($idPenyewaan)
+        ) {
+            $kendala[] =
+                'Masih ada unit yang belum Dikembalikan, Hilang, atau Dibatalkan.';
+        }
+
+        if ($this->penyewaanModel
+            ->hasUnitDikembalikanBelumDiperiksa($idPenyewaan)
+        ) {
+            $kendala[] =
+                'Masih ada unit dikembalikan yang belum memiliki pemeriksaan Setelah Pengembalian.';
+        }
+
+        if ($this->laporanModel
+            ->hasLaporanBelumSelesaiByPenyewaan($idPenyewaan)
+        ) {
+            $kendala[] =
+                'Masih ada laporan kerusakan atau kehilangan yang membutuhkan keputusan.';
+        }
+
+        if ($this->dendaModel
+            ->hasDendaDiusulkanByPenyewaan($idPenyewaan)
+        ) {
+            $kendala[] =
+                'Masih ada denda berstatus Diusulkan.';
+        }
+
+        $pembayaranSewaMenunggu = $this->pembayaranModel
+            ->getPembayaranMenunggu(
+                $idPenyewaan,
+                'Sewa',
+                $kunciPembayaran
+            );
+
+        $pembayaranDendaMenunggu = $this->pembayaranModel
+            ->getPembayaranMenunggu(
+                $idPenyewaan,
+                'Denda',
+                $kunciPembayaran
+            );
+
+        if (
+            $pembayaranSewaMenunggu !== null
+            || $pembayaranDendaMenunggu !== null
+        ) {
+            $kendala[] =
+                'Masih ada pembayaran yang berstatus Menunggu Verifikasi.';
+        }
+
+        $tagihanSewaSen = $this->nominalKeSen(
+            $this->pembayaranModel
+                ->getTotalTagihanSewa($idPenyewaan)
+        );
+        $dibayarSewaSen = $this->nominalKeSen(
+            $this->pembayaranModel
+                ->getTotalPembayaranTerverifikasi(
+                    $idPenyewaan,
+                    'Sewa'
+                )
+        );
+
+        if (
+            $tagihanSewaSen === null
+            || $dibayarSewaSen === null
+            || $tagihanSewaSen <= 0
+            || $dibayarSewaSen < $tagihanSewaSen
+        ) {
+            $kendala[] =
+                'Pembayaran sewa belum terverifikasi dan lunas.';
+        }
+
+        $tagihanDendaSen = $this->nominalKeSen(
+            $this->dendaModel
+                ->getTotalTagihanDenda($idPenyewaan)
+        );
+        $dibayarDendaSen = $this->nominalKeSen(
+            $this->pembayaranModel
+                ->getTotalPembayaranTerverifikasi(
+                    $idPenyewaan,
+                    'Denda'
+                )
+        );
+
+        if (
+            $tagihanDendaSen === null
+            || $dibayarDendaSen === null
+            || ($tagihanDendaSen > 0
+                && $dibayarDendaSen < $tagihanDendaSen)
+        ) {
+            $kendala[] =
+                'Seluruh denda yang Disetujui belum lunas.';
+        }
+
+        return [
+            'boleh_selesai' => empty($kendala),
+            'kendala' => $kendala
+        ];
+    }
+
+    /**
+     * Menyelesaikan transaksi penyewaan secara atomik
+     * oleh Petugas Administrasi.
+     */
+    public function selesaikanPenyewaan(
+        int $idPenyewaan,
+        int $idPetugas
+    ): array {
+        return $this->prosesKeputusan(
+            $idPetugas,
+            function () use (
+                $idPenyewaan,
+                $idPetugas
+            ): array {
+                // Mengunci data penyewaan.
+                $penyewaan = $this->penyewaanModel
+                    ->lockPenyewaan($idPenyewaan);
+
+                if ($penyewaan === null) {
+                    throw new DomainException(
+                        'Transaksi penyewaan tidak ditemukan.'
+                    );
+                }
+
+                // Memvalidasi ulang seluruh syarat di server.
+                $evaluasi = $this->evaluasiSyaratPenyelesaian(
+                    $idPenyewaan,
+                    $penyewaan['status_penyewaan'],
+                    true
+                );
+
+                if (!$evaluasi['boleh_selesai']) {
+                    throw new DomainException(
+                        'Transaksi belum dapat diselesaikan: '
+                        . implode(' ', $evaluasi['kendala'])
+                    );
+                }
+
+                // Memperbarui status menjadi Selesai.
+                $berhasil = $this->penyewaanModel
+                    ->selesaikanPenyewaan($idPenyewaan);
+
+                if (!$berhasil) {
+                    throw new RuntimeException(
+                        'Gagal memperbarui status penyewaan menjadi Selesai.'
+                    );
+                }
+
+                // Mencatat riwayat perubahan status.
+                $berhasil = $this->penyewaanModel
+                    ->createRiwayatStatus(
+                        $idPenyewaan,
+                        $idPetugas,
+                        'Dikembalikan',
+                        'Selesai',
+                        'Transaksi penyewaan diselesaikan oleh Petugas Administrasi.'
+                    );
+
+                if (!$berhasil) {
+                    throw new RuntimeException(
+                        'Gagal menyimpan riwayat penyelesaian penyewaan.'
+                    );
+                }
+
+                return [
+                    'success' => true,
+                    'message' => 'Transaksi penyewaan berhasil diselesaikan.',
+                    'errors' => []
+                ];
+            }
+        );
     }
 }
