@@ -35,12 +35,12 @@ $menus = [
         [
             'label' => 'Verifikasi Laporan',
             'icon' => 'bi-clipboard-check',
-            'page' => null
+            'page' => 'laporan-kerusakan'
         ],
         [
             'label' => 'Persetujuan Denda',
             'icon' => 'bi-wallet2',
-            'page' => null
+            'page' => 'denda'
         ],
         [
             'label' => 'Laporan Usaha',
@@ -117,9 +117,13 @@ $menus = [
         [
             'label' => 'Kerusakan dan Kehilangan',
             'icon' => 'bi-exclamation-triangle',
-            'page' => null
+            'page' => 'laporan-kerusakan'
+        ],
+        [
+            'label' => 'Pengajuan Denda',
+            'icon' => 'bi-wallet2',
+            'page' => 'denda'
         ]
-
     ],
 
     // Menu Pelanggan
