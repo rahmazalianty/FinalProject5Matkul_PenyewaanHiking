@@ -155,6 +155,8 @@ class KonfirmasiPenyewaanController
 
         $riwayatStatus = $hasil['riwayat_status'];
 
+        $kelayakanPenyelesaian = $hasil['kelayakan_penyelesaian'];
+
         // Mengambil pesan notifikasi.
         $success = $_SESSION['konfirmasi_success'] ?? null;
 
@@ -338,6 +340,67 @@ class KonfirmasiPenyewaanController
             . $idPenyewaan
         );
     }
+    /**
+     * Memproses penyelesaian transaksi penyewaan
+     * oleh Petugas Administrasi.
+     */
+    public function selesaikan(): void
+    {
+        AuthMiddleware::requireRole([
+            'Petugas Administrasi'
+        ]);
+
+        $this->validateRequest();
+
+        $user = Session::user();
+
+        $idPetugas = (int) (
+            $user['id_pengguna'] ?? 0
+        );
+
+        $inputId = $this->getInput('id_penyewaan');
+
+        $idPenyewaan = ctype_digit($inputId)
+            ? (int) $inputId
+            : 0;
+
+        if ($idPenyewaan <= 0) {
+            $_SESSION['konfirmasi_error'] =
+                'ID penyewaan tidak valid.';
+
+            $this->redirect(
+                'index.php?page=konfirmasi-penyewaan'
+            );
+
+            return;
+        }
+
+        $hasil = $this->konfirmasiService
+            ->selesaikanPenyewaan(
+                $idPenyewaan,
+                $idPetugas
+            );
+
+        if (!$hasil['success']) {
+            $_SESSION['konfirmasi_error'] =
+                $hasil['message'];
+        } else {
+            unset(
+                $_SESSION['konfirmasi_error'],
+                $_SESSION['konfirmasi_errors'],
+                $_SESSION['konfirmasi_old']
+            );
+
+            $_SESSION['konfirmasi_success'] =
+                $hasil['message'];
+        }
+
+        $this->redirect(
+            'index.php?page=konfirmasi-penyewaan-detail&id='
+            . $idPenyewaan
+        );
+    }
+    
     /**
      * Mengambil input POST secara aman.
      */

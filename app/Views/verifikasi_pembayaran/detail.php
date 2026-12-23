@@ -28,11 +28,6 @@ $warna = $warnaStatus[$statusPembayaran]
 
 $idPembayaran = (int) $pembayaran['id_pembayaran'];
 
-$nominalSesuai =
-    (string) $pembayaran['jumlah_pembayaran']
-        === (string) $totalTagihan
-    && (string) $totalTagihan !== '0.00';
-
 $catatanLama = $old['catatan_verifikasi'] ?? '';
 
 $aksiLama = $old['aksi'] ?? '';
@@ -521,7 +516,12 @@ require __DIR__ . '/../layouts/dashboard_header.php';
                     </h5>
 
                     <small class="text-muted">
-                        Total Tagihan Sewa
+
+                        <?= $pembayaran['jenis_pembayaran']
+                            === 'Denda'
+                            ? 'Total Tagihan Denda'
+                            : 'Total Tagihan Sewa' ?>
+
                     </small>
 
                     <h3 class="fw-bold text-success mb-3">
@@ -529,6 +529,26 @@ require __DIR__ . '/../layouts/dashboard_header.php';
                         <?= $rupiah($totalTagihan) ?>
 
                     </h3>
+
+                    <?php if (
+                        $pembayaran['jenis_pembayaran']
+                        === 'Denda'
+                    ): ?>
+
+                        <small class="text-muted">
+
+                            Total Denda Terverifikasi
+
+                        </small>
+
+                        <h5 class="fw-semibold
+                                   text-success mb-3">
+
+                            <?= $rupiah($totalDibayar) ?>
+
+                        </h5>
+
+                    <?php endif; ?>
 
                     <small class="text-muted">
                         Nominal Pembayaran
@@ -549,8 +569,8 @@ require __DIR__ . '/../layouts/dashboard_header.php';
 
                             <i class="bi bi-check-circle me-2"></i>
 
-                            Nominal yang dimasukkan pelanggan
-                            sesuai dengan total tagihan.
+                            Nominal pembayaran memenuhi
+                            ketentuan tagihan.
 
                         </div>
 
@@ -561,8 +581,8 @@ require __DIR__ . '/../layouts/dashboard_header.php';
                             <i class="bi bi-exclamation-circle me-2">
                             </i>
 
-                            Nominal pembayaran tidak sesuai
-                            dengan total tagihan.
+                            Nominal pembayaran tidak memenuhi
+                            ketentuan tagihan.
 
                         </div>
 

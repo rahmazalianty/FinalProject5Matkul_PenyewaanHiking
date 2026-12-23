@@ -28,6 +28,7 @@ require_once __DIR__ . '/../app/Controllers/PenyerahanController.php';
 require_once __DIR__ . '/../app/Controllers/PengembalianController.php';
 require_once __DIR__ . '/../app/Controllers/LaporanKerusakanKehilanganController.php';
 require_once __DIR__ . '/../app/Controllers/DendaController.php';
+require_once __DIR__ . '/../app/Controllers/LaporanOperasionalController.php';
 require_once __DIR__ . '/../app/Middleware/AuthMiddleware.php';
 
 try {
@@ -111,6 +112,11 @@ try {
 
     $dendaController = new DendaController(
         $connection
+    );
+
+    $laporanOperasionalController =
+        new LaporanOperasionalController(
+            $connection
     );
 
     // Mengambil halaman dari URL
@@ -547,6 +553,13 @@ try {
             $konfirmasiPenyewaanController->tolak();
             break;
 
+        case 'konfirmasi-penyewaan-selesaikan':
+            AuthMiddleware::requireRole([
+                'Petugas Administrasi'
+            ]);
+            $konfirmasiPenyewaanController->selesaikan();
+            break;
+
         /*
         |--------------------------------------------------------------------------
         | PEMBAYARAN PENYEWAAN
@@ -566,6 +579,33 @@ try {
         case 'pembayaran-bukti':
             AuthMiddleware::requireRole(['Pelanggan']);
             $pembayaranController->bukti();
+            break;
+
+        /*
+        |--------------------------------------------------------------------------
+        | INFORMASI DAN PEMBAYARAN DENDA PELANGGAN
+        |--------------------------------------------------------------------------
+        */
+
+        case 'denda-pelanggan':
+            AuthMiddleware::requireRole([
+                'Pelanggan'
+            ]);
+            $pembayaranController->daftarDenda();
+            break;
+
+        case 'denda-pelanggan-detail':
+            AuthMiddleware::requireRole([
+                'Pelanggan'
+            ]);
+            $pembayaranController->detailDenda();
+            break;
+
+        case 'denda-pelanggan-store':
+            AuthMiddleware::requireRole([
+                'Pelanggan'
+            ]);
+            $pembayaranController->storeDenda();
             break;
 
         /*
@@ -792,12 +832,6 @@ try {
             $laporanKerusakanKehilanganController->foto();
             break;
 
-        /*
-        |--------------------------------------------------------------------------
-        | PENGAJUAN DAN PERSETUJUAN DENDA
-        |--------------------------------------------------------------------------
-        */
-
         case 'denda':
             AuthMiddleware::requireRole([
                 'Admin',
@@ -834,6 +868,17 @@ try {
             ]);
             $dendaController->persetujuan();
             break;
+        
+        /*
+        |--------------------------------------------------------------------------
+        | LAPORAN USAHA DAN OPERASIONAL
+        |--------------------------------------------------------------------------
+        */
+
+        case 'laporan-operasional':
+            AuthMiddleware::requireRole(['Admin']);
+            $laporanOperasionalController->index();
+            break;
 
         // Proses logout
         case 'logout':
@@ -857,11 +902,7 @@ try {
     }
 
 } catch (Throwable $e) {
-
     error_log($e->getMessage());
-
     http_response_code(500);
-
-    echo 'Terjadi kesalahan pada sistem. '
-        . 'Silakan coba kembali nanti.';
+    echo 'Terjadi kesalahan pada sistem. Silakan coba kembali nanti.';
 }

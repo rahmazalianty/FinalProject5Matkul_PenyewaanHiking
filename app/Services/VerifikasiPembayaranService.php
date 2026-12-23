@@ -5,6 +5,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../Models/Pembayaran.php';
 require_once __DIR__ . '/../Models/Penyewaan.php';
 require_once __DIR__ . '/../Models/Pengguna.php';
+require_once __DIR__ . '/../Models/Denda.php';
 require_once __DIR__ . '/BuktiTransferUploadService.php';
 
 class VerifikasiPembayaranService
@@ -12,6 +13,8 @@ class VerifikasiPembayaranService
     private PDO $connection;
 
     private Pembayaran $pembayaranModel;
+
+    private Denda $dendaModel;
 
     private Penyewaan $penyewaanModel;
 
@@ -27,6 +30,10 @@ class VerifikasiPembayaranService
         $this->connection = $connection;
 
         $this->pembayaranModel = new Pembayaran(
+            $connection
+        );
+
+        $this->dendaModel = new Denda(
             $connection
         );
 
@@ -92,6 +99,10 @@ class VerifikasiPembayaranService
      * Mengambil detail pembayaran untuk
      * diperiksa oleh Petugas Administrasi.
      */
+    /**
+     * Mengambil detail pembayaran sewa dan denda
+     * untuk diperiksa Petugas Administrasi.
+     */
     public function getDetailPembayaran(
         int $idPembayaran
     ): ?array {
@@ -106,18 +117,21 @@ class VerifikasiPembayaranService
                 $idPembayaran
             );
 
-        // Memastikan pembayaran tersedia
-        // dan merupakan pembayaran sewa.
+        // Memastikan jenis pembayaran valid.
         if (
             $pembayaran === null
-            || $pembayaran['jenis_pembayaran'] !== 'Sewa'
+
+            || !in_array(
+                $pembayaran['jenis_pembayaran'],
+                ['Sewa', 'Denda'],
+                true
+            )
         ) {
             return null;
         }
 
-        $idPenyewaan = (int) (
-            $pembayaran['id_penyewaan']
-        );
+        $idPenyewaan = (int)
+            $pembayaran['id_penyewaan'];
 
         // Mengambil informasi penyewaan.
         $penyewaan = $this->penyewaanModel
@@ -129,31 +143,115 @@ class VerifikasiPembayaranService
             return null;
         }
 
-        // Menghitung total tagihan sewa.
-        $totalTagihan = $this->pembayaranModel
-            ->getTotalTagihanSewa(
-                $idPenyewaan
+        $jenisPembayaran =
+            $pembayaran['jenis_pembayaran'];
+
+        $totalDibayar = '0.00';
+        $nominalSesuai = false;
+
+        // Mengambil tagihan sesuai jenis pembayaran.
+        if ($jenisPembayaran === 'Sewa') {
+
+            $totalTagihan = $this->pembayaranModel
+                ->getTotalTagihanSewa(
+                    $idPenyewaan
+                );
+
+            $nominalSesuai =
+                $totalTagihan !== '0.00'
+
+                && $totalTagihan === (string)
+                    $pembayaran['jumlah_pembayaran'];
+
+            $statusPenyewaanValid =
+                $penyewaan['status_penyewaan']
+                    === 'Dikonfirmasi';
+
+        } else {
+
+            // Mengambil total denda yang disetujui.
+            $totalTagihan = $this->dendaModel
+                ->getTotalTagihanDenda(
+                    $idPenyewaan
+                );
+
+            // Mengambil pembayaran denda terverifikasi.
+            $totalDibayar = $this->pembayaranModel
+                ->getTotalPembayaranTerverifikasi(
+                    $idPenyewaan,
+                    'Denda'
+                );
+
+            // Membandingkan nominal pembayaran.
+            $tagihanSen = $this->nominalKeSen(
+                $totalTagihan
             );
 
-        // Memeriksa apakah bukti transfer tersedia.
+            $dibayarSen = $this->nominalKeSen(
+                $totalDibayar
+            );
+
+            $nominalSen = $this->nominalKeSen(
+                (string) $pembayaran['jumlah_pembayaran']
+            );
+
+            if (
+                $tagihanSen !== null
+                && $dibayarSen !== null
+                && $nominalSen !== null
+                && $nominalSen > 0
+            ) {
+                if (
+                    $pembayaran['status_pembayaran']
+                    === 'Terverifikasi'
+                ) {
+                    $nominalSesuai =
+                        $dibayarSen >= $nominalSen
+
+                        && $dibayarSen <= $tagihanSen;
+
+                } else {
+                    $nominalSesuai =
+                        $nominalSen <= max(
+                            0,
+                            $tagihanSen - $dibayarSen
+                        );
+                }
+            }
+
+            $statusPenyewaanValid = in_array(
+                $penyewaan['status_penyewaan'],
+                ['Aktif', 'Dikembalikan'],
+                true
+            );
+        }
+
+        // Memeriksa keberadaan bukti transfer.
         $buktiTersedia = $this->uploadService
             ->getPath(
                 $pembayaran['lokasi_bukti_transfer']
             ) !== null;
 
-        // Menentukan apakah pembayaran masih
-        // dapat diproses oleh petugas.
+        // Menentukan kelayakan proses verifikasi.
         $bolehVerifikasi =
             $pembayaran['status_pembayaran']
                 === 'Menunggu Verifikasi'
-            && $penyewaan['status_penyewaan']
-                === 'Dikonfirmasi';
+
+            && $statusPenyewaanValid;
 
         return [
             'pembayaran' => $pembayaran,
+
             'penyewaan' => $penyewaan,
+
             'total_tagihan' => $totalTagihan,
+
+            'total_dibayar' => $totalDibayar,
+
+            'nominal_sesuai' => $nominalSesuai,
+
             'bukti_tersedia' => $buktiTersedia,
+
             'boleh_verifikasi' => $bolehVerifikasi
         ];
     }
@@ -209,11 +307,14 @@ class VerifikasiPembayaranService
                 $idPembayaran
             );
 
-        // Memastikan pembayaran tersedia
-        // dan merupakan pembayaran sewa.
+        // Memastikan jenis pembayaran valid.
         if (
             $pembayaran === null
-            || $pembayaran['jenis_pembayaran'] !== 'Sewa'
+            || !in_array(
+                $pembayaran['jenis_pembayaran'],
+                ['Sewa', 'Denda'],
+                true
+            )
         ) {
             return null;
         }
@@ -294,9 +395,9 @@ class VerifikasiPembayaranService
             $alasan
         );
     }
-        /**
+    /**
      * Memvalidasi dan menyimpan keputusan
-     * verifikasi atau penolakan pembayaran.
+     * verifikasi pembayaran sewa atau denda.
      */
     private function prosesKeputusan(
         int $idPembayaran,
@@ -308,25 +409,23 @@ class VerifikasiPembayaranService
 
         $catatan = trim($catatan ?? '');
 
-        // Validasi ID pembayaran.
+        // Memvalidasi ID pembayaran.
         if ($idPembayaran <= 0) {
             $errors['id_pembayaran'] =
                 'ID pembayaran tidak valid.';
         }
 
-        // Validasi status keputusan.
-        if (
-            !in_array(
-                $status,
-                ['Terverifikasi', 'Ditolak'],
-                true
-            )
-        ) {
+        // Memvalidasi keputusan petugas.
+        if (!in_array(
+            $status,
+            ['Terverifikasi', 'Ditolak'],
+            true
+        )) {
             $errors['status_pembayaran'] =
                 'Status pembayaran tidak valid.';
         }
 
-        // Alasan wajib diisi jika pembayaran ditolak.
+        // Alasan penolakan wajib diisi.
         if (
             $status === 'Ditolak'
             && $catatan === ''
@@ -335,13 +434,12 @@ class VerifikasiPembayaranService
                 'Alasan penolakan wajib diisi.';
         }
 
-        // Membatasi panjang catatan.
+        // Memvalidasi panjang catatan.
         if (mb_strlen($catatan) > 1000) {
             $errors['catatan_verifikasi'] =
                 'Catatan verifikasi maksimal 1000 karakter.';
         }
 
-        // Menghentikan proses jika input tidak valid.
         if (!empty($errors)) {
             return [
                 'success' => false,
@@ -351,7 +449,7 @@ class VerifikasiPembayaranService
             ];
         }
 
-        // Memastikan Service mengelola transaksinya sendiri.
+        // Memastikan transaksi database tersendiri.
         if ($this->connection->inTransaction()) {
             return [
                 'success' => false,
@@ -362,15 +460,12 @@ class VerifikasiPembayaranService
         }
 
         try {
-            // Memvalidasi identitas dan peran petugas.
+            // Memvalidasi peran dan status akun petugas.
             if (!$this->validasiPetugas($idPetugas)) {
                 throw new DomainException(
                     'Petugas tidak memiliki hak verifikasi.'
                 );
             }
-
-            // Memulai transaksi database.
-            $this->connection->beginTransaction();
 
             // Mengambil informasi awal pembayaran.
             $dataAwal = $this->pembayaranModel
@@ -384,11 +479,13 @@ class VerifikasiPembayaranService
                 );
             }
 
-            $idPenyewaan = (int) (
-                $dataAwal['id_penyewaan']
-            );
+            $idPenyewaan = (int)
+                $dataAwal['id_penyewaan'];
 
-            // Mengunci penyewaan terlebih dahulu.
+            // Memulai transaksi database.
+            $this->connection->beginTransaction();
+
+            // Mengunci transaksi penyewaan.
             $penyewaan = $this->penyewaanModel
                 ->lockPenyewaan(
                     $idPenyewaan
@@ -408,6 +505,7 @@ class VerifikasiPembayaranService
 
             if (
                 $pembayaran === null
+
                 || (int) $pembayaran['id_penyewaan']
                     !== $idPenyewaan
             ) {
@@ -416,10 +514,22 @@ class VerifikasiPembayaranService
                 );
             }
 
-            // Memastikan pembayaran merupakan pembayaran sewa.
-            if (
-                $pembayaran['jenis_pembayaran'] !== 'Sewa'
-            ) {
+            // Memeriksa kembali hak akses petugas.
+            if (!$this->validasiPetugas($idPetugas)) {
+                throw new DomainException(
+                    'Hak akses petugas tidak valid.'
+                );
+            }
+
+            $jenisPembayaran =
+                $pembayaran['jenis_pembayaran'];
+
+            // Memvalidasi jenis pembayaran.
+            if (!in_array(
+                $jenisPembayaran,
+                ['Sewa', 'Denda'],
+                true
+            )) {
                 throw new DomainException(
                     'Jenis pembayaran tidak valid.'
                 );
@@ -428,69 +538,173 @@ class VerifikasiPembayaranService
             // Mencegah verifikasi berulang.
             if (
                 $pembayaran['status_pembayaran']
-                    !== 'Menunggu Verifikasi'
+                !== 'Menunggu Verifikasi'
             ) {
                 throw new DomainException(
                     'Pembayaran sudah diproses sebelumnya.'
                 );
             }
 
-            // Memastikan penyewaan telah dikonfirmasi.
-            if (
-                $penyewaan['status_penyewaan']
-                    !== 'Dikonfirmasi'
-            ) {
+            // Memeriksa status penyewaan sesuai
+            // dengan jenis pembayaran.
+            if ($jenisPembayaran === 'Sewa') {
+
+                $statusPenyewaanValid =
+                    $penyewaan['status_penyewaan']
+                        === 'Dikonfirmasi';
+
+            } else {
+
+                $statusPenyewaanValid = in_array(
+                    $penyewaan['status_penyewaan'],
+                    ['Aktif', 'Dikembalikan'],
+                    true
+                );
+            }
+
+            if (!$statusPenyewaanValid) {
                 throw new DomainException(
                     'Status penyewaan tidak memungkinkan '
                     . 'proses verifikasi pembayaran.'
                 );
             }
 
-            // Pemeriksaan tambahan sebelum menyetujui pembayaran.
+            // Pemeriksaan tambahan apabila
+            // pembayaran akan disetujui.
             if ($status === 'Terverifikasi') {
 
-                // Memastikan tidak terdapat pembayaran aktif lain
-                // yang menghalangi persetujuan pembayaran ini.
-                $pembayaranAktif = $this->pembayaranModel
-                    ->getPembayaranAktif(
-                        $idPenyewaan,
-                        'Sewa',
-                        true
+                // Verifikasi pembayaran sewa.
+                if ($jenisPembayaran === 'Sewa') {
+
+                    $pembayaranAktif =
+                        $this->pembayaranModel
+                            ->getPembayaranAktif(
+                                $idPenyewaan,
+                                'Sewa',
+                                true
+                            );
+
+                    if (
+                        $pembayaranAktif === null
+
+                        || (int) $pembayaranAktif[
+                            'id_pembayaran'
+                        ] !== $idPembayaran
+                    ) {
+                        throw new DomainException(
+                            'Terdapat pembayaran aktif lain '
+                            . 'pada transaksi ini.'
+                        );
+                    }
+
+                    $totalTagihan =
+                        $this->pembayaranModel
+                            ->getTotalTagihanSewa(
+                                $idPenyewaan
+                            );
+
+                    $jumlahPembayaran =
+                        (string) $pembayaran[
+                            'jumlah_pembayaran'
+                        ];
+
+                    if (
+                        $totalTagihan === '0.00'
+
+                        || $totalTagihan
+                            !== $jumlahPembayaran
+                    ) {
+                        throw new DomainException(
+                            'Jumlah pembayaran tidak sesuai '
+                            . 'dengan total tagihan sewa.'
+                        );
+                    }
+
+                } else {
+
+                    // Verifikasi pembayaran denda.
+                    $pembayaranMenunggu =
+                        $this->pembayaranModel
+                            ->getPembayaranMenunggu(
+                                $idPenyewaan,
+                                'Denda',
+                                true
+                            );
+
+                    if (
+                        $pembayaranMenunggu === null
+
+                        || (int) $pembayaranMenunggu[
+                            'id_pembayaran'
+                        ] !== $idPembayaran
+                    ) {
+                        throw new DomainException(
+                            'Pembayaran denda tidak valid '
+                            . 'atau terdapat pembayaran lain.'
+                        );
+                    }
+
+                    // Mengambil total denda disetujui.
+                    $totalTagihan = $this->dendaModel
+                        ->getTotalTagihanDenda(
+                            $idPenyewaan
+                        );
+
+                    // Mengambil total pembayaran
+                    // yang sudah terverifikasi.
+                    $totalDibayar =
+                        $this->pembayaranModel
+                            ->getTotalPembayaranTerverifikasi(
+                                $idPenyewaan,
+                                'Denda'
+                            );
+
+                    // Mengubah nominal untuk perhitungan.
+                    $tagihanSen = $this->nominalKeSen(
+                        $totalTagihan
                     );
 
-                if (
-                    $pembayaranAktif === null
-                    || (int) $pembayaranAktif['id_pembayaran']
-                        !== $idPembayaran
-                ) {
-                    throw new DomainException(
-                        'Terdapat pembayaran aktif lain '
-                        . 'pada transaksi ini.'
+                    $dibayarSen = $this->nominalKeSen(
+                        $totalDibayar
                     );
+
+                    $nominalSen = $this->nominalKeSen(
+                        (string) $pembayaran[
+                            'jumlah_pembayaran'
+                        ]
+                    );
+
+                    if (
+                        $tagihanSen === null
+                        || $dibayarSen === null
+                        || $nominalSen === null
+                        || $nominalSen <= 0
+                    ) {
+                        throw new DomainException(
+                            'Nominal pembayaran denda tidak valid.'
+                        );
+                    }
+
+                    // Menghitung sisa tagihan.
+                    $sisaTagihanSen = max(
+                        0,
+                        $tagihanSen - $dibayarSen
+                    );
+
+                    // Mencegah pembayaran melebihi tagihan.
+                    if (
+                        $sisaTagihanSen <= 0
+
+                        || $nominalSen > $sisaTagihanSen
+                    ) {
+                        throw new DomainException(
+                            'Jumlah pembayaran melebihi '
+                            . 'sisa tagihan denda.'
+                        );
+                    }
                 }
 
-                // Memeriksa kembali total tagihan.
-                $totalTagihan = $this->pembayaranModel
-                    ->getTotalTagihanSewa(
-                        $idPenyewaan
-                    );
-
-                $jumlahPembayaran = (string) (
-                    $pembayaran['jumlah_pembayaran']
-                );
-
-                // Membandingkan nominal desimal dari database.
-                if (
-                    $totalTagihan === '0.00'
-                    || $totalTagihan !== $jumlahPembayaran
-                ) {
-                    throw new DomainException(
-                        'Jumlah pembayaran tidak sesuai '
-                        . 'dengan total tagihan.'
-                    );
-                }
-
-                // Memastikan bukti transfer tersedia dan valid.
+                // Memastikan bukti transfer valid.
                 $bukti = $this->getBuktiTransfer(
                     $idPembayaran,
                     $idPetugas
@@ -510,7 +724,9 @@ class VerifikasiPembayaranService
                     $idPembayaran,
                     $idPetugas,
                     $status,
-                    $catatan === '' ? null : $catatan
+                    $catatan === ''
+                        ? null
+                        : $catatan
                 );
 
             if (!$berhasil) {
@@ -519,23 +735,22 @@ class VerifikasiPembayaranService
                 );
             }
 
-            // Menyimpan perubahan secara permanen.
+            // Menyelesaikan transaksi database.
             $this->connection->commit();
 
             return [
                 'success' => true,
 
-                'message' => $status === 'Terverifikasi'
-                    ? 'Pembayaran berhasil diverifikasi.'
-                    : 'Pembayaran berhasil ditolak.',
+                'message' =>
+                    $status === 'Terverifikasi'
+                        ? 'Pembayaran berhasil diverifikasi.'
+                        : 'Pembayaran berhasil ditolak.',
 
                 'errors' => []
             ];
 
         } catch (DomainException $e) {
 
-            // Membatalkan transaksi ketika
-            // aturan bisnis tidak terpenuhi.
             if ($this->connection->inTransaction()) {
                 $this->connection->rollBack();
             }
@@ -548,7 +763,6 @@ class VerifikasiPembayaranService
 
         } catch (Throwable $e) {
 
-            // Membatalkan transaksi jika terjadi kesalahan.
             if ($this->connection->inTransaction()) {
                 $this->connection->rollBack();
             }
@@ -560,11 +774,42 @@ class VerifikasiPembayaranService
 
             return [
                 'success' => false,
+
                 'message' =>
                     'Terjadi kesalahan saat memproses pembayaran. '
                     . 'Silakan periksa kembali status pembayaran.',
+
                 'errors' => []
             ];
         }
+    }
+    /**
+     * Mengubah nominal pembayaran menjadi
+     * satuan terkecil tanpa floating point.
+     */
+    private function nominalKeSen(
+        string $nominal
+    ): ?int {
+        $nominal = trim($nominal);
+
+        if (!preg_match(
+            '/\A[0-9]{1,16}(?:\.[0-9]{1,2})?\z/',
+            $nominal
+        )) {
+            return null;
+        }
+
+        $bagian = explode('.', $nominal, 2);
+
+        $rupiah = (int) $bagian[0];
+
+        $desimal = (int) str_pad(
+            $bagian[1] ?? '',
+            2,
+            '0',
+            STR_PAD_RIGHT
+        );
+
+        return ($rupiah * 100) + $desimal;
     }
 }

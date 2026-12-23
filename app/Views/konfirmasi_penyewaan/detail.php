@@ -725,6 +725,48 @@ require __DIR__ . '/../layouts/dashboard_header.php';
 
             </div>
 
+            <?php if ($penyewaan['status_penyewaan'] === 'Dikembalikan'): ?>
+                <div class="card mt-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Penyelesaian Transaksi</h5>
+
+                        <?php if (!empty($kelayakanPenyelesaian['boleh_selesai'])): ?>
+                            <p class="text-success mb-3">
+                                Seluruh syarat pengembalian, pemeriksaan, laporan, dan pembayaran telah terpenuhi.
+                            </p>
+                            <form
+                                method="POST"
+                                action="index.php?page=konfirmasi-penyewaan-selesaikan"
+                                onsubmit="return confirm('Selesaikan transaksi penyewaan ini? Status akan berubah menjadi Selesai.');"
+                            >
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="<?= htmlspecialchars(Session::csrfToken(), ENT_QUOTES, 'UTF-8') ?>"
+                                >
+                                <input
+                                    type="hidden"
+                                    name="id_penyewaan"
+                                    value="<?= (int) $penyewaan['id_penyewaan'] ?>"
+                                >
+                                <button type="submit" class="btn btn-success">
+                                    Selesaikan Transaksi
+                                </button>
+                            </form>
+                        <?php else: ?>
+                            <p class="text-danger mb-2">
+                                Transaksi belum dapat diselesaikan karena:
+                            </p>
+                            <ul class="mb-0">
+                                <?php foreach (($kelayakanPenyelesaian['kendala'] ?? []) as $itemKendala): ?>
+                                    <li><?= htmlspecialchars($itemKendala, ENT_QUOTES, 'UTF-8') ?></li>
+                                <?php endforeach; ?>
+                            </ul>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            <?php endif; ?>
+
         </div>
 
     </div>

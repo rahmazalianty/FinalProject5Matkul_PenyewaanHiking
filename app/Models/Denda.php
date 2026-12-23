@@ -778,4 +778,183 @@ class Denda
 
         return (string) $stmt->fetchColumn();
     }
+    /**
+     * Mengambil daftar transaksi pelanggan
+     * yang telah memiliki keputusan denda.
+     */
+    public function getDaftarDendaPelanggan(
+        int $idPelanggan
+    ): array {
+        $sql = "SELECT
+                    p.id_penyewaan,
+                    p.kode_penyewaan,
+                    p.tanggal_mulai,
+                    p.tanggal_selesai,
+                    p.status_penyewaan,
+
+                    COUNT(d.id_denda) AS jumlah_denda,
+
+                    SUM(
+                        CASE
+                            WHEN d.status_denda = 'Disetujui'
+                            THEN d.nominal_disetujui
+                            ELSE 0.00
+                        END
+                    ) AS total_tagihan_denda,
+
+                    MAX(
+                        d.tanggal_persetujuan
+                    ) AS tanggal_keputusan_terakhir
+
+                FROM denda d
+
+                INNER JOIN detail_pengembalian dpg
+                    ON d.id_detail_pengembalian =
+                        dpg.id_detail_pengembalian
+
+                INNER JOIN pengembalian pg
+                    ON dpg.id_pengembalian =
+                        pg.id_pengembalian
+
+                INNER JOIN penyewaan p
+                    ON pg.id_penyewaan =
+                        p.id_penyewaan
+
+                WHERE p.id_pelanggan = :id_pelanggan
+
+                    AND d.status_denda IN (
+                        'Disetujui',
+                        'Dibebaskan'
+                    )
+
+                GROUP BY
+                    p.id_penyewaan,
+                    p.kode_penyewaan,
+                    p.tanggal_mulai,
+                    p.tanggal_selesai,
+                    p.status_penyewaan
+
+                ORDER BY
+                    tanggal_keputusan_terakhir DESC,
+                    p.id_penyewaan DESC";
+
+        $stmt = $this->connection->prepare($sql);
+
+        $stmt->bindValue(
+            ':id_pelanggan',
+            $idPelanggan,
+            PDO::PARAM_INT
+        );
+
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+    /**
+     * Mengambil rincian denda berdasarkan
+     * transaksi dan kepemilikan pelanggan.
+     */
+    public function getDendaByPenyewaan(
+        int $idPenyewaan,
+        int $idPelanggan
+    ): array {
+        $sql = "SELECT
+                    d.id_denda,
+                    d.jenis_denda,
+                    d.jumlah_hari_terlambat,
+                    d.tarif_denda_per_hari,
+                    d.nominal_usulan,
+                    d.nominal_disetujui,
+                    d.status_denda,
+                    d.deskripsi,
+                    d.catatan_persetujuan,
+                    d.tanggal_persetujuan,
+
+                    pg.tanggal_pengembalian,
+
+                    ui.kode_unit,
+                    pr.nama_peralatan
+
+                FROM denda d
+
+                INNER JOIN detail_pengembalian dpg
+                    ON d.id_detail_pengembalian =
+                        dpg.id_detail_pengembalian
+
+                INNER JOIN pengembalian pg
+                    ON dpg.id_pengembalian =
+                        pg.id_pengembalian
+
+                INNER JOIN penyewaan p
+                    ON pg.id_penyewaan =
+                        p.id_penyewaan
+
+                INNER JOIN alokasi_unit au
+                    ON dpg.id_alokasi =
+                        au.id_alokasi
+
+                INNER JOIN unit_inventaris ui
+                    ON au.id_unit =
+                        ui.id_unit
+
+                INNER JOIN detail_penyewaan dp
+                    ON au.id_detail_penyewaan =
+                        dp.id_detail_penyewaan
+
+                INNER JOIN peralatan pr
+                    ON dp.id_peralatan =
+                        pr.id_peralatan
+
+                WHERE p.id_penyewaan = :id_penyewaan
+
+                    AND p.id_pelanggan = :id_pelanggan
+
+                    AND d.status_denda IN (
+                        'Disetujui',
+                        'Dibebaskan'
+                    )
+
+                ORDER BY
+                    d.tanggal_persetujuan DESC,
+                    d.id_denda DESC";
+
+        $stmt = $this->connection->prepare($sql);
+
+        $stmt->execute([
+            'id_penyewaan' => $idPenyewaan,
+
+            'id_pelanggan' => $idPelanggan
+        ]);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+    /**
+     * Memeriksa apakah masih terdapat denda
+     * berstatus Diusulkan pada transaksi penyewaan.
+     */
+    public function hasDendaDiusulkanByPenyewaan(
+        int $idPenyewaan
+    ): bool {
+        $sql = "SELECT 1
+                FROM denda d
+                INNER JOIN detail_pengembalian dpg
+                    ON d.id_detail_pengembalian =
+                        dpg.id_detail_pengembalian
+                INNER JOIN pengembalian pg
+                    ON dpg.id_pengembalian =
+                        pg.id_pengembalian
+                WHERE pg.id_penyewaan = :id_penyewaan
+                    AND d.status_denda = 'Diusulkan'
+                LIMIT 1";
+
+        $stmt = $this->connection->prepare($sql);
+        $stmt->bindValue(
+            ':id_penyewaan',
+            $idPenyewaan,
+            PDO::PARAM_INT
+        );
+        $stmt->execute();
+
+        return $stmt->fetchColumn() !== false;
+    }
 }

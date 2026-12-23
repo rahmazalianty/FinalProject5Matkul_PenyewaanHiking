@@ -45,7 +45,7 @@ $menus = [
         [
             'label' => 'Laporan Usaha',
             'icon' => 'bi-bar-chart',
-            'page' => null
+            'page' => 'laporan-operasional'
         ]
 
     ],
@@ -59,12 +59,7 @@ $menus = [
             'page' => 'administrasi-dashboard'
         ],
         [
-            'label' => 'Data Penyewaan',
-            'icon' => 'bi-calendar-event',
-            'page' => null
-        ],
-        [
-            'label' => 'Konfirmasi Penyewaan',
+            'label' => 'Data & Konfirmasi Penyewaan',
             'icon' => 'bi-clipboard-check',
             'page' => 'konfirmasi-penyewaan'
         ],
@@ -73,11 +68,6 @@ $menus = [
             'icon' => 'bi-credit-card',
             'page' => 'verifikasi-pembayaran'
         ],
-        [
-            'label' => 'Data Pelanggan',
-            'icon' => 'bi-people',
-            'page' => null
-        ]
 
     ],
 
@@ -110,11 +100,6 @@ $menus = [
             'page' => 'pengembalian'
         ],
         [
-            'label' => 'Pemeriksaan Kondisi',
-            'icon' => 'bi-search',
-            'page' => null
-        ],
-        [
             'label' => 'Kerusakan dan Kehilangan',
             'icon' => 'bi-exclamation-triangle',
             'page' => 'laporan-kerusakan'
@@ -145,11 +130,6 @@ $menus = [
             'page' => 'penyewaan-create'
         ],
         [
-            'label' => 'Pembayaran',
-            'icon' => 'bi-credit-card',
-            'page' => null
-        ],
-        [
             'label' => 'Riwayat Penyewaan',
             'icon' => 'bi-clock-history',
             'page' => 'penyewaan'
@@ -157,7 +137,7 @@ $menus = [
         [
             'label' => 'Informasi Denda',
             'icon' => 'bi-exclamation-circle',
-            'page' => null
+            'page' => 'denda-pelanggan'
         ]
 
     ]

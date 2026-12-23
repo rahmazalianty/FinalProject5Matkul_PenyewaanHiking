@@ -662,6 +662,14 @@ require __DIR__ . '/../layouts/dashboard_header.php';
                                 : 'Lihat Pembayaran' ?>
                         </a>
 
+                        <a
+                            href="index.php?page=denda-pelanggan-detail&id=<?= (int) $penyewaan['id_penyewaan'] ?>"
+                            class="btn btn-outline-danger w-100 mt-2"
+                        >
+                            <i class="bi bi-exclamation-triangle me-2"></i>
+                            Lihat Denda
+                        </a>
+
                     <?php endif; ?>
 
                 </div>

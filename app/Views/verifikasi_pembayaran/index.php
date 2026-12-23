@@ -362,12 +362,17 @@ require __DIR__ . '/../layouts/dashboard_header.php';
 
                                         </span>
 
-                                        <div class="small text-muted">
+                                        <span class="badge mt-1 bg-<?=
+                                            $item['jenis_pembayaran']
+                                                === 'Denda'
+                                                ? 'warning text-dark'
+                                                : 'primary' ?>">
 
-                                            Pembayaran
-                                            #<?= (int) $item['id_pembayaran'] ?>
+                                            <?= $escape(
+                                                $item['jenis_pembayaran']
+                                            ) ?>
 
-                                        </div>
+                                        </span>
 
                                     </td>
 
