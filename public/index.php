@@ -27,6 +27,7 @@ require_once __DIR__ . '/../app/Controllers/AlokasiUnitController.php';
 require_once __DIR__ . '/../app/Controllers/PenyerahanController.php';
 require_once __DIR__ . '/../app/Controllers/PengembalianController.php';
 require_once __DIR__ . '/../app/Controllers/LaporanKerusakanKehilanganController.php';
+require_once __DIR__ . '/../app/Controllers/DendaController.php';
 require_once __DIR__ . '/../app/Middleware/AuthMiddleware.php';
 
 try {
@@ -106,6 +107,10 @@ try {
     $laporanKerusakanKehilanganController =
         new LaporanKerusakanKehilanganController(
             $connection
+    );
+
+    $dendaController = new DendaController(
+        $connection
     );
 
     // Mengambil halaman dari URL
@@ -785,6 +790,49 @@ try {
             ]);
 
             $laporanKerusakanKehilanganController->foto();
+            break;
+
+        /*
+        |--------------------------------------------------------------------------
+        | PENGAJUAN DAN PERSETUJUAN DENDA
+        |--------------------------------------------------------------------------
+        */
+
+        case 'denda':
+            AuthMiddleware::requireRole([
+                'Admin',
+                'Petugas Gudang'
+            ]);
+            $dendaController->index();
+            break;
+
+        case 'denda-create':
+            AuthMiddleware::requireRole([
+                'Petugas Gudang'
+            ]);
+            $dendaController->create();
+            break;
+
+        case 'denda-store':
+            AuthMiddleware::requireRole([
+                'Petugas Gudang'
+            ]);
+            $dendaController->store();
+            break;
+
+        case 'denda-detail':
+            AuthMiddleware::requireRole([
+                'Admin',
+                'Petugas Gudang'
+            ]);
+            $dendaController->detail();
+            break;
+
+        case 'denda-persetujuan':
+            AuthMiddleware::requireRole([
+                'Admin'
+            ]);
+            $dendaController->persetujuan();
             break;
 
         // Proses logout
