@@ -157,7 +157,7 @@ $menus = [
         [
             'label' => 'Informasi Denda',
             'icon' => 'bi-exclamation-circle',
-            'page' => null
+            'page' => 'denda-pelanggan'
         ]
 
     ]

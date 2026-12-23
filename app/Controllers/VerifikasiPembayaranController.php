@@ -155,6 +155,10 @@ class VerifikasiPembayaranController
 
         $totalTagihan = $hasil['total_tagihan'];
 
+        $totalDibayar = $hasil['total_dibayar'];
+
+        $nominalSesuai = $hasil['nominal_sesuai'];
+
         $buktiTersedia = $hasil['bukti_tersedia'];
 
         $bolehVerifikasi = $hasil['boleh_verifikasi'];

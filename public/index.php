@@ -570,6 +570,33 @@ try {
 
         /*
         |--------------------------------------------------------------------------
+        | INFORMASI DAN PEMBAYARAN DENDA PELANGGAN
+        |--------------------------------------------------------------------------
+        */
+
+        case 'denda-pelanggan':
+            AuthMiddleware::requireRole([
+                'Pelanggan'
+            ]);
+            $pembayaranController->daftarDenda();
+            break;
+
+        case 'denda-pelanggan-detail':
+            AuthMiddleware::requireRole([
+                'Pelanggan'
+            ]);
+            $pembayaranController->detailDenda();
+            break;
+
+        case 'denda-pelanggan-store':
+            AuthMiddleware::requireRole([
+                'Pelanggan'
+            ]);
+            $pembayaranController->storeDenda();
+            break;
+
+        /*
+        |--------------------------------------------------------------------------
         | VERIFIKASI PEMBAYARAN
         |--------------------------------------------------------------------------
         */

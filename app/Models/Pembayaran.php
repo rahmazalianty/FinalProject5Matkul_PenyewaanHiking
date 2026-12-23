@@ -325,7 +325,10 @@ class Pembayaran
                 LEFT JOIN pengguna petugas
                     ON p.id_petugas_verifikasi =
                         petugas.id_pengguna
-                WHERE p.jenis_pembayaran = 'Sewa'";
+                WHERE p.jenis_pembayaran IN (
+                    'Sewa',
+                    'Denda'
+                )";
 
         $params = [];
 
@@ -420,7 +423,10 @@ class Pembayaran
                     ) AS total_ditolak
 
                 FROM pembayaran
-                WHERE jenis_pembayaran = 'Sewa'";
+                WHERE jenis_pembayaran IN (
+                    'Sewa',
+                    'Denda'
+                )";
 
         $stmt = $this->connection->prepare($sql);
 
@@ -489,7 +495,7 @@ class Pembayaran
             ? $pembayaran
             : null;
     }
-        /**
+    /**
      * Menyimpan keputusan verifikasi pembayaran
      * oleh Petugas Administrasi.
      */
@@ -517,7 +523,10 @@ class Pembayaran
                     tanggal_verifikasi = CURRENT_TIMESTAMP,
                     catatan_verifikasi = :catatan_verifikasi
                 WHERE id_pembayaran = :id_pembayaran
-                    AND jenis_pembayaran = 'Sewa'
+                    AND jenis_pembayaran IN (
+                        'Sewa',
+                        'Denda'
+                    )
                     AND status_pembayaran =
                         'Menunggu Verifikasi'";
 
@@ -531,5 +540,96 @@ class Pembayaran
         ]);
 
         return $stmt->rowCount() === 1;
+    }
+    /**
+     * Menghitung total pembayaran yang sudah
+     * terverifikasi berdasarkan jenis pembayaran.
+     */
+    public function getTotalPembayaranTerverifikasi(
+        int $idPenyewaan,
+        string $jenisPembayaran
+    ): string {
+        $sql = "SELECT
+                    COALESCE(
+                        SUM(jumlah_pembayaran),
+                        0.00
+                    ) AS total_pembayaran
+
+                FROM pembayaran
+
+                WHERE id_penyewaan = :id_penyewaan
+
+                    AND jenis_pembayaran =
+                        :jenis_pembayaran
+
+                    AND status_pembayaran =
+                        'Terverifikasi'";
+
+        $stmt = $this->connection->prepare($sql);
+
+        $stmt->execute([
+            'id_penyewaan' => $idPenyewaan,
+
+            'jenis_pembayaran' => $jenisPembayaran
+        ]);
+
+        return (string) $stmt->fetchColumn();
+    }
+    /**
+     * Mengambil pembayaran yang masih
+     * menunggu proses verifikasi.
+     */
+    public function getPembayaranMenunggu(
+        int $idPenyewaan,
+        string $jenisPembayaran,
+        bool $kunci = false
+    ): ?array {
+        $sql = "SELECT
+                    id_pembayaran,
+                    id_penyewaan,
+                    jenis_pembayaran,
+                    jumlah_pembayaran,
+                    status_pembayaran,
+                    tanggal_pengunggahan
+
+                FROM pembayaran
+
+                WHERE id_penyewaan = :id_penyewaan
+
+                    AND jenis_pembayaran =
+                        :jenis_pembayaran
+
+                    AND status_pembayaran =
+                        'Menunggu Verifikasi'
+
+                ORDER BY id_pembayaran DESC
+
+                LIMIT 1";
+
+        // Penguncian jika diperlukan dalam transaksi.
+        if ($kunci) {
+
+            if (!$this->connection->inTransaction()) {
+                throw new LogicException(
+                    'Penguncian memerlukan transaksi database.'
+                );
+            }
+
+            $sql .= " FOR UPDATE";
+        }
+
+        $stmt = $this->connection->prepare($sql);
+
+        $stmt->execute([
+            'id_penyewaan' => $idPenyewaan,
+
+            'jenis_pembayaran' => $jenisPembayaran
+        ]);
+
+        $pembayaran = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $pembayaran !== false
+            ? $pembayaran
+            : null;
     }
 }
