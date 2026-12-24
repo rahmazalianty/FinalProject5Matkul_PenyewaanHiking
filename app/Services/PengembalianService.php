@@ -1361,35 +1361,6 @@ class PengembalianService
                 }
             }
 
-            // Menyiapkan catatan riwayat status.
-            $catatanRiwayat =
-                'Pengembalian diproses oleh Petugas Gudang. '
-                . 'Unit dikembalikan: '
-                . $jumlahDikembalikan
-                . ', unit hilang: '
-                . $jumlahHilang
-                . ', unit mengalami penurunan kondisi: '
-                . $jumlahKerusakan
-                . ', keterlambatan: '
-                . $jumlahHariTerlambat
-                . ' hari.';
-
-            // Mencatat riwayat perubahan status.
-            $berhasil = $this->penyewaanModel
-                ->createRiwayatStatus(
-                    $idPenyewaan,
-                    $idPetugas,
-                    'Aktif',
-                    'Dikembalikan',
-                    $catatanRiwayat
-                );
-
-            if (!$berhasil) {
-                throw new RuntimeException(
-                    'Riwayat status gagal disimpan.'
-                );
-            }
-
             // Menyimpan seluruh perubahan database.
             $this->connection->commit();
 

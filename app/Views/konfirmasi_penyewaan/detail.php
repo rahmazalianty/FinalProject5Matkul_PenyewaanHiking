@@ -730,15 +730,34 @@ require __DIR__ . '/../layouts/dashboard_header.php';
                     <div class="card-body">
                         <h5 class="card-title">Penyelesaian Transaksi</h5>
 
-                        <?php if (!empty($kelayakanPenyelesaian['boleh_selesai'])): ?>
-                            <p class="text-success mb-3">
-                                Seluruh syarat pengembalian, pemeriksaan, laporan, dan pembayaran telah terpenuhi.
-                            </p>
-                            <form
-                                method="POST"
-                                action="index.php?page=konfirmasi-penyewaan-selesaikan"
-                                onsubmit="return confirm('Selesaikan transaksi penyewaan ini? Status akan berubah menjadi Selesai.');"
-                            >
+                            <?php if (!empty($kelayakanPenyelesaian['boleh_selesai'])): ?>
+
+                                <p class="text-success mb-3">
+                                    Validasi sistem untuk penyelesaian
+                                    transaksi telah terpenuhi.
+                                </p>
+
+                                <div class="alert alert-warning small mb-3">
+
+                                    <i class="bi bi-exclamation-triangle me-1"></i>
+
+                                    <strong>Perhatian!</strong>
+
+                                    Pastikan seluruh kejadian keterlambatan,
+                                    kerusakan, dan kehilangan telah ditinjau
+                                    serta laporan dan denda telah diproses
+                                    apabila diperlukan.
+
+                                    Setelah transaksi selesai, pengajuan
+                                    laporan dan denda baru tidak dapat dilakukan.
+
+                                </div>
+
+                                <form
+                                    method="POST"
+                                    action="index.php?page=konfirmasi-penyewaan-selesaikan"
+                                    onsubmit="return confirm('Pastikan seluruh kejadian pengembalian telah ditinjau. Apakah Anda yakin ingin menyelesaikan transaksi ini?');"
+                                >
                                 <input
                                     type="hidden"
                                     name="csrf_token"
