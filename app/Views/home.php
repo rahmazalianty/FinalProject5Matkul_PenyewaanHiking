@@ -2,69 +2,64 @@
 
 <main>
 
+
     <!-- Hero Section -->
-    <section class="text-white py-5"
-             style="background: linear-gradient(
-                 135deg, #234D35, #3F7250
-             );">
+    <section class="rentara-hero">
 
-        <div class="container py-5">
+        <div class="container">
 
-            <div class="row align-items-center g-5">
+            <div class="row align-items-center">
 
-                <div class="col-lg-7">
+                <div class="col-lg-8 col-xl-7">
 
-                    <p class="fw-semibold mb-3"
-                       style="color: #D9A441;">
+                    <div class="rentara-hero-content">
 
-                        EXPLORE MORE, WORRY LESS
+                        <p class="rentara-hero-brand">
 
-                    </p>
+                            <i class="bi bi-compass me-2"></i>
+                            EXPLORE MORE, WORRY LESS
 
-                    <h1 class="display-4 fw-bold mb-4">
+                        </p>
 
-                        Petualangan Dimulai dari
-                        Peralatan yang Tepat.
+                        <h1 class="rentara-hero-title">
 
-                    </h1>
+                            Petualangan Dimulai dari
+                            <span>Peralatan yang Tepat.</span>
 
-                    <p class="lead mb-4">
+                        </h1>
 
-                        Temukan berbagai perlengkapan
-                        hiking berkualitas dengan harga
-                        terjangkau. Persiapkan perjalananmu
-                        dengan mudah dan praktis.
+                        <div class="rentara-hero-line"></div>
 
-                    </p>
+                        <p class="rentara-hero-description">
 
-                    <div class="d-flex flex-wrap gap-3">
+                            Temukan berbagai perlengkapan
+                            hiking berkualitas dengan harga
+                            terjangkau. Persiapkan perjalananmu
+                            dengan mudah dan praktis.
 
-                        <a href="#katalog"
-                           class="btn btn-lg fw-semibold"
-                           style="background-color: #D9A441;">
+                        </p>
 
-                            <i class="bi bi-backpack me-2"></i>
-                            Jelajahi Katalog
+                        <div class="d-flex flex-wrap gap-3">
 
-                        </a>
+                            <a href="#katalog"
+                               class="btn rentara-btn-primary">
 
-                        <a href="#kategori"
-                           class="btn btn-outline-light btn-lg">
+                                <i class="bi bi-backpack me-2"></i>
+                                Jelajahi Katalog
+                                <i class="bi bi-arrow-right ms-2"></i>
 
-                            Lihat Kategori
+                            </a>
 
-                        </a>
+                            <a href="#kategori"
+                               class="btn rentara-btn-outline">
+
+                                Lihat Kategori
+
+                            </a>
+
+                        </div>
 
                     </div>
-
-                </div>
-
-                <div class="col-lg-5 text-center">
-
-                    <i class="bi bi-tree-fill"
-                       style="font-size: 180px;
-                              color: #D9A441;">
-                    </i>
 
                 </div>
 
@@ -73,7 +68,6 @@
         </div>
 
     </section>
-
 
     <!-- Keunggulan Layanan -->
     <section class="py-5"

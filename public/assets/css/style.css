@@ -139,3 +139,213 @@ footer a:hover {
         transform: none;
     }
 }
+
+/* ==================================================
+   RENTARA - HERO SECTION
+   ================================================== */
+
+.rentara-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 560px;
+    padding: 85px 0;
+    overflow: hidden;
+
+    background-color: #243746;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(24, 37, 47, 0.85) 0%,
+            rgba(24, 37, 47, 0.55) 35%,
+            rgba(24, 37, 47, 0.10) 70%,
+            transparent 100%
+        ),
+        url('../images/hero-rentara.avif');
+
+    background-size: cover;
+    background-position: center 70%;
+    background-repeat: no-repeat;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #FFFFFF;
+}
+
+/* Hero Content */
+
+.rentara-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+}
+
+/* Brand Tagline */
+
+.rentara-hero-brand {
+    display: flex;
+    align-items: center;
+    margin-bottom: 22px;
+
+    color: #E6C69D;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.rentara-hero-brand i {
+    font-size: 20px;
+}
+
+/* Hero Title */
+
+.rentara-hero-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.5rem, 3.5vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    color: #FFFDF7;
+    margin-bottom: 24px;
+}
+
+.rentara-hero-title span {
+    display: block;
+    font-style: italic;
+    color: #E6C69D;
+}
+
+/* Decorative Line */
+
+.rentara-hero-line {
+    width: 65px;
+    height: 2px;
+    background-color: #C39A65;
+    margin-bottom: 24px;
+}
+
+/* Hero Description */
+
+.rentara-hero-description {
+    max-width: 480px;
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.9;
+    color: #F0F1F2;
+    margin-bottom: 30px;
+}
+
+/* Primary and Secondary Buttons */
+
+.rentara-btn-primary,
+.rentara-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px 24px;
+    border-radius: 50px;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* Primary Button */
+
+.rentara-btn-primary {
+    background-color: #E6C69D;
+    border: 1px solid #E6C69D;
+    color: #243746;
+}
+
+.rentara-btn-primary:hover {
+    background-color: #F6F2E9;
+    border-color: #F6F2E9;
+    color: #243746;
+    transform: translateY(-2px);
+}
+
+/* Secondary Button */
+
+.rentara-btn-outline {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.rentara-btn-outline:hover {
+    background-color: #F6F2E9;
+    border-color: #F6F2E9;
+    color: #243746;
+}
+
+/* Keyboard Accessibility */
+
+.rentara-btn-primary:focus-visible,
+.rentara-btn-outline:focus-visible {
+    outline: 3px solid #FFFFFF;
+    outline-offset: 4px;
+}
+
+/* ==================================================
+   RENTARA - HERO RESPONSIVE
+   ================================================== */
+
+@media (max-width: 767.98px) {
+
+    .rentara-hero {
+        min-height: 500px;
+        padding: 65px 0;
+
+        background-position: 65% center;
+
+        background-image:
+            linear-gradient(
+                90deg,
+                rgba(24, 37, 47, 0.88),
+                rgba(24, 37, 47, 0.62)
+            ),
+            url('../images/hero-rentara.avif');
+    }
+
+    .rentara-hero-title {
+        font-size: 2.5rem;
+        letter-spacing: -0.5px;
+    }
+
+    .rentara-hero-brand {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .rentara-hero-description {
+        font-size: 0.88rem;
+    }
+
+    .rentara-btn-primary,
+    .rentara-btn-outline {
+        padding: 12px 18px;
+        font-size: 0.8rem;
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rentara-btn-primary,
+    .rentara-btn-outline {
+        transition: none;
+    }
+
+    .rentara-btn-primary:hover {
+        transform: none;
+    }
+}
