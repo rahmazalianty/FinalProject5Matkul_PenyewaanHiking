@@ -599,3 +599,165 @@ footer a:hover {
         transition: none;
     }
 }
+
+/* ==================================================
+   RENTARA - SECTION HEADING
+   ================================================== */
+
+.rentara-section-heading {
+    max-width: 680px;
+    margin: 0 auto 42px;
+    text-align: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.rentara-section-label {
+    margin-bottom: 12px;
+    color: #8A6338;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.rentara-section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 600;
+    line-height: 1.25;
+    color: #243746;
+    margin-bottom: 14px;
+}
+
+.rentara-section-description {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #536775;
+    margin-bottom: 0;
+}
+
+/* ==================================================
+   RENTARA - SERVICE BENEFITS
+   ================================================== */
+
+.rentara-benefits {
+    padding: 75px 0;
+    background-color: #F6F2E9;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Benefit Card */
+
+.rentara-benefit-card {
+    height: 100%;
+    padding: 36px 28px;
+
+    background-color: #FFFDF7;
+    border: 1px solid rgba(36, 55, 70, 0.08);
+    border-radius: 18px;
+
+    text-align: center;
+
+    box-shadow: 0 5px 18px rgba(36, 55, 70, 0.04);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.rentara-benefit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(36, 55, 70, 0.08);
+}
+
+/* Benefit Icon */
+
+.rentara-benefit-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 72px;
+    height: 72px;
+
+    margin: 0 auto 24px;
+
+    background-color: #EDE5D7;
+    border-radius: 50%;
+    color: #243746;
+}
+
+.rentara-benefit-icon i {
+    font-size: 30px;
+}
+
+/* Benefit Typography */
+
+.rentara-benefit-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #243746;
+    margin-bottom: 12px;
+}
+
+.rentara-benefit-description {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: #536775;
+    margin-bottom: 0;
+}
+
+/* ==================================================
+   RENTARA - BENEFITS RESPONSIVE
+   ================================================== */
+
+@media (max-width: 767.98px) {
+
+    .rentara-benefits {
+        padding: 50px 0;
+    }
+
+    .rentara-section-heading {
+        margin-bottom: 30px;
+    }
+
+    .rentara-section-label {
+        font-size: 10px;
+        letter-spacing: 1.8px;
+    }
+
+    .rentara-section-title {
+        font-size: 2rem;
+    }
+
+    .rentara-section-description {
+        font-size: 0.85rem;
+    }
+
+    .rentara-benefit-card {
+        padding: 28px 24px;
+    }
+
+    .rentara-benefit-icon {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 18px;
+    }
+
+    .rentara-benefit-icon i {
+        font-size: 26px;
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rentara-benefit-card {
+        transition: none;
+    }
+
+    .rentara-benefit-card:hover {
+        transform: none;
+    }
+}

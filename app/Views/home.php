@@ -69,59 +69,100 @@
 
     </section>
 
+
     <!-- Keunggulan Layanan -->
-    <section class="py-5"
-             style="background-color: #F6F5EF;">
+    <section class="rentara-benefits">
 
         <div class="container">
 
-            <div class="row g-4 text-center">
+            <div class="rentara-section-heading">
 
+                <p class="rentara-section-label">
+                    THE RENTARA EXPERIENCE
+                </p>
+
+                <h2 class="rentara-section-title">
+                    Mengapa Memilih Rentara?
+                </h2>
+
+                <p class="rentara-section-description">
+                    Persiapan lebih mudah,
+                    petualangan lebih nyaman.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Peralatan Berkualitas -->
                 <div class="col-md-4">
 
-                    <i class="bi bi-shield-check
-                              fs-1 text-success"></i>
+                    <div class="rentara-benefit-card">
 
-                    <h5 class="fw-bold mt-3">
-                        Peralatan Berkualitas
-                    </h5>
+                        <div class="rentara-benefit-icon">
 
-                    <p class="text-secondary">
-                        Peralatan diperiksa sebelum
-                        diserahkan kepada pelanggan.
-                    </p>
+                            <i class="bi bi-shield-check"></i>
+
+                        </div>
+
+                        <h3 class="rentara-benefit-title">
+                            Peralatan Berkualitas
+                        </h3>
+
+                        <p class="rentara-benefit-description">
+                            Peralatan diperiksa sebelum
+                            diserahkan kepada pelanggan.
+                        </p>
+
+                    </div>
 
                 </div>
 
+                <!-- Harga Terjangkau -->
                 <div class="col-md-4">
 
-                    <i class="bi bi-wallet2
-                              fs-1 text-success"></i>
+                    <div class="rentara-benefit-card">
 
-                    <h5 class="fw-bold mt-3">
-                        Harga Terjangkau
-                    </h5>
+                        <div class="rentara-benefit-icon">
 
-                    <p class="text-secondary">
-                        Pilihan perlengkapan dengan
-                        harga sewa yang ekonomis.
-                    </p>
+                            <i class="bi bi-wallet2"></i>
+
+                        </div>
+
+                        <h3 class="rentara-benefit-title">
+                            Harga Terjangkau
+                        </h3>
+
+                        <p class="rentara-benefit-description">
+                            Pilihan perlengkapan dengan
+                            harga sewa yang ekonomis.
+                        </p>
+
+                    </div>
 
                 </div>
 
+                <!-- Penyewaan Mudah -->
                 <div class="col-md-4">
 
-                    <i class="bi bi-calendar-check
-                              fs-1 text-success"></i>
+                    <div class="rentara-benefit-card">
 
-                    <h5 class="fw-bold mt-3">
-                        Penyewaan Mudah
-                    </h5>
+                        <div class="rentara-benefit-icon">
 
-                    <p class="text-secondary">
-                        Rencanakan penyewaan peralatan
-                        sesuai kebutuhan perjalananmu.
-                    </p>
+                            <i class="bi bi-calendar-check"></i>
+
+                        </div>
+
+                        <h3 class="rentara-benefit-title">
+                            Penyewaan Mudah
+                        </h3>
+
+                        <p class="rentara-benefit-description">
+                            Rencanakan penyewaan peralatan
+                            sesuai kebutuhan perjalananmu.
+                        </p>
+
+                    </div>
 
                 </div>
 
@@ -130,7 +171,6 @@
         </div>
 
     </section>
-
 
     <!-- Kategori Peralatan -->
     <section id="kategori"
