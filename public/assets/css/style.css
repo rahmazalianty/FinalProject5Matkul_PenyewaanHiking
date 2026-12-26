@@ -139,3 +139,2951 @@ footer a:hover {
         transform: none;
     }
 }
+
+/* ==================================================
+   RENTARA - HERO SECTION
+   ================================================== */
+
+.rentara-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 560px;
+    padding: 85px 0;
+    overflow: hidden;
+
+    background-color: #243746;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(24, 37, 47, 0.85) 0%,
+            rgba(24, 37, 47, 0.55) 35%,
+            rgba(24, 37, 47, 0.10) 70%,
+            transparent 100%
+        ),
+        url('../images/hero-rentara.avif');
+
+    background-size: cover;
+    background-position: center 70%;
+    background-repeat: no-repeat;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #FFFFFF;
+}
+
+/* Hero Content */
+
+.rentara-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+}
+
+/* Brand Tagline */
+
+.rentara-hero-brand {
+    display: flex;
+    align-items: center;
+    margin-bottom: 22px;
+
+    color: #E6C69D;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.rentara-hero-brand i {
+    font-size: 20px;
+}
+
+/* Hero Title */
+
+.rentara-hero-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.5rem, 3.5vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    color: #FFFDF7;
+    margin-bottom: 24px;
+}
+
+.rentara-hero-title span {
+    display: block;
+    font-style: italic;
+    color: #E6C69D;
+}
+
+/* Decorative Line */
+
+.rentara-hero-line {
+    width: 65px;
+    height: 2px;
+    background-color: #C39A65;
+    margin-bottom: 24px;
+}
+
+/* Hero Description */
+
+.rentara-hero-description {
+    max-width: 480px;
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.9;
+    color: #F0F1F2;
+    margin-bottom: 30px;
+}
+
+/* Primary and Secondary Buttons */
+
+.rentara-btn-primary,
+.rentara-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px 24px;
+    border-radius: 50px;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* Primary Button */
+
+.rentara-btn-primary {
+    background-color: #E6C69D;
+    border: 1px solid #E6C69D;
+    color: #243746;
+}
+
+.rentara-btn-primary:hover {
+    background-color: #F6F2E9;
+    border-color: #F6F2E9;
+    color: #243746;
+    transform: translateY(-2px);
+}
+
+/* Secondary Button */
+
+.rentara-btn-outline {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.rentara-btn-outline:hover {
+    background-color: #F6F2E9;
+    border-color: #F6F2E9;
+    color: #243746;
+}
+
+/* Keyboard Accessibility */
+
+.rentara-btn-primary:focus-visible,
+.rentara-btn-outline:focus-visible {
+    outline: 3px solid #FFFFFF;
+    outline-offset: 4px;
+}
+
+/* ==================================================
+   RENTARA - HERO RESPONSIVE
+   ================================================== */
+
+@media (max-width: 767.98px) {
+
+    .rentara-hero {
+        min-height: 500px;
+        padding: 65px 0;
+
+        background-position: 65% center;
+
+        background-image:
+            linear-gradient(
+                90deg,
+                rgba(24, 37, 47, 0.88),
+                rgba(24, 37, 47, 0.62)
+            ),
+            url('../images/hero-rentara.avif');
+    }
+
+    .rentara-hero-title {
+        font-size: 2.5rem;
+        letter-spacing: -0.5px;
+    }
+
+    .rentara-hero-brand {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .rentara-hero-description {
+        font-size: 0.88rem;
+    }
+
+    .rentara-btn-primary,
+    .rentara-btn-outline {
+        padding: 12px 18px;
+        font-size: 0.8rem;
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rentara-btn-primary,
+    .rentara-btn-outline {
+        transition: none;
+    }
+
+    .rentara-btn-primary:hover {
+        transform: none;
+    }
+}
+
+/* ==================================================
+   RENTARA - NAVBAR
+   ================================================== */
+
+.rentara-navbar {
+    background-color: #F6F2E9;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(36, 55, 70, 0.08);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Brand Website */
+
+.rentara-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    color: #243746;
+    text-decoration: none;
+}
+
+.rentara-brand:hover,
+.rentara-brand:focus {
+    color: #243746;
+}
+
+/* Brand Logo */
+
+.rentara-brand-logo {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    color: #243746;
+}
+
+/* Brand Typography */
+
+.rentara-brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.rentara-brand-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.8px;
+    color: #243746;
+}
+
+.rentara-brand-tagline {
+    margin-top: 5px;
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: #536775;
+}
+
+/* Navigation Links */
+
+.rentara-navbar .rentara-nav-link {
+    position: relative;
+    padding: 10px 14px;
+    color: #243746;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.rentara-navbar .rentara-nav-link:hover,
+.rentara-navbar .rentara-nav-link:focus {
+    color: #8A6338;
+}
+
+/* Navigation Buttons */
+
+.rentara-nav-primary,
+.rentara-nav-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 20px;
+    border-radius: 50px;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* Primary Button */
+
+.rentara-nav-primary {
+    background-color: #243746;
+    border: 1px solid #243746;
+    color: #FFFFFF;
+}
+
+.rentara-nav-primary:hover,
+.rentara-nav-primary:active {
+    background-color: #354D5E;
+    border-color: #354D5E;
+    color: #FFFFFF;
+}
+
+/* Outline Button */
+
+.rentara-nav-outline {
+    background-color: transparent;
+    border: 1px solid #243746;
+    color: #243746;
+}
+
+.rentara-nav-outline:hover,
+.rentara-nav-outline:active,
+.rentara-nav-outline.show {
+    background-color: #243746;
+    border-color: #243746;
+    color: #FFFFFF;
+}
+
+/* Hamburger Menu */
+
+.rentara-navbar .navbar-toggler {
+    padding: 8px 10px;
+    border: 1px solid rgba(36, 55, 70, 0.25);
+    border-radius: 8px;
+}
+
+.rentara-navbar .navbar-toggler-icon {
+    width: 24px;
+    height: 24px;
+}
+
+/* User Dropdown */
+
+.rentara-user-dropdown {
+    min-width: 190px;
+    max-width: 100%;
+    padding: 8px;
+    margin-top: 10px;
+
+    background-color: #FFFDF7;
+    border: 1px solid rgba(36, 55, 70, 0.10);
+    border-radius: 12px;
+
+    box-shadow: 0 8px 24px rgba(36, 55, 70, 0.10);
+    font-size: 0.85rem;
+}
+
+.rentara-user-dropdown .dropdown-item {
+    padding: 10px 12px;
+    border-radius: 7px;
+}
+
+.rentara-user-dropdown .dropdown-item:hover {
+    background-color: #F6F2E9;
+}
+
+.rentara-user-dropdown .dropdown-item-text {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Keyboard Accessibility */
+
+.rentara-navbar a:focus-visible,
+.rentara-navbar button:focus-visible {
+    outline: 2px solid #243746;
+    outline-offset: 4px;
+}
+
+/* ==================================================
+   RENTARA - NAVBAR RESPONSIVE
+   ================================================== */
+
+@media (max-width: 991.98px) {
+
+    .rentara-navbar {
+        padding: 12px 0;
+    }
+
+    .rentara-navbar .navbar-collapse {
+        margin-top: 15px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(36, 55, 70, 0.10);
+    }
+
+    .rentara-navbar .navbar-nav {
+        align-items: stretch;
+        padding-bottom: 8px;
+    }
+
+    .rentara-navbar .rentara-nav-link {
+        padding: 10px 12px;
+    }
+
+    .rentara-navbar .rentara-nav-primary,
+    .rentara-navbar .rentara-nav-outline {
+        width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .rentara-user-dropdown {
+        width: 100%;
+        margin-top: 8px;
+        box-shadow: none;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .rentara-brand {
+        gap: 8px;
+    }
+
+    .rentara-brand-logo {
+        width: 36px;
+        height: 36px;
+    }
+
+    .rentara-brand-name {
+        font-size: 1.7rem;
+    }
+
+    .rentara-brand-tagline {
+        font-size: 6px;
+        letter-spacing: 1.2px;
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rentara-navbar .rentara-nav-link,
+    .rentara-nav-primary,
+    .rentara-nav-outline {
+        transition: none;
+    }
+}
+
+/* ==================================================
+   RENTARA - SECTION HEADING
+   ================================================== */
+
+.rentara-section-heading {
+    max-width: 680px;
+    margin: 0 auto 42px;
+    text-align: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.rentara-section-label {
+    margin-bottom: 12px;
+    color: #8A6338;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.rentara-section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 600;
+    line-height: 1.25;
+    color: #243746;
+    margin-bottom: 14px;
+}
+
+.rentara-section-description {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #536775;
+    margin-bottom: 0;
+}
+
+/* ==================================================
+   RENTARA - SERVICE BENEFITS
+   ================================================== */
+
+.rentara-benefits {
+    padding: 75px 0;
+    background-color: #F6F2E9;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Benefit Card */
+
+.rentara-benefit-card {
+    height: 100%;
+    padding: 36px 28px;
+
+    background-color: #FFFDF7;
+    border: 1px solid rgba(36, 55, 70, 0.08);
+    border-radius: 18px;
+
+    text-align: center;
+
+    box-shadow: 0 5px 18px rgba(36, 55, 70, 0.04);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.rentara-benefit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(36, 55, 70, 0.08);
+}
+
+/* Benefit Icon */
+
+.rentara-benefit-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 72px;
+    height: 72px;
+
+    margin: 0 auto 24px;
+
+    background-color: #EDE5D7;
+    border-radius: 50%;
+    color: #243746;
+}
+
+.rentara-benefit-icon i {
+    font-size: 30px;
+}
+
+/* Benefit Typography */
+
+.rentara-benefit-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #243746;
+    margin-bottom: 12px;
+}
+
+.rentara-benefit-description {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: #536775;
+    margin-bottom: 0;
+}
+
+/* ==================================================
+   RENTARA - BENEFITS RESPONSIVE
+   ================================================== */
+
+@media (max-width: 767.98px) {
+
+    .rentara-benefits {
+        padding: 50px 0;
+    }
+
+    .rentara-section-heading {
+        margin-bottom: 30px;
+    }
+
+    .rentara-section-label {
+        font-size: 10px;
+        letter-spacing: 1.8px;
+    }
+
+    .rentara-section-title {
+        font-size: 2rem;
+    }
+
+    .rentara-section-description {
+        font-size: 0.85rem;
+    }
+
+    .rentara-benefit-card {
+        padding: 28px 24px;
+    }
+
+    .rentara-benefit-icon {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 18px;
+    }
+
+    .rentara-benefit-icon i {
+        font-size: 26px;
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rentara-benefit-card {
+        transition: none;
+    }
+
+    .rentara-benefit-card:hover {
+        transform: none;
+    }
+}
+
+/* ==================================================
+   RENTARA - EQUIPMENT CATEGORIES
+   ================================================== */
+
+.rentara-categories {
+    padding: 75px 0;
+    background-color: #FFFDF7;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    scroll-margin-top: 24px;
+}
+
+/* Category Card */
+
+.rentara-category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    height: 100%;
+    min-height: 185px;
+    padding: 28px 16px;
+
+    background-color: #F6F2E9;
+    border: 1px solid rgba(36, 55, 70, 0.08);
+    border-radius: 16px;
+
+    text-align: center;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.rentara-category-card:hover {
+    transform: translateY(-5px);
+    border-color: #C39A65;
+    box-shadow: 0 10px 24px rgba(36, 55, 70, 0.08);
+}
+
+/* Category Icon */
+
+.rentara-category-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+
+    margin-bottom: 20px;
+
+    background-color: #EDE5D7;
+    border-radius: 50%;
+    color: #243746;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.rentara-category-icon i {
+    font-size: 30px;
+}
+
+.rentara-category-card:hover .rentara-category-icon {
+    background-color: #243746;
+    color: #FFFDF7;
+}
+
+/* Category Typography */
+
+.rentara-category-name {
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #243746;
+
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ==================================================
+   RENTARA - CATEGORIES RESPONSIVE
+   ================================================== */
+
+@media (max-width: 767.98px) {
+
+    .rentara-categories {
+        padding: 50px 0;
+    }
+
+    .rentara-category-card {
+        min-height: 150px;
+        padding: 22px 12px;
+        border-radius: 14px;
+    }
+
+    .rentara-category-icon {
+        width: 58px;
+        height: 58px;
+        margin-bottom: 14px;
+    }
+
+    .rentara-category-icon i {
+        font-size: 25px;
+    }
+
+    .rentara-category-name {
+        font-size: 0.82rem;
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rentara-category-card,
+    .rentara-category-icon {
+        transition: none;
+    }
+
+    .rentara-category-card:hover {
+        transform: none;
+    }
+}
+
+/* ==================================================
+   RENTARA - EQUIPMENT CATALOG
+   ================================================== */
+
+.rentara-catalog {
+    padding: 75px 0;
+    background-color: #F6F2E9;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    scroll-margin-top: 24px;
+}
+
+/* Product Card */
+
+.rentara-product-card {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+
+    background-color: #FFFDF7;
+    border: 1px solid rgba(36, 55, 70, 0.08);
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 16px rgba(36, 55, 70, 0.04);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.rentara-product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(36, 55, 70, 0.10);
+}
+
+/* Product Media */
+
+.rentara-product-media {
+    position: relative;
+
+    width: 100%;
+    height: 250px;
+
+    background-color: #EDE5D7;
+    overflow: hidden;
+}
+
+.rentara-product-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 16px;
+    object-fit: contain;
+
+    transition: transform 0.35s ease;
+}
+
+.rentara-product-card:hover .rentara-product-image {
+    transform: scale(1.04);
+}
+
+/* Product Image Placeholder */
+
+.rentara-product-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: #EDE5D7;
+    color: #8299A8;
+}
+
+.rentara-product-placeholder i {
+    font-size: 76px;
+}
+
+/* Product Information */
+
+.rentara-product-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    padding: 26px;
+}
+
+/* Category Label */
+
+.rentara-product-category {
+    align-self: flex-start;
+
+    padding: 6px 12px;
+    margin-bottom: 14px;
+
+    background-color: #EDE5D7;
+    border-radius: 30px;
+
+    color: #8A6338;
+
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+/* Product Name */
+
+.rentara-product-name {
+    margin-bottom: 8px;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    font-weight: 600;
+    line-height: 1.4;
+
+    color: #243746;
+    overflow-wrap: anywhere;
+}
+
+/* Product Brand */
+
+.rentara-product-brand {
+    margin-bottom: 12px;
+
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #536775;
+
+    overflow-wrap: anywhere;
+}
+
+/* Product Description */
+
+.rentara-product-description {
+    margin-bottom: 24px;
+
+    font-size: 0.85rem;
+    line-height: 1.8;
+
+    color: #536775;
+    overflow-wrap: anywhere;
+}
+
+/* Product Bottom Section */
+
+.rentara-product-bottom {
+    margin-top: auto;
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(36, 55, 70, 0.12);
+}
+
+/* Rental Price */
+
+.rentara-product-price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 5px;
+
+    margin-bottom: 18px;
+}
+
+.rentara-price-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #243746;
+}
+
+.rentara-price-unit {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #536775;
+}
+
+/* Product Detail Button */
+
+.rentara-product-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    width: 100%;
+    padding: 13px 20px;
+
+    background-color: #243746;
+    border: 1px solid #243746;
+    border-radius: 30px;
+
+    color: #FFFDF7;
+    text-decoration: none;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.rentara-product-button:hover {
+    background-color: #354F60;
+    border-color: #354F60;
+    color: #FFFDF7;
+}
+
+.rentara-product-button i {
+    transition: transform 0.25s ease;
+}
+
+.rentara-product-button:hover i {
+    transform: translateX(4px);
+}
+
+/* View All Equipment */
+
+.rentara-catalog-action {
+    display: flex;
+    justify-content: center;
+
+    margin-top: 40px;
+}
+
+.rentara-catalog-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 14px 28px;
+
+    background-color: transparent;
+    border: 1px solid #243746;
+    border-radius: 30px;
+
+    color: #243746;
+    text-decoration: none;
+
+    font-size: 0.88rem;
+    font-weight: 700;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.rentara-catalog-button:hover {
+    background-color: #243746;
+    color: #FFFDF7;
+}
+
+/* Keyboard Accessibility */
+
+.rentara-product-button:focus-visible,
+.rentara-catalog-button:focus-visible {
+    outline: 3px solid #C39A65;
+    outline-offset: 4px;
+}
+
+/* ==================================================
+   RENTARA - CATALOG RESPONSIVE
+   ================================================== */
+
+@media (max-width: 991.98px) {
+
+    .rentara-product-media {
+        height: 230px;
+    }
+
+    .rentara-product-body {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 767.98px) {
+
+    .rentara-catalog {
+        padding: 50px 0;
+    }
+
+    .rentara-product-card {
+        border-radius: 16px;
+    }
+
+    .rentara-product-media {
+        height: 220px;
+    }
+
+    .rentara-product-body {
+        padding: 22px;
+    }
+
+    .rentara-product-name {
+        font-size: 1.3rem;
+    }
+
+    .rentara-price-value {
+        font-size: 1.35rem;
+    }
+
+    .rentara-product-description {
+        font-size: 0.82rem;
+    }
+
+    .rentara-catalog-action {
+        margin-top: 30px;
+    }
+
+    .rentara-catalog-button {
+        width: 100%;
+        padding: 14px 20px;
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rentara-product-card,
+    .rentara-product-image,
+    .rentara-product-button,
+    .rentara-product-button i,
+    .rentara-catalog-button {
+        transition: none;
+    }
+
+    .rentara-product-card:hover,
+    .rentara-product-card:hover .rentara-product-image,
+    .rentara-product-button:hover i {
+        transform: none;
+    }
+}
+
+/* ==================================================
+   RENTARA - FOOTER
+   ================================================== */
+
+.rentara-footer {
+    padding: 65px 0 24px;
+
+    background-color: #243746;
+    color: #FFFDF7;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Footer Branding */
+
+.rentara-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 24px;
+
+    color: #FFFDF7;
+    text-decoration: none;
+}
+
+.rentara-footer-brand:hover {
+    color: #FFFDF7;
+}
+
+.rentara-footer-logo {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    color: #C39A65;
+}
+
+.rentara-footer-brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.rentara-footer-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+
+    color: #FFFDF7;
+}
+
+.rentara-footer-brand-tagline {
+    margin-top: 6px;
+
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+
+    color: #C39A65;
+}
+
+/* Footer Description */
+
+.rentara-footer-description {
+    max-width: 380px;
+    margin-bottom: 22px;
+
+    font-size: 0.85rem;
+    line-height: 1.9;
+
+    color: #C5D0D6;
+}
+
+.rentara-footer-motto {
+    margin-bottom: 0;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-style: italic;
+    font-weight: 500;
+
+    color: #C39A65;
+}
+
+/* Footer Heading */
+
+.rentara-footer-heading {
+    position: relative;
+
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+
+    font-size: 1rem;
+    font-weight: 700;
+
+    color: #FFFDF7;
+}
+
+.rentara-footer-heading::after {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 32px;
+    height: 2px;
+
+    background-color: #C39A65;
+
+    content: '';
+}
+
+/* Footer Navigation */
+
+.rentara-footer-links,
+.rentara-footer-services {
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
+}
+
+.rentara-footer-links li,
+.rentara-footer-services li {
+    margin-bottom: 16px;
+}
+
+.rentara-footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #C5D0D6;
+    text-decoration: none;
+
+    font-size: 0.85rem;
+    line-height: 1.6;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.rentara-footer-links a i {
+    font-size: 0.7rem;
+    color: #C39A65;
+}
+
+.rentara-footer-links a:hover {
+    color: #C39A65;
+    transform: translateX(4px);
+}
+
+/* Footer Services */
+
+.rentara-footer-services li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 0.85rem;
+    line-height: 1.6;
+
+    color: #C5D0D6;
+}
+
+.rentara-footer-services li i {
+    flex-shrink: 0;
+
+    font-size: 0.95rem;
+    color: #C39A65;
+}
+
+/* Footer Bottom */
+
+.rentara-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 40px;
+    padding-top: 24px;
+
+    border-top: 1px solid rgba(255, 253, 247, 0.15);
+}
+
+.rentara-footer-copyright {
+    margin-bottom: 0;
+
+    font-size: 0.75rem;
+    line-height: 1.7;
+
+    color: #C5D0D6;
+}
+
+.rentara-footer-signature {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 0;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    color: #C39A65;
+}
+
+/* Keyboard Accessibility */
+
+.rentara-footer a:focus-visible {
+    outline: 2px solid #C39A65;
+    outline-offset: 5px;
+    border-radius: 3px;
+}
+
+/* ==================================================
+   RENTARA - FOOTER RESPONSIVE
+   ================================================== */
+
+@media (max-width: 767.98px) {
+
+    .rentara-footer {
+        padding: 45px 0 24px;
+    }
+
+    .rentara-footer-brand {
+        margin-bottom: 20px;
+    }
+
+    .rentara-footer-logo {
+        width: 42px;
+        height: 42px;
+    }
+
+    .rentara-footer-brand-name {
+        font-size: 1.8rem;
+    }
+
+    .rentara-footer-brand-tagline {
+        font-size: 0.5rem;
+        letter-spacing: 1.2px;
+    }
+
+    .rentara-footer-description {
+        max-width: 100%;
+        font-size: 0.82rem;
+    }
+
+    .rentara-footer-heading {
+        margin-bottom: 18px;
+        padding-bottom: 12px;
+    }
+
+    .rentara-footer-links li,
+    .rentara-footer-services li {
+        margin-bottom: 12px;
+    }
+
+    .rentara-footer-bottom {
+        flex-direction: column;
+        justify-content: center;
+
+        margin-top: 30px;
+        padding-top: 22px;
+
+        text-align: center;
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rentara-footer-links a {
+        transition: none;
+    }
+
+    .rentara-footer-links a:hover {
+        transform: none;
+    }
+}
+
+/* ==================================================
+   RENTARA - FOOTER MOBILE ALIGNMENT
+   ================================================== */
+
+@media (max-width: 767.98px) {
+
+    .rentara-footer {
+        text-align: center;
+    }
+
+    .rentara-footer-brand {
+        justify-content: center;
+    }
+
+    .rentara-footer-heading::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .rentara-footer-services li {
+        justify-content: center;
+    }
+
+    .rentara-footer-links a:hover {
+        transform: none;
+    }
+}
+
+/* ==================================================
+   RENTARA - HALAMAN KATALOG PERALATAN
+   ================================================== */
+
+.rentara-catalog-page {
+    background-color: #F6F2E9;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+
+/* ==================================================
+   PAGE BANNER
+   ================================================== */
+
+.rentara-page-banner {
+    padding: 28px 0 65px;
+    background: linear-gradient(
+        135deg,
+        #243746 0%,
+        #354F60 100%
+    );
+    color: #FFFDF7;
+}
+
+.rentara-breadcrumb {
+    margin-bottom: 32px;
+    font-size: 0.82rem;
+}
+
+.rentara-breadcrumb a {
+    color: #C5D0D6;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.rentara-breadcrumb a:hover {
+    color: #C39A65;
+}
+
+.rentara-breadcrumb .breadcrumb-item.active {
+    color: #FFFDF7;
+}
+
+.rentara-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+    color: #8299A8;
+}
+
+.rentara-page-heading {
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.rentara-page-label {
+    margin-bottom: 14px;
+    color: #C39A65;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.rentara-page-title {
+    margin-bottom: 18px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.3rem);
+    font-weight: 600;
+    line-height: 1.25;
+    color: #FFFDF7;
+}
+
+.rentara-page-description {
+    max-width: 620px;
+    margin: 0 auto;
+    color: #C5D0D6;
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+
+/* ==================================================
+   KATALOG CONTENT
+   ================================================== */
+
+.rentara-catalog-content {
+    padding: 40px 0 75px;
+}
+
+
+/* ==================================================
+   SEARCH AND FILTER CARD
+   ================================================== */
+
+.rentara-filter-card {
+    padding: 28px;
+    margin-bottom: 36px;
+    background-color: #FFFDF7;
+    border: 1px solid rgba(36, 55, 70, 0.08);
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(36, 55, 70, 0.05);
+}
+
+.rentara-filter-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.rentara-filter-heading i {
+    color: #8A6338;
+    font-size: 1.2rem;
+}
+
+.rentara-filter-heading h2 {
+    margin: 0;
+    color: #243746;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.rentara-filter-label {
+    margin-bottom: 10px;
+    color: #243746;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.rentara-filter-input {
+    min-height: 46px;
+    padding: 10px 14px;
+    background-color: #FFFDF7;
+    border: 1px solid #DCD5C8;
+    border-radius: 9px;
+    color: #243746;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.82rem;
+}
+
+.rentara-filter-input::placeholder {
+    color: #7A8993;
+    opacity: 1;
+}
+
+.rentara-filter-input:focus {
+    background-color: #FFFDF7;
+    border-color: #C39A65;
+    color: #243746;
+    box-shadow: 0 0 0 3px rgba(195, 154, 101, 0.15);
+}
+
+select.rentara-filter-input {
+    padding-right: 32px;
+}
+
+.rentara-search-icon {
+    padding: 10px 14px;
+    background-color: #FFFDF7;
+    border: 1px solid #DCD5C8;
+    border-right: 0;
+    border-radius: 9px 0 0 9px;
+    color: #8A6338;
+}
+
+.rentara-filter-card .input-group .rentara-filter-input {
+    padding-left: 5px;
+    border-left: 0;
+}
+
+.rentara-filter-card .input-group:focus-within .rentara-search-icon {
+    border-color: #C39A65;
+}
+
+.rentara-filter-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 16px;
+    background-color: #243746;
+    border: 1px solid #243746;
+    border-radius: 9px;
+    color: #FFFDF7;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    transition: background-color 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.rentara-filter-submit:hover {
+    background-color: #354F60;
+    border-color: #354F60;
+    color: #FFFDF7;
+}
+
+
+/* ==================================================
+   SEARCH RESULTS HEADER
+   ================================================== */
+
+.rentara-results-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.rentara-results-header > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.rentara-results-title {
+    margin-bottom: 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #243746;
+}
+
+.rentara-results-description {
+    margin: 0;
+    color: #536775;
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+.rentara-results-description strong {
+    color: #243746;
+    font-weight: 700;
+}
+
+.rentara-reset-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background-color: transparent;
+    border: 1px solid #C39A65;
+    border-radius: 30px;
+    color: #8A6338;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.25s ease,
+                color 0.25s ease;
+}
+
+.rentara-reset-button:hover {
+    background-color: #EDE5D7;
+    color: #243746;
+}
+
+
+/* ==================================================
+   PRODUCT CARD - CATALOG PAGE
+   ================================================== */
+
+.rentara-catalog-page .rentara-product-media {
+    height: 220px;
+}
+
+.rentara-catalog-page .rentara-product-body {
+    padding: 22px;
+}
+
+.rentara-catalog-page .rentara-product-name {
+    font-size: 1.35rem;
+}
+
+.rentara-catalog-page .rentara-product-price {
+    margin-bottom: 12px;
+}
+
+.rentara-catalog-page .rentara-price-value {
+    font-size: 1.35rem;
+}
+
+.rentara-product-availability {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 18px;
+    color: #536775;
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+.rentara-product-availability i {
+    flex-shrink: 0;
+    color: #8A6338;
+    font-size: 0.9rem;
+}
+
+
+/* ==================================================
+   EMPTY SEARCH RESULT
+   ================================================== */
+
+.rentara-empty-state {
+    padding: 65px 30px;
+    background-color: #FFFDF7;
+    border: 1px solid rgba(36, 55, 70, 0.08);
+    border-radius: 18px;
+    text-align: center;
+}
+
+.rentara-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 24px;
+    background-color: #EDE5D7;
+    border-radius: 50%;
+    color: #8A6338;
+}
+
+.rentara-empty-icon i {
+    font-size: 2rem;
+}
+
+.rentara-empty-title {
+    margin-bottom: 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: #243746;
+}
+
+.rentara-empty-description {
+    margin-bottom: 26px;
+    color: #536775;
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+
+/* ==================================================
+   KEYBOARD ACCESSIBILITY
+   ================================================== */
+
+.rentara-filter-submit:focus-visible,
+.rentara-reset-button:focus-visible,
+.rentara-breadcrumb a:focus-visible {
+    outline: 3px solid #C39A65;
+    outline-offset: 4px;
+}
+
+
+/* ==================================================
+   TABLET RESPONSIVE
+   ================================================== */
+
+@media (max-width: 991.98px) {
+
+    .rentara-filter-card {
+        padding: 24px;
+    }
+
+    .rentara-page-banner {
+        padding-bottom: 55px;
+    }
+
+}
+
+
+/* ==================================================
+   MOBILE RESPONSIVE
+   ================================================== */
+
+@media (max-width: 767.98px) {
+
+    .rentara-page-banner {
+        padding: 22px 0 42px;
+    }
+
+    .rentara-breadcrumb {
+        margin-bottom: 26px;
+        font-size: 0.75rem;
+    }
+
+    .rentara-page-label {
+        font-size: 0.65rem;
+        letter-spacing: 1.8px;
+    }
+
+    .rentara-page-title {
+        margin-bottom: 14px;
+        font-size: 2rem;
+    }
+
+    .rentara-page-description {
+        font-size: 0.85rem;
+    }
+
+    .rentara-catalog-content {
+        padding: 25px 0 50px;
+    }
+
+    .rentara-filter-card {
+        padding: 20px;
+        margin-bottom: 28px;
+        border-radius: 14px;
+    }
+
+    .rentara-filter-heading {
+        margin-bottom: 20px;
+    }
+
+    .rentara-filter-heading h2 {
+        font-size: 0.95rem;
+    }
+
+    .rentara-filter-input,
+    .rentara-filter-submit {
+        min-height: 46px;
+    }
+
+    .rentara-results-header {
+        margin-bottom: 22px;
+    }
+
+    .rentara-results-title {
+        font-size: 1.55rem;
+    }
+
+    .rentara-results-description {
+        font-size: 0.78rem;
+    }
+
+    .rentara-catalog-page .rentara-product-media {
+        height: 220px;
+    }
+
+    .rentara-catalog-page .rentara-product-body {
+        padding: 20px;
+    }
+
+    .rentara-empty-state {
+        padding: 40px 20px;
+    }
+
+    .rentara-empty-icon {
+        width: 75px;
+        height: 75px;
+    }
+
+    .rentara-empty-title {
+        font-size: 1.4rem;
+    }
+
+    .rentara-empty-description {
+        font-size: 0.82rem;
+    }
+
+}
+
+
+/* ==================================================
+   REDUCED MOTION
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rentara-filter-submit,
+    .rentara-reset-button,
+    .rentara-breadcrumb a {
+        transition: none;
+    }
+
+}
+
+/* ==================================================
+   RENTARA - DETAIL PERALATAN
+   ================================================== */
+
+.rentara-detail-page {
+    background-color: #F6F2E9;
+    color: #243746;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+
+/* ==================================================
+   DETAIL PAGE BANNER
+   ================================================== */
+
+.rentara-detail-banner {
+    padding: 28px 0 42px;
+    background: linear-gradient(
+        135deg,
+        #243746 0%,
+        #354F60 100%
+    );
+    color: #FFFDF7;
+}
+
+.rentara-detail-banner .breadcrumb {
+    margin-bottom: 22px !important;
+    font-size: 0.82rem;
+}
+
+.rentara-detail-banner .breadcrumb-item a {
+    color: #C5D0D6 !important;
+}
+
+.rentara-detail-banner .breadcrumb-item a:hover {
+    color: #C39A65 !important;
+}
+
+.rentara-detail-banner .breadcrumb-item + .breadcrumb-item::before {
+    color: #8299A8;
+}
+
+.rentara-detail-banner h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 600 !important;
+    color: #FFFDF7;
+}
+
+
+/* ==================================================
+   BACK TO CATALOG BUTTON
+   ================================================== */
+
+.rentara-detail-page .btn-outline-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border: 1px solid #C39A65;
+    border-radius: 30px;
+    color: #8A6338;
+    font-size: 0.82rem;
+    font-weight: 700;
+    transition: background-color 0.25s ease,
+                color 0.25s ease;
+}
+
+.rentara-detail-page .btn-outline-secondary:hover {
+    background-color: #EDE5D7;
+    border-color: #C39A65;
+    color: #243746;
+}
+
+
+/* ==================================================
+   DETAIL CARDS
+   ================================================== */
+
+.rentara-detail-page .card {
+    background-color: #FFFDF7;
+    border: 1px solid rgba(36, 55, 70, 0.08) !important;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(36, 55, 70, 0.05) !important;
+    overflow: hidden;
+}
+
+.rentara-detail-page .card-body {
+    padding: 28px !important;
+}
+
+.rentara-detail-page .card-img-top {
+    height: 380px !important;
+    padding: 24px;
+    background-color: #EDE5D7 !important;
+    object-fit: contain;
+}
+
+
+/* ==================================================
+   PRODUCT IMAGE PLACEHOLDER
+   ================================================== */
+
+.rentara-detail-page .col-lg-7 .card >
+.d-flex.justify-content-center {
+    height: 380px !important;
+    background-color: #EDE5D7 !important;
+    color: #8299A8 !important;
+}
+
+
+/* ==================================================
+   PRODUCT INFORMATION
+   ================================================== */
+
+.rentara-detail-page .badge.bg-success-subtle {
+    padding: 8px 14px;
+    background-color: #EDE5D7 !important;
+    border-radius: 30px;
+    color: #8A6338 !important;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.rentara-detail-page .col-lg-7 h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 600 !important;
+    line-height: 1.4;
+    color: #243746;
+    overflow-wrap: anywhere;
+}
+
+.rentara-detail-page .col-lg-7 h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #243746;
+}
+
+.rentara-detail-page .col-lg-7 h3 i {
+    color: #8A6338;
+}
+
+.rentara-detail-page .text-muted {
+    color: #536775 !important;
+}
+
+.rentara-detail-page .col-lg-7 .card-body > p {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.rentara-detail-page hr {
+    margin: 26px 0;
+    border-color: #DCD5C8;
+    opacity: 1;
+}
+
+
+/* ==================================================
+   PRICE AND LATE FEE
+   ================================================== */
+
+.rentara-detail-page .col-lg-7 .row.g-3 .border {
+    padding: 20px !important;
+    background-color: #F6F2E9;
+    border-color: #E1D8C9 !important;
+    border-radius: 12px !important;
+}
+
+.rentara-detail-page .col-lg-7 .row.g-3 p.small {
+    margin-bottom: 10px !important;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.rentara-detail-page .col-lg-7 .row.g-3 .fs-4 {
+    color: #243746 !important;
+    font-size: 1.5rem !important;
+    font-weight: 800 !important;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   AVAILABILITY CARD
+   ================================================== */
+
+.rentara-detail-page .card-header {
+    padding: 22px 26px !important;
+    background-color: #243746 !important;
+    border-bottom: 0;
+    color: #FFFDF7;
+}
+
+.rentara-detail-page .card-header h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.rentara-detail-page .card-header i {
+    color: #C39A65;
+}
+
+.rentara-detail-page .col-lg-5 .card-body > p {
+    margin-bottom: 24px;
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+
+/* ==================================================
+   AVAILABILITY FORM
+   ================================================== */
+
+.rentara-detail-page .form-label {
+    margin-bottom: 10px;
+    color: #243746;
+    font-size: 0.85rem;
+    font-weight: 700 !important;
+}
+
+.rentara-detail-page .form-control {
+    min-height: 48px;
+    padding: 11px 14px;
+    background-color: #FFFDF7;
+    border-color: #DCD5C8;
+    border-radius: 9px;
+    color: #243746;
+    font-size: 0.88rem;
+}
+
+.rentara-detail-page .form-control:focus {
+    border-color: #C39A65;
+    box-shadow: 0 0 0 3px rgba(195, 154, 101, 0.15);
+}
+
+.rentara-detail-page .input-group-text {
+    padding: 10px 16px;
+    background-color: #EDE5D7;
+    border-color: #DCD5C8;
+    color: #536775;
+    font-size: 0.85rem;
+}
+
+.rentara-detail-page .input-group > .form-control {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+
+/* ==================================================
+   VALIDATION ERROR
+   ================================================== */
+
+.rentara-detail-page .form-control.is-invalid {
+    border-color: #DC3545;
+}
+
+.rentara-detail-page .form-control.is-invalid:focus {
+    border-color: #DC3545;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.12);
+}
+
+.rentara-detail-page .invalid-feedback {
+    font-size: 0.78rem;
+    line-height: 1.6;
+}
+
+
+/* ==================================================
+   CHECK AVAILABILITY AND RENTAL BUTTON
+   ================================================== */
+
+.rentara-detail-page .btn-success {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 12px 18px;
+    background-color: #243746;
+    border: 1px solid #243746;
+    border-radius: 10px;
+    color: #FFFDF7;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: background-color 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.rentara-detail-page .btn-success:hover,
+.rentara-detail-page .btn-success:active {
+    background-color: #354F60;
+    border-color: #354F60;
+    color: #FFFDF7;
+}
+
+.rentara-detail-page a.btn-success {
+    background-color: #8A6338;
+    border-color: #8A6338;
+    border-radius: 30px;
+}
+
+.rentara-detail-page a.btn-success:hover {
+    background-color: #704E2C;
+    border-color: #704E2C;
+}
+
+.rentara-detail-page .btn:focus-visible {
+    outline: 3px solid #C39A65;
+    outline-offset: 4px;
+    box-shadow: none;
+}
+
+
+/* ==================================================
+   AVAILABILITY INFORMATION AND RESULTS
+   ================================================== */
+
+.rentara-detail-page .alert {
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    line-height: 1.8;
+}
+
+.rentara-detail-page .alert-light {
+    background-color: #F6F2E9;
+    border-color: #E1D8C9 !important;
+    color: #536775;
+}
+
+.rentara-detail-page .alert-light i {
+    color: #8A6338;
+}
+
+.rentara-detail-page .alert-success {
+    background-color: #EAF3EC;
+    border-color: #BFD7C5;
+    color: #285C39;
+}
+
+.rentara-detail-page .alert-danger {
+    background-color: #FBECEC;
+    border-color: #E9C3C3;
+    color: #9A3434;
+}
+
+.rentara-detail-page .alert-warning {
+    background-color: #FFF3DD;
+    border-color: #EBD4A6;
+    color: #8A6338;
+}
+
+.rentara-detail-page .alert h3 {
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.rentara-detail-page .alert p {
+    font-size: 0.8rem;
+}
+
+
+/* ==================================================
+   RENTAL SUMMARY
+   ================================================== */
+
+.rentara-detail-page .col-lg-5 h3 {
+    color: #243746;
+    font-weight: 700;
+}
+
+.rentara-detail-page .col-lg-5
+.d-flex.justify-content-between {
+    padding: 4px 0;
+    font-size: 0.85rem;
+}
+
+.rentara-detail-page .col-lg-5
+.d-flex.justify-content-between strong {
+    color: #243746;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   ESTIMATED TOTAL RENTAL COST
+   ================================================== */
+
+.rentara-detail-page .col-lg-5 .rounded.p-3.mb-3 {
+    padding: 22px !important;
+    background-color: #EDE5D7 !important;
+    border: 1px solid #DCD5C8;
+    border-radius: 12px !important;
+}
+
+.rentara-detail-page .col-lg-5
+.rounded.p-3.mb-3 .fs-3 {
+    color: #243746 !important;
+    font-size: 1.8rem !important;
+    font-weight: 800 !important;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   RENTAL TERMS
+   ================================================== */
+
+.rentara-detail-page .col-lg-5 .card.mt-4 h3 {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.rentara-detail-page .col-lg-5 .card.mt-4 h3 i {
+    color: #8A6338;
+}
+
+.rentara-detail-page .col-lg-5 .card.mt-4 ul {
+    font-size: 0.82rem;
+    line-height: 1.9;
+}
+
+.rentara-detail-page .col-lg-5 .card.mt-4 li::marker {
+    color: #C39A65;
+}
+
+
+/* ==================================================
+   TABLET RESPONSIVE
+   ================================================== */
+
+@media (max-width: 991.98px) {
+
+    .rentara-detail-page .card-body {
+        padding: 24px !important;
+    }
+
+    .rentara-detail-page .card-img-top,
+    .rentara-detail-page .col-lg-7 .card >
+    .d-flex.justify-content-center {
+        height: 340px !important;
+    }
+
+}
+
+
+/* ==================================================
+   MOBILE RESPONSIVE
+   ================================================== */
+
+@media (max-width: 767.98px) {
+
+    .rentara-detail-banner {
+        padding: 22px 0 30px;
+    }
+
+    .rentara-detail-banner .breadcrumb {
+        font-size: 0.72rem;
+    }
+
+    .rentara-detail-banner h1 {
+        font-size: 1.9rem;
+    }
+
+    .rentara-detail-page > section.container {
+        padding-top: 24px !important;
+        padding-bottom: 40px !important;
+    }
+
+    .rentara-detail-page .card {
+        border-radius: 14px;
+    }
+
+    .rentara-detail-page .card-body {
+        padding: 20px !important;
+    }
+
+    .rentara-detail-page .card-header {
+        padding: 18px 20px !important;
+    }
+
+    .rentara-detail-page .card-img-top,
+    .rentara-detail-page .col-lg-7 .card >
+    .d-flex.justify-content-center {
+        height: 260px !important;
+    }
+
+    .rentara-detail-page .col-lg-7 .card >
+    .d-flex.justify-content-center i {
+        font-size: 70px !important;
+    }
+
+    .rentara-detail-page .col-lg-7 h2 {
+        font-size: 1.8rem;
+    }
+
+    .rentara-detail-page .col-lg-7 .card-body > p {
+        font-size: 0.85rem;
+    }
+
+    .rentara-detail-page .col-lg-7 .row.g-3 .border {
+        padding: 16px !important;
+    }
+
+    .rentara-detail-page .col-lg-7 .row.g-3 .fs-4 {
+        font-size: 1.35rem !important;
+    }
+
+    .rentara-detail-page .form-control {
+        min-height: 48px;
+        font-size: 1rem;
+    }
+
+    .rentara-detail-page .col-lg-5
+    .rounded.p-3.mb-3 .fs-3 {
+        font-size: 1.55rem !important;
+    }
+
+}
+
+
+/* ==================================================
+   REDUCED MOTION
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rentara-detail-page .btn {
+        transition: none;
+    }
+
+}
+
+/* ==================================================
+   RENTARA - AUTHENTICATION PAGES
+   Login & Registration
+   ================================================== */
+
+.rentara-auth-page {
+    min-height: 75vh;
+    padding: 50px 0;
+    background-color: #F6F2E9;
+    color: #243746;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.rentara-auth-layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    background-color: #FFFDF7;
+    border: 1px solid rgba(36, 55, 70, 0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(36, 55, 70, 0.08);
+}
+
+.rentara-login-page .rentara-auth-layout {
+    max-width: 1000px;
+    min-height: 600px;
+}
+
+
+/* ==================================================
+   AUTHENTICATION VISUAL PANEL
+   ================================================== */
+
+.rentara-auth-visual {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 100%;
+    padding: 48px;
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(36, 55, 70, 0.12) 0%,
+            rgba(36, 55, 70, 0.40) 35%,
+            rgba(36, 55, 70, 0.95) 100%
+        ),
+        url('../images/hero-rentara.avif');
+    background-size: cover;
+    background-position: 72% center;
+    background-repeat: no-repeat;
+}
+
+.rentara-auth-visual-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    color: #FFFDF7;
+}
+
+.rentara-auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.3rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.rentara-auth-brand i {
+    color: #C39A65;
+    font-size: 2.1rem;
+}
+
+.rentara-auth-visual-label {
+    margin-bottom: 18px;
+    color: #E5BD88;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.rentara-auth-visual-content h2 {
+    margin-bottom: 22px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.2vw, 3rem);
+    font-weight: 600;
+    line-height: 1.3;
+    color: #FFFDF7;
+}
+
+.rentara-auth-divider {
+    width: 60px;
+    height: 3px;
+    margin-bottom: 24px;
+    background-color: #C39A65;
+    border-radius: 3px;
+}
+
+.rentara-auth-visual-description {
+    max-width: 380px;
+    margin-bottom: 0;
+    color: #E1E7EA;
+    font-size: 0.88rem;
+    line-height: 1.9;
+}
+
+
+/* ==================================================
+   AUTHENTICATION FORM PANEL
+   ================================================== */
+
+.rentara-auth-form {
+    display: flex;
+    align-items: center;
+    background-color: #FFFDF7;
+}
+
+.rentara-auth-form > .card {
+    width: 100%;
+    background-color: transparent;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.rentara-auth-form .card-body {
+    padding: 45px !important;
+}
+
+.rentara-register-page .rentara-auth-form .card-body {
+    padding: 40px !important;
+}
+
+
+/* ==================================================
+   FORM HEADING
+   ================================================== */
+
+.rentara-auth-page .rounded-circle {
+    width: 76px !important;
+    height: 76px !important;
+    margin-bottom: 20px !important;
+    background-color: #EDE5D7 !important;
+}
+
+.rentara-auth-page .rounded-circle i {
+    color: #8A6338 !important;
+    font-size: 2rem !important;
+}
+
+.rentara-auth-label {
+    margin-bottom: 10px;
+    color: #8A6338;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.rentara-auth-title {
+    margin-bottom: 14px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1.3;
+    color: #243746;
+}
+
+.rentara-auth-page .text-secondary {
+    color: #536775 !important;
+}
+
+.rentara-auth-form .card-body > .text-center > p.text-secondary {
+    margin-bottom: 28px;
+    font-size: 0.88rem;
+    line-height: 1.8;
+}
+
+
+/* ==================================================
+   FORM INPUTS
+   ================================================== */
+
+.rentara-auth-page .form-label {
+    margin-bottom: 9px;
+    color: #243746;
+    font-size: 0.82rem;
+    font-weight: 700 !important;
+}
+
+.rentara-auth-page .form-control {
+    min-height: 48px;
+    padding: 12px 14px;
+    background-color: #FFFDF7;
+    border: 1px solid #DCD5C8;
+    border-radius: 10px;
+    color: #243746;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.85rem;
+}
+
+.rentara-auth-page .form-control::placeholder {
+    color: #788690;
+    opacity: 1;
+}
+
+.rentara-auth-page .form-control:focus {
+    background-color: #FFFDF7;
+    border-color: #C39A65;
+    color: #243746;
+    box-shadow: 0 0 0 3px rgba(195, 154, 101, 0.15);
+}
+
+.rentara-auth-page .input-group-text {
+    padding: 12px 15px;
+    background-color: #F6F2E9;
+    border: 1px solid #DCD5C8;
+    border-radius: 10px 0 0 10px;
+    color: #8A6338;
+}
+
+.rentara-auth-page .input-group-text i {
+    font-size: 1rem;
+}
+
+.rentara-auth-page .input-group > .form-control {
+    min-width: 0;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.rentara-auth-page .input-group:focus-within .input-group-text {
+    border-color: #C39A65;
+}
+
+.rentara-auth-page textarea.form-control {
+    min-height: 95px;
+    resize: vertical;
+}
+
+.rentara-auth-page small.text-secondary {
+    display: block;
+    margin-top: 7px;
+    font-size: 0.72rem;
+    line-height: 1.6;
+}
+
+.rentara-auth-page form > p.small {
+    font-size: 0.75rem;
+}
+
+
+/* ==================================================
+   VALIDATION FEEDBACK
+   ================================================== */
+
+.rentara-auth-page .form-control.is-invalid {
+    border-color: #DC3545;
+}
+
+.rentara-auth-page .form-control.is-invalid:focus {
+    border-color: #DC3545;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.12);
+}
+
+.rentara-auth-page .invalid-feedback {
+    font-size: 0.75rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.rentara-auth-page .text-danger {
+    color: #B83D3D !important;
+}
+
+
+/* ==================================================
+   AUTHENTICATION BUTTON
+   ================================================== */
+
+.rentara-auth-page button[type="submit"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 50px;
+    padding: 13px 20px;
+    background-color: #243746 !important;
+    border: 1px solid #243746;
+    border-radius: 30px;
+    color: #FFFDF7 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700 !important;
+    transition: background-color 0.25s ease,
+                border-color 0.25s ease,
+                transform 0.25s ease;
+}
+
+.rentara-auth-page button[type="submit"]:hover {
+    background-color: #354F60 !important;
+    border-color: #354F60;
+    transform: translateY(-2px);
+}
+
+.rentara-auth-page button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+.rentara-auth-page button[type="submit"]:focus-visible {
+    outline: 3px solid #C39A65;
+    outline-offset: 4px;
+    box-shadow: none;
+}
+
+
+/* ==================================================
+   AUTHENTICATION ALERTS
+   ================================================== */
+
+.rentara-auth-page .alert {
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.rentara-auth-page .alert-danger {
+    background-color: #FBECEC;
+    border-color: #E9C3C3;
+    color: #9A3434;
+}
+
+.rentara-auth-page .alert-success {
+    background-color: #EAF3EC;
+    border-color: #BFD7C5;
+    color: #285C39;
+}
+
+
+/* ==================================================
+   AUTHENTICATION NAVIGATION LINKS
+   ================================================== */
+
+.rentara-auth-page hr {
+    border-color: #DCD5C8;
+    opacity: 1;
+}
+
+.rentara-auth-page .card-body > p.text-center {
+    margin-bottom: 18px;
+    font-size: 0.82rem;
+    line-height: 1.8;
+}
+
+.rentara-auth-page a[href="index.php?page=register"],
+.rentara-auth-page a[href="index.php?page=login"] {
+    color: #8A6338 !important;
+    font-weight: 700 !important;
+    transition: color 0.2s ease;
+}
+
+.rentara-auth-page a[href="index.php?page=register"]:hover,
+.rentara-auth-page a[href="index.php?page=login"]:hover {
+    color: #243746 !important;
+    text-decoration: underline !important;
+}
+
+.rentara-auth-page .card-body a.text-success {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: #536775 !important;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.rentara-auth-page .card-body a.text-success:hover {
+    color: #8A6338 !important;
+}
+
+.rentara-auth-page a:focus-visible {
+    outline: 3px solid #C39A65;
+    outline-offset: 4px;
+}
+
+
+/* ==================================================
+   TABLET RESPONSIVE
+   ================================================== */
+
+@media (max-width: 1199.98px) {
+
+    .rentara-auth-visual {
+        padding: 35px;
+    }
+
+    .rentara-auth-form .card-body,
+    .rentara-register-page .rentara-auth-form .card-body {
+        padding: 32px !important;
+    }
+
+}
+
+@media (max-width: 991.98px) {
+
+    .rentara-auth-page {
+        padding: 30px 0;
+    }
+
+    .rentara-auth-layout {
+        max-width: 680px;
+    }
+
+    .rentara-login-page .rentara-auth-layout {
+        max-width: 520px;
+        min-height: auto;
+    }
+
+    .rentara-auth-visual {
+        display: none;
+    }
+
+    .rentara-auth-form {
+        width: 100%;
+    }
+
+    .rentara-auth-form .card-body,
+    .rentara-register-page .rentara-auth-form .card-body {
+        padding: 36px !important;
+    }
+
+}
+
+
+/* ==================================================
+   MOBILE RESPONSIVE
+   ================================================== */
+
+@media (max-width: 575.98px) {
+
+    .rentara-auth-page {
+        min-height: auto;
+        padding: 20px 0;
+    }
+
+    .rentara-auth-page > .container {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+    }
+
+    .rentara-auth-layout {
+        border-radius: 18px;
+    }
+
+    .rentara-auth-form .card-body,
+    .rentara-register-page .rentara-auth-form .card-body {
+        padding: 26px 20px !important;
+    }
+
+    .rentara-auth-page .rounded-circle {
+        width: 64px !important;
+        height: 64px !important;
+    }
+
+    .rentara-auth-page .rounded-circle i {
+        font-size: 1.7rem !important;
+    }
+
+    .rentara-auth-title {
+        font-size: 1.85rem;
+    }
+
+    .rentara-auth-label {
+        font-size: 0.62rem;
+        letter-spacing: 1.6px;
+    }
+
+    .rentara-auth-page .form-control {
+        min-height: 48px;
+        font-size: 1rem;
+    }
+
+    .rentara-auth-page .form-control::placeholder {
+        font-size: 0.8rem;
+    }
+
+    .rentara-auth-page .input-group-text {
+        padding: 10px 12px;
+    }
+
+    .rentara-auth-page button[type="submit"] {
+        min-height: 48px;
+        font-size: 0.85rem;
+    }
+
+    .rentara-auth-page .card-body > p.text-center {
+        font-size: 0.78rem;
+    }
+
+}
+
+
+/* ==================================================
+   REDUCED MOTION
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rentara-auth-page button[type="submit"],
+    .rentara-auth-page a {
+        transition: none;
+    }
+
+    .rentara-auth-page button[type="submit"]:hover {
+        transform: none;
+    }
+
+}

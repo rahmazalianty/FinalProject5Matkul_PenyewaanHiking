@@ -1,13 +1,53 @@
 <?php require __DIR__ . '/../layouts/header.php'; ?>
 
-<main style="background-color: #F6F5EF;"
-      class="py-5">
+<main class="rentara-auth-page rentara-login-page">
 
     <div class="container py-4">
 
-        <div class="row justify-content-center">
+    <div class="row g-0 rentara-auth-layout">
 
-            <div class="col-lg-5 col-md-7">
+    <!-- Visual Branding Rentara -->
+    <div class="col-lg-6 rentara-auth-visual">
+
+        <div class="rentara-auth-visual-content">
+
+            <div class="rentara-auth-brand">
+
+                <i class="bi bi-compass"></i>
+
+                Rentara
+
+            </div>
+
+            <p class="rentara-auth-visual-label">
+
+                EXPLORE MORE, WORRY LESS
+
+            </p>
+
+            <h2>
+
+                Petualanganmu<br>
+                Dimulai di Sini.
+
+            </h2>
+
+            <div class="rentara-auth-divider"></div>
+
+            <p class="rentara-auth-visual-description">
+
+                Persiapkan perjalanan berikutnya
+                bersama Rentara. Temukan perlengkapan
+                yang tepat untuk setiap petualanganmu.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Form Login -->
+    <div class="col-lg-6 rentara-auth-form">
 
                 <div class="card border-0
                             shadow-sm rounded-4">
@@ -26,14 +66,15 @@
                                         height: 80px;
                                         background-color: #E8EFE8;">
 
-                                <i class="bi bi-person-circle fs-1"
-                                   style="color: #234D35;">
-                                </i>
+                                <i class="bi bi-person fs-1"></i>
 
                             </div>
 
-                            <h2 class="fw-bold"
-                                style="color: #234D35;">
+                            <p class="rentara-auth-label">
+                                WELCOME BACK
+                            </p>
+
+                            <h2 class="rentara-auth-title">
                                 Selamat Datang!
                             </h2>
 

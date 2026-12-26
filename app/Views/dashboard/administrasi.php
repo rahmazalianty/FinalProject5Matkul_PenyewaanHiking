@@ -1,16 +1,20 @@
 <?php require __DIR__ . '/../layouts/dashboard_header.php'; ?>
 
+
 <!-- Sambutan Petugas Administrasi -->
-<div class="rounded-4 p-4 mb-4 text-white"
-     style="background: linear-gradient(
-         135deg, #234D35, #3F7250
-     );">
+<div class="rentara-dashboard-welcome mb-4">
 
     <div class="row align-items-center">
 
         <div class="col-md-9">
 
-            <h3 class="fw-bold mb-2">
+            <p class="rentara-welcome-label">
+
+                RENTARA MANAGEMENT SYSTEM
+
+            </p>
+
+            <h3 class="rentara-welcome-title">
 
                 Selamat datang,
                 <?= htmlspecialchars(
@@ -21,7 +25,7 @@
 
             </h3>
 
-            <p class="mb-0">
+            <p class="rentara-welcome-description">
 
                 Kelola transaksi penyewaan,
                 konfirmasi pengajuan, dan verifikasi
@@ -30,71 +34,24 @@
 
             </p>
 
+            <div class="rentara-welcome-divider"></div>
+
         </div>
 
         <div class="col-md-3 text-center
                     d-none d-md-block">
 
-            <i class="bi bi-clipboard-check"
-               style="font-size: 70px;
-                      color: #D9A441;">
-            </i>
+            <div class="rentara-welcome-icon">
+
+                <i class="bi bi-clipboard-check"></i>
+
+            </div>
 
         </div>
 
     </div>
 
 </div>
-
-<!-- Judul Statistik -->
-<div class="mb-3">
-
-    <h4 class="content-title">
-
-        Ringkasan Administrasi
-
-    </h4>
-
-    <p class="content-subtitle mb-0">
-
-        Informasi transaksi dan pembayaran pelanggan.
-
-    </p>
-
-</div>
-
-<?php
-
-// Daftar kartu statistik Petugas Administrasi
-$statCards = [
-
-    [
-        'label' => 'Total Penyewaan',
-        'icon' => 'bi-calendar-event',
-        'value' => $stats['total_penyewaan']
-    ],
-
-    [
-        'label' => 'Menunggu Konfirmasi',
-        'icon' => 'bi-hourglass-split',
-        'value' => $stats['menunggu_konfirmasi']
-    ],
-
-    [
-        'label' => 'Penyewaan Aktif',
-        'icon' => 'bi-clipboard-check',
-        'value' => $stats['penyewaan_aktif']
-    ],
-
-    [
-        'label' => 'Pembayaran Menunggu Verifikasi',
-        'icon' => 'bi-credit-card',
-        'value' => $stats['pembayaran_menunggu']
-    ]
-
-];
-
-?>
 
 <!-- Kartu Statistik -->
 <div class="row g-3 mb-4">

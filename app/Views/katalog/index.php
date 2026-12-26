@@ -1,3 +1,4 @@
+
 <?php
 
 require __DIR__ . '/../layouts/header.php';
@@ -10,61 +11,94 @@ $escape = static function ($value): string {
     );
 };
 
+$ikonKategori = [
+    'tenda' => 'bi-house-door',
+    'carrier' => 'bi-backpack',
+    'sleeping bag' => 'bi-moon-stars',
+    'matras' => 'bi-layers',
+    'peralatan masak' => 'bi-cup-hot',
+    'peralatan pendakian' => 'bi-compass'
+];
+
 ?>
 
-<main class="bg-light min-vh-100">
+<main class="rentara-catalog-page min-vh-100">
 
-    <!-- Judul halaman katalog -->
-    <section
-        class="text-white py-5"
-        style="background: linear-gradient(
-            135deg,
-            #234D35,
-            #3F7250
-        );"
-    >
+    <!-- Judul Halaman Katalog -->
+    <section class="rentara-page-banner">
+
         <div class="container">
 
             <nav aria-label="breadcrumb">
-                <ol class="breadcrumb mb-3">
+
+                <ol class="breadcrumb rentara-breadcrumb">
 
                     <li class="breadcrumb-item">
-                        <a
-                            href="index.php?page=home"
-                            class="text-white text-decoration-none"
-                        >
+
+                        <a href="index.php?page=home">
+
+                            <i class="bi bi-house-door me-1"></i>
+
                             Beranda
+
                         </a>
+
                     </li>
 
                     <li
-                        class="breadcrumb-item active text-white"
+                        class="breadcrumb-item active"
                         aria-current="page"
                     >
                         Katalog
                     </li>
 
                 </ol>
+
             </nav>
 
-            <h1 class="fw-bold mb-3">
-                Katalog Peralatan Hiking
-            </h1>
+            <div class="rentara-page-heading">
 
-            <p class="mb-0 text-white-50">
-                Temukan peralatan hiking sesuai kebutuhan
-                dan rencana perjalanan Anda.
-            </p>
+                <p class="rentara-page-label">
+
+                    FIND YOUR ADVENTURE GEAR
+
+                </p>
+
+                <h1 class="rentara-page-title">
+
+                    Katalog Peralatan Hiking
+
+                </h1>
+
+                <p class="rentara-page-description">
+
+                    Temukan peralatan hiking sesuai kebutuhan
+                    dan rencana perjalanan Anda.
+
+                </p>
+
+            </div>
 
         </div>
+
     </section>
 
-    <section class="container py-5">
 
-        <!-- Form pencarian dan pengurutan -->
-        <div class="card border-0 shadow-sm mb-4">
+    <!-- Konten Katalog -->
+    <section class="rentara-catalog-content">
 
-            <div class="card-body p-4">
+        <div class="container">
+
+            <!-- Form Pencarian dan Pengurutan -->
+            <div class="rentara-filter-card">
+
+                <div class="rentara-filter-heading">
+
+                    <i class="bi bi-sliders"></i>
+
+                    <h2>Temukan Peralatanmu</h2>
+
+                </div>
 
                 <form
                     action="index.php"
@@ -84,20 +118,22 @@ $escape = static function ($value): string {
 
                             <label
                                 for="keyword"
-                                class="form-label fw-semibold"
+                                class="form-label rentara-filter-label"
                             >
                                 Cari Peralatan
                             </label>
 
                             <div class="input-group">
 
-                                <span class="input-group-text bg-white">
+                                <span class="input-group-text rentara-search-icon">
+
                                     <i class="bi bi-search"></i>
+
                                 </span>
 
                                 <input
                                     type="search"
-                                    class="form-control"
+                                    class="form-control rentara-filter-input"
                                     id="keyword"
                                     name="keyword"
                                     maxlength="150"
@@ -109,24 +145,27 @@ $escape = static function ($value): string {
 
                         </div>
 
-                        <!-- Filter kategori -->
+
+                        <!-- Filter Kategori -->
                         <div class="col-lg-3 col-md-6">
 
                             <label
                                 for="id_kategori"
-                                class="form-label fw-semibold"
+                                class="form-label rentara-filter-label"
                             >
                                 Kategori
                             </label>
 
                             <select
-                                class="form-select"
+                                class="form-select rentara-filter-input"
                                 id="id_kategori"
                                 name="id_kategori"
                             >
 
                                 <option value="">
+
                                     Semua Kategori
+
                                 </option>
 
                                 <?php foreach ($daftarKategori as $kategori): ?>
@@ -137,7 +176,9 @@ $escape = static function ($value): string {
                                             ? 'selected'
                                             : '' ?>
                                     >
+
                                         <?= $escape($kategori['nama_kategori']) ?>
+
                                     </option>
 
                                 <?php endforeach; ?>
@@ -146,18 +187,19 @@ $escape = static function ($value): string {
 
                         </div>
 
+
                         <!-- Pengurutan -->
                         <div class="col-lg-2 col-md-6">
 
                             <label
                                 for="pengurutan"
-                                class="form-label fw-semibold"
+                                class="form-label rentara-filter-label"
                             >
                                 Urutkan
                             </label>
 
                             <select
-                                class="form-select"
+                                class="form-select rentara-filter-input"
                                 id="pengurutan"
                                 name="pengurutan"
                             >
@@ -170,7 +212,9 @@ $escape = static function ($value): string {
                                             ? 'selected'
                                             : '' ?>
                                     >
+
                                         <?= $escape($label) ?>
+
                                     </option>
 
                                 <?php endforeach; ?>
@@ -179,15 +223,19 @@ $escape = static function ($value): string {
 
                         </div>
 
-                        <!-- Tombol pencarian -->
+
+                        <!-- Tombol Pencarian -->
                         <div class="col-lg-2 col-md-12">
 
                             <button
                                 type="submit"
-                                class="btn btn-success w-100"
+                                class="rentara-filter-submit"
                             >
-                                <i class="bi bi-search me-1"></i>
+
+                                <i class="bi bi-search"></i>
+
                                 Terapkan
+
                             </button>
 
                         </div>
@@ -198,251 +246,275 @@ $escape = static function ($value): string {
 
             </div>
 
-        </div>
 
-        <!-- Informasi hasil pencarian -->
-        <div
-            class="d-flex flex-wrap
-                   justify-content-between
-                   align-items-center gap-2 mb-4"
-        >
+            <!-- Informasi Hasil Pencarian -->
+            <div class="rentara-results-header">
 
-            <div>
+                <div>
 
-                <h2 class="h5 fw-bold mb-1">
-                    Daftar Peralatan
-                </h2>
+                    <h2 class="rentara-results-title">
 
-                <p class="text-muted small mb-0">
+                        Daftar Peralatan
 
-                    Menampilkan
-                    <strong><?= (int) $jumlahHasil ?></strong>
-                    peralatan
+                    </h2>
 
-                    <?php if ($keyword !== ''): ?>
+                    <p class="rentara-results-description">
 
-                        untuk pencarian
-                        "<strong><?= $escape($keyword) ?></strong>"
+                        Menampilkan
 
-                    <?php endif; ?>
+                        <strong><?= (int) $jumlahHasil ?></strong>
 
-                </p>
+                        peralatan
+
+                        <?php if ($keyword !== ''): ?>
+
+                            untuk pencarian
+                            "<strong><?= $escape($keyword) ?></strong>"
+
+                        <?php endif; ?>
+
+                    </p>
+
+                </div>
+
+                <?php if (
+                    $keyword !== ''
+                    || $idKategori !== null
+                    || $pengurutan !== 'nama_asc'
+                ): ?>
+
+                    <a
+                        href="index.php?page=katalog"
+                        class="rentara-reset-button"
+                    >
+
+                        <i class="bi bi-arrow-counterclockwise"></i>
+
+                        Reset Filter
+
+                    </a>
+
+                <?php endif; ?>
 
             </div>
 
-            <?php if (
-                $keyword !== ''
-                || $idKategori !== null
-                || $pengurutan !== 'nama_asc'
-            ): ?>
 
-                <a
-                    href="index.php?page=katalog"
-                    class="btn btn-outline-secondary btn-sm"
-                >
-                    <i class="bi bi-arrow-counterclockwise me-1"></i>
-                    Reset Filter
-                </a>
+            <?php if (empty($daftarPeralatan)): ?>
 
-            <?php endif; ?>
+                <!-- Kondisi Hasil Pencarian Kosong -->
+                <div class="rentara-empty-state">
 
-        </div>
+                    <div class="rentara-empty-icon">
 
-        <?php if (empty($daftarPeralatan)): ?>
+                        <i class="bi bi-search"></i>
 
-            <!-- Kondisi hasil pencarian kosong -->
-            <div class="card border-0 shadow-sm">
+                    </div>
 
-                <div class="card-body text-center py-5">
+                    <h3 class="rentara-empty-title">
 
-                    <i
-                        class="bi bi-search
-                               display-3 text-secondary"
-                    ></i>
-
-                    <h3 class="h5 fw-bold mt-4">
                         Peralatan Tidak Ditemukan
+
                     </h3>
 
-                    <p class="text-muted">
+                    <p class="rentara-empty-description">
+
                         Coba gunakan kata kunci atau
                         kategori yang berbeda.
+
                     </p>
 
                     <a
                         href="index.php?page=katalog"
-                        class="btn btn-success"
+                        class="rentara-catalog-button"
                     >
+
                         Lihat Semua Peralatan
+
+                        <i class="bi bi-arrow-right"></i>
+
                     </a>
 
                 </div>
 
-            </div>
+            <?php else: ?>
 
-        <?php else: ?>
+                <!-- Daftar Peralatan -->
+                <div class="row g-4">
 
-            <!-- Daftar peralatan -->
-            <div class="row g-4">
+                    <?php foreach ($daftarPeralatan as $item): ?>
 
-                <?php foreach ($daftarPeralatan as $item): ?>
+                        <?php
 
-                    <?php
-
-                    $foto = (string) (
-                        $item['lokasi_foto'] ?? ''
-                    );
-
-                    $fotoValid =
-                        preg_match(
-                            '/\Auploads\/peralatan\/[a-f0-9]{32}\.(jpg|png|webp)\z/',
-                            $foto
-                        ) === 1
-                        && is_file(
-                            __DIR__
-                            . '/../../../public/'
-                            . $foto
+                        $namaKategori = strtolower(
+                            trim($item['nama_kategori'])
                         );
 
-                    ?>
+                        $ikon = $ikonKategori[$namaKategori]
+                            ?? 'bi-box-seam';
 
-                    <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+                        // Mengambil lokasi foto peralatan.
+                        $foto = (string) (
+                            $item['lokasi_foto'] ?? ''
+                        );
 
-                        <article
-                            class="card h-100 border-0 shadow-sm overflow-hidden"
-                        >
+                        // Memastikan lokasi dan file foto valid.
+                        $fotoValid =
+                            preg_match(
+                                '/\Auploads\/peralatan\/[a-f0-9]{32}\.(jpg|png|webp)\z/',
+                                $foto
+                            ) === 1
+                            && is_file(
+                                __DIR__
+                                . '/../../../public/'
+                                . $foto
+                            );
 
-                            <!-- Foto peralatan -->
-                            <?php if ($fotoValid): ?>
+                        ?>
 
-                                <img
-                                    src="<?= $escape($foto) ?>"
-                                    alt="<?= $escape($item['nama_peralatan']) ?>"
-                                    class="card-img-top"
-                                    loading="lazy"
-                                    style="height: 200px; object-fit: cover;"
-                                >
+                        <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
 
-                            <?php else: ?>
+                            <article class="rentara-product-card">
 
-                                <div
-                                    class="d-flex align-items-center
-                                           justify-content-center"
-                                    style="height: 200px;
-                                           background-color: #E8EFE9;
-                                           color: #3F7250;"
-                                >
+                                <!-- Foto Peralatan -->
+                                <div class="rentara-product-media">
 
-                                    <i
-                                        class="bi bi-backpack display-3"
-                                    ></i>
+                                    <?php if ($fotoValid): ?>
+
+                                        <img
+                                            src="<?= $escape($foto) ?>"
+                                            alt="<?= $escape($item['nama_peralatan']) ?>"
+                                            class="rentara-product-image"
+                                            loading="lazy"
+                                        >
+
+                                    <?php else: ?>
+
+                                        <div class="rentara-product-placeholder">
+
+                                            <i class="bi <?= $ikon ?>"></i>
+
+                                        </div>
+
+                                    <?php endif; ?>
 
                                 </div>
 
-                            <?php endif; ?>
 
-                            <div class="card-body d-flex flex-column">
+                                <!-- Informasi Peralatan -->
+                                <div class="rentara-product-body">
 
-                                <!-- Kategori -->
-                                <div class="mb-2">
-
-                                    <span class="badge bg-success-subtle text-success">
+                                    <!-- Kategori -->
+                                    <span class="rentara-product-category">
 
                                         <?= $escape($item['nama_kategori']) ?>
 
                                     </span>
 
-                                </div>
 
-                                <!-- Nama peralatan -->
-                                <h3 class="h6 fw-bold mb-2">
+                                    <!-- Nama Peralatan -->
+                                    <h3 class="rentara-product-name">
 
-                                    <?= $escape($item['nama_peralatan']) ?>
+                                        <?= $escape($item['nama_peralatan']) ?>
 
-                                </h3>
+                                    </h3>
 
-                                <!-- Merek -->
-                                <p class="text-muted small mb-3">
 
-                                    Merek:
+                                    <!-- Merek -->
+                                    <p class="rentara-product-brand">
 
-                                    <?= $escape(
-                                        !empty($item['merek'])
-                                            ? $item['merek']
-                                            : '-'
-                                    ) ?>
+                                        Merek:
 
-                                </p>
-
-                                <!-- Deskripsi singkat -->
-                                <p class="text-muted small">
-
-                                    <?= $escape(
-                                        !empty($item['deskripsi'])
-                                            ? mb_strimwidth(
-                                                $item['deskripsi'],
-                                                0,
-                                                100,
-                                                '...',
-                                                'UTF-8'
-                                            )
-                                            : 'Lihat detail untuk informasi lebih lanjut.'
-                                    ) ?>
-
-                                </p>
-
-                                <!-- Harga sewa -->
-                                <div class="mt-auto">
-
-                                    <p class="text-success fw-bold fs-5 mb-1">
-
-                                        Rp<?= number_format(
-                                            (float) $item['harga_sewa_per_hari'],
-                                            0,
-                                            ',',
-                                            '.'
+                                        <?= $escape(
+                                            !empty($item['merek'])
+                                                ? $item['merek']
+                                                : '-'
                                         ) ?>
 
-                                        <small
-                                            class="text-muted
-                                                   fw-normal fs-6"
+                                    </p>
+
+
+                                    <!-- Deskripsi Singkat -->
+                                    <p class="rentara-product-description">
+
+                                        <?= $escape(
+                                            !empty($item['deskripsi'])
+                                                ? mb_strimwidth(
+                                                    $item['deskripsi'],
+                                                    0,
+                                                    100,
+                                                    '...',
+                                                    'UTF-8'
+                                                )
+                                                : 'Lihat detail untuk informasi lebih lanjut.'
+                                        ) ?>
+
+                                    </p>
+
+
+                                    <!-- Harga dan Tombol Detail -->
+                                    <div class="rentara-product-bottom">
+
+                                        <div class="rentara-product-price">
+
+                                            <span class="rentara-price-value">
+
+                                                Rp<?= number_format(
+                                                    (float) $item['harga_sewa_per_hari'],
+                                                    0,
+                                                    ',',
+                                                    '.'
+                                                ) ?>
+
+                                            </span>
+
+                                            <span class="rentara-price-unit">
+
+                                                / hari
+
+                                            </span>
+
+                                        </div>
+
+
+                                        <!-- Informasi Ketersediaan -->
+                                        <p class="rentara-product-availability">
+
+                                            <i class="bi bi-calendar-check"></i>
+
+                                            <span>
+                                                Cek ketersediaan sesuai tanggal
+                                            </span>
+
+                                        </p>
+
+
+                                        <!-- Tombol Detail -->
+                                        <a
+                                            href="index.php?page=katalog-detail&id=<?= (int) $item['id_peralatan'] ?>"
+                                            class="rentara-product-button"
                                         >
-                                            /hari
-                                        </small>
 
-                                    </p>
+                                            <span>Lihat Detail</span>
 
-                                    <p class="small text-muted mb-3">
+                                            <i class="bi bi-arrow-right"></i>
 
-                                        <i class="bi bi-calendar-check me-1"></i>
-                                        Cek ketersediaan sesuai tanggal
+                                        </a>
 
-                                    </p>
-
-                                    <!-- Tombol detail -->
-                                    <a
-                                        href="index.php?page=katalog-detail&id=<?= (int) $item['id_peralatan'] ?>"
-                                        class="btn btn-outline-success w-100"
-                                    >
-
-                                        <i class="bi bi-eye me-1"></i>
-                                        Lihat Detail
-
-                                    </a>
+                                    </div>
 
                                 </div>
 
-                            </div>
+                            </article>
 
-                        </article>
+                        </div>
 
-                    </div>
+                    <?php endforeach; ?>
 
-                <?php endforeach; ?>
+                </div>
 
-            </div>
+            <?php endif; ?>
 
-        <?php endif; ?>
+        </div>
 
     </section>
 

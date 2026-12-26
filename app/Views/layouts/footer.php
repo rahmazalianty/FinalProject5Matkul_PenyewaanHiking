@@ -1,23 +1,63 @@
-<footer class="text-white pt-5 pb-3"
-        style="background-color: #234D35;">
+
+<footer class="rentara-footer">
 
     <div class="container">
 
-        <div class="row g-4">
+        <div class="row g-4 g-lg-5">
 
             <!-- Informasi Website -->
             <div class="col-lg-5 col-md-6">
 
-                <h4 class="fw-bold mb-3">
+                <a href="index.php"
+                   class="rentara-footer-brand">
 
-                    <i class="bi bi-tree-fill me-2"
-                       style="color: #D9A441;"></i>
+                    <svg
+                        class="rentara-footer-logo"
+                        width="48"
+                        height="48"
+                        viewBox="0 0 48 48"
+                        fill="none"
+                        aria-hidden="true"
+                    >
 
-                    Hiking Rental
+                        <circle
+                            cx="24"
+                            cy="24"
+                            r="22"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                        />
 
-                </h4>
+                        <path
+                            d="M7 34L19 14L27 27L33 19L42 34H7Z"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
 
-                <p class="text-white-50">
+                        <path
+                            d="M15 21L19 14L23 21L19 19L15 21Z"
+                            fill="currentColor"
+                        />
+
+                    </svg>
+
+                    <div class="rentara-footer-brand-text">
+
+                        <span class="rentara-footer-brand-name">
+                            Rentara
+                        </span>
+
+                        <span class="rentara-footer-brand-tagline">
+                            OUTDOOR EQUIPMENT RENTAL
+                        </span>
+
+                    </div>
+
+                </a>
+
+                <p class="rentara-footer-description">
 
                     Solusi penyewaan perlengkapan hiking
                     untuk menemani setiap perjalanan
@@ -28,43 +68,60 @@
 
                 </p>
 
+                <p class="rentara-footer-motto">
+
+                    <i class="bi bi-compass me-2"></i>
+
+                    Explore More, Worry Less.
+
+                </p>
+
             </div>
+
 
             <!-- Navigasi -->
             <div class="col-lg-3 col-md-6">
 
-                <h5 class="fw-bold mb-3">
-                    Navigasi
+                <h5 class="rentara-footer-heading">
+
+                    Jelajahi Rentara
+
                 </h5>
 
-                <ul class="list-unstyled">
+                <ul class="rentara-footer-links">
 
-                    <li class="mb-2">
+                    <li>
 
-                        <a href="index.php"
-                           class="text-white-50
-                                  text-decoration-none">
+                        <a href="index.php">
+
+                            <i class="bi bi-chevron-right"></i>
+
                             Beranda
+
                         </a>
 
                     </li>
 
-                    <li class="mb-2">
+                    <li>
 
-                        <a href="index.php#kategori"
-                           class="text-white-50
-                                  text-decoration-none">
+                        <a href="index.php#kategori">
+
+                            <i class="bi bi-chevron-right"></i>
+
                             Kategori Peralatan
+
                         </a>
 
                     </li>
 
-                    <li class="mb-2">
+                    <li>
 
-                        <a href="index.php#katalog"
-                           class="text-white-50
-                                  text-decoration-none">
+                        <a href="index.php#katalog">
+
+                            <i class="bi bi-chevron-right"></i>
+
                             Katalog Peralatan
+
                         </a>
 
                     </li>
@@ -73,39 +130,39 @@
 
             </div>
 
+
             <!-- Layanan Website -->
             <div class="col-lg-4 col-md-6">
 
-                <h5 class="fw-bold mb-3">
+                <h5 class="rentara-footer-heading">
+
                     Layanan Kami
+
                 </h5>
 
-                <ul class="list-unstyled text-white-50">
+                <ul class="rentara-footer-services">
 
-                    <li class="mb-2">
+                    <li>
 
-                        <i class="bi bi-check-circle me-2"
-                           style="color: #D9A441;"></i>
+                        <i class="bi bi-check-circle"></i>
 
-                        Penyewaan Alat Hiking
-
-                    </li>
-
-                    <li class="mb-2">
-
-                        <i class="bi bi-check-circle me-2"
-                           style="color: #D9A441;"></i>
-
-                        Informasi Ketersediaan
+                        <span>Penyewaan Alat Hiking</span>
 
                     </li>
 
-                    <li class="mb-2">
+                    <li>
 
-                        <i class="bi bi-check-circle me-2"
-                           style="color: #D9A441;"></i>
+                        <i class="bi bi-check-circle"></i>
 
-                        Pemeriksaan Peralatan
+                        <span>Informasi Ketersediaan</span>
+
+                    </li>
+
+                    <li>
+
+                        <i class="bi bi-check-circle"></i>
+
+                        <span>Pemeriksaan Peralatan</span>
 
                     </li>
 
@@ -115,22 +172,22 @@
 
         </div>
 
-        <hr class="border-light mt-4">
 
         <!-- Copyright -->
-        <div class="text-center">
+        <div class="rentara-footer-bottom">
 
-            <p class="text-white-50 small mb-2">
+            <p class="rentara-footer-copyright">
 
-                &copy; <?= date('Y'); ?> Hiking Rental.
+                &copy; <?= date('Y'); ?> Rentara.
                 All Rights Reserved.
 
             </p>
 
-            <p class="small fw-semibold"
-               style="color: #D9A441;">
+            <p class="rentara-footer-signature">
 
-                Explore More, Worry Less.
+                <i class="bi bi-compass"></i>
+
+                Made for Adventure.
 
             </p>
 

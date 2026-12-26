@@ -1,16 +1,21 @@
 <?php require __DIR__ . '/../layouts/dashboard_header.php'; ?>
 
 <!-- Sambutan Admin -->
-<div class="rounded-4 p-4 mb-4 text-white"
-     style="background: linear-gradient(
-         135deg, #234D35, #3F7250
-     );">
+
+<!-- Sambutan Admin -->
+<div class="rentara-dashboard-welcome mb-4">
 
     <div class="row align-items-center">
 
         <div class="col-md-9">
 
-            <h3 class="fw-bold mb-2">
+            <p class="rentara-welcome-label">
+
+                RENTARA MANAGEMENT SYSTEM
+
+            </p>
+
+            <h3 class="rentara-welcome-title">
 
                 Selamat datang,
                 <?= htmlspecialchars(
@@ -21,7 +26,7 @@
 
             </h3>
 
-            <p class="mb-0">
+            <p class="rentara-welcome-description">
 
                 Pantau dan kelola aktivitas usaha
                 penyewaan alat hiking melalui
@@ -29,21 +34,26 @@
 
             </p>
 
+            <div class="rentara-welcome-divider"></div>
+
         </div>
 
         <div class="col-md-3 text-center
                     d-none d-md-block">
 
-            <i class="bi bi-shield-check"
-               style="font-size: 70px;
-                      color: #D9A441;">
-            </i>
+            <div class="rentara-welcome-icon">
+
+                <i class="bi bi-shield-check"></i>
+
+            </div>
 
         </div>
 
     </div>
 
 </div>
+
+
 
 <!-- Judul Statistik -->
 <div class="mb-3">

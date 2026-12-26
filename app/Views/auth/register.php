@@ -1,13 +1,54 @@
 <?php require __DIR__ . '/../layouts/header.php'; ?>
 
-<main class="py-5"
-      style="background-color: #F6F5EF;">
+<main class="rentara-auth-page rentara-register-page">
 
     <div class="container py-4">
 
-        <div class="row justify-content-center">
+        <div class="row g-0 rentara-auth-layout">
 
-            <div class="col-lg-7 col-md-9">
+    <!-- Visual Branding Rentara -->
+    <div class="col-lg-5 rentara-auth-visual">
+
+        <div class="rentara-auth-visual-content">
+
+            <div class="rentara-auth-brand">
+
+                <i class="bi bi-compass"></i>
+
+                Rentara
+
+            </div>
+
+            <p class="rentara-auth-visual-label">
+
+                YOUR NEXT ADVENTURE
+
+            </p>
+
+            <h2>
+
+                Jelajahi<br>
+                Lebih Jauh.
+
+            </h2>
+
+            <div class="rentara-auth-divider"></div>
+
+            <p class="rentara-auth-visual-description">
+
+                Setiap perjalanan besar dimulai
+                dengan satu langkah kecil.
+                Mulai petualangan barumu
+                bersama Rentara.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Form Registrasi -->
+    <div class="col-lg-7 rentara-auth-form">
 
                 <div class="card border-0
                             shadow-sm rounded-4">
@@ -26,17 +67,16 @@
                                         height: 80px;
                                         background-color: #E8EFE8;">
 
-                                <i class="bi bi-person-plus-fill fs-1"
-                                   style="color: #234D35;">
-                                </i>
+                                <i class="bi bi-person-plus fs-1"></i>
 
                             </div>
 
-                            <h2 class="fw-bold"
-                                style="color: #234D35;">
+                            <p class="rentara-auth-label">
+                                JOIN THE ADVENTURE
+                            </p>
 
+                            <h2 class="rentara-auth-title">
                                 Buat Akun Baru
-
                             </h2>
 
                             <p class="text-secondary">

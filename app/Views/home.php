@@ -1,70 +1,65 @@
+
 <?php require __DIR__ . '/layouts/header.php'; ?>
 
 <main>
 
     <!-- Hero Section -->
-    <section class="text-white py-5"
-             style="background: linear-gradient(
-                 135deg, #234D35, #3F7250
-             );">
+    <section class="rentara-hero">
 
-        <div class="container py-5">
+        <div class="container">
 
-            <div class="row align-items-center g-5">
+            <div class="row align-items-center">
 
-                <div class="col-lg-7">
+                <div class="col-lg-8 col-xl-7">
 
-                    <p class="fw-semibold mb-3"
-                       style="color: #D9A441;">
+                    <div class="rentara-hero-content">
 
-                        EXPLORE MORE, WORRY LESS
+                        <p class="rentara-hero-brand">
 
-                    </p>
+                            <i class="bi bi-compass me-2"></i>
+                            EXPLORE MORE, WORRY LESS
 
-                    <h1 class="display-4 fw-bold mb-4">
+                        </p>
 
-                        Petualangan Dimulai dari
-                        Peralatan yang Tepat.
+                        <h1 class="rentara-hero-title">
 
-                    </h1>
+                            Petualangan Dimulai dari
+                            <span>Peralatan yang Tepat.</span>
 
-                    <p class="lead mb-4">
+                        </h1>
 
-                        Temukan berbagai perlengkapan
-                        hiking berkualitas dengan harga
-                        terjangkau. Persiapkan perjalananmu
-                        dengan mudah dan praktis.
+                        <div class="rentara-hero-line"></div>
 
-                    </p>
+                        <p class="rentara-hero-description">
 
-                    <div class="d-flex flex-wrap gap-3">
+                            Temukan berbagai perlengkapan
+                            hiking berkualitas dengan harga
+                            terjangkau. Persiapkan perjalananmu
+                            dengan mudah dan praktis.
 
-                        <a href="#katalog"
-                           class="btn btn-lg fw-semibold"
-                           style="background-color: #D9A441;">
+                        </p>
 
-                            <i class="bi bi-backpack me-2"></i>
-                            Jelajahi Katalog
+                        <div class="d-flex flex-wrap gap-3">
 
-                        </a>
+                            <a href="#katalog"
+                               class="btn rentara-btn-primary">
 
-                        <a href="#kategori"
-                           class="btn btn-outline-light btn-lg">
+                                <i class="bi bi-backpack me-2"></i>
+                                Jelajahi Katalog
+                                <i class="bi bi-arrow-right ms-2"></i>
 
-                            Lihat Kategori
+                            </a>
 
-                        </a>
+                            <a href="#kategori"
+                               class="btn rentara-btn-outline">
+
+                                Lihat Kategori
+
+                            </a>
+
+                        </div>
 
                     </div>
-
-                </div>
-
-                <div class="col-lg-5 text-center">
-
-                    <i class="bi bi-tree-fill"
-                       style="font-size: 180px;
-                              color: #D9A441;">
-                    </i>
 
                 </div>
 
@@ -76,58 +71,110 @@
 
 
     <!-- Keunggulan Layanan -->
-    <section class="py-5"
-             style="background-color: #F6F5EF;">
+    <section class="rentara-benefits">
 
         <div class="container">
 
-            <div class="row g-4 text-center">
+            <div class="rentara-section-heading">
+
+                <p class="rentara-section-label">
+                    THE RENTARA EXPERIENCE
+                </p>
+
+                <h2 class="rentara-section-title">
+                    Mengapa Memilih Rentara?
+                </h2>
+
+                <p class="rentara-section-description">
+                    Persiapan lebih mudah,
+                    petualangan lebih nyaman.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
 
                 <div class="col-md-4">
 
-                    <i class="bi bi-shield-check
-                              fs-1 text-success"></i>
+                    <div class="rentara-benefit-card">
 
-                    <h5 class="fw-bold mt-3">
-                        Peralatan Berkualitas
-                    </h5>
+                        <div class="rentara-benefit-icon">
 
-                    <p class="text-secondary">
-                        Peralatan diperiksa sebelum
-                        diserahkan kepada pelanggan.
-                    </p>
+                            <i class="bi bi-shield-check"></i>
+
+                        </div>
+
+                        <h3 class="rentara-benefit-title">
+
+                            Peralatan Berkualitas
+
+                        </h3>
+
+                        <p class="rentara-benefit-description">
+
+                            Peralatan hiking diperiksa dan
+                            dirawat untuk mendukung kenyamanan
+                            selama perjalananmu.
+
+                        </p>
+
+                    </div>
 
                 </div>
 
                 <div class="col-md-4">
 
-                    <i class="bi bi-wallet2
-                              fs-1 text-success"></i>
+                    <div class="rentara-benefit-card">
 
-                    <h5 class="fw-bold mt-3">
-                        Harga Terjangkau
-                    </h5>
+                        <div class="rentara-benefit-icon">
 
-                    <p class="text-secondary">
-                        Pilihan perlengkapan dengan
-                        harga sewa yang ekonomis.
-                    </p>
+                            <i class="bi bi-wallet2"></i>
+
+                        </div>
+
+                        <h3 class="rentara-benefit-title">
+
+                            Harga Terjangkau
+
+                        </h3>
+
+                        <p class="rentara-benefit-description">
+
+                            Nikmati penyewaan peralatan hiking
+                            dengan harga terjangkau sesuai
+                            kebutuhan petualanganmu.
+
+                        </p>
+
+                    </div>
 
                 </div>
 
                 <div class="col-md-4">
 
-                    <i class="bi bi-calendar-check
-                              fs-1 text-success"></i>
+                    <div class="rentara-benefit-card">
 
-                    <h5 class="fw-bold mt-3">
-                        Penyewaan Mudah
-                    </h5>
+                        <div class="rentara-benefit-icon">
 
-                    <p class="text-secondary">
-                        Rencanakan penyewaan peralatan
-                        sesuai kebutuhan perjalananmu.
-                    </p>
+                            <i class="bi bi-calendar-check"></i>
+
+                        </div>
+
+                        <h3 class="rentara-benefit-title">
+
+                            Penyewaan Mudah
+
+                        </h3>
+
+                        <p class="rentara-benefit-description">
+
+                            Pilih peralatan, cek ketersediaan,
+                            dan ajukan penyewaan secara online
+                            dengan mudah dan praktis.
+
+                        </p>
+
+                    </div>
 
                 </div>
 
@@ -140,23 +187,21 @@
 
     <!-- Kategori Peralatan -->
     <section id="kategori"
-             class="py-5"
-             style="background-color: #F6F5EF;">
+             class="rentara-categories">
 
-        <div class="container py-4">
+        <div class="container">
 
-            <div class="text-center mb-5">
+            <div class="rentara-section-heading">
 
-                <p class="fw-semibold text-success mb-2">
+                <p class="rentara-section-label">
                     EXPLORE OUR EQUIPMENT
                 </p>
 
-                <h2 class="fw-bold"
-                    style="color: #234D35;">
+                <h2 class="rentara-section-title">
                     Kategori Peralatan
                 </h2>
 
-                <p class="text-secondary">
+                <p class="rentara-section-description">
                     Temukan perlengkapan sesuai
                     kebutuhan petualanganmu.
                 </p>
@@ -174,14 +219,18 @@
             ];
             ?>
 
-            <div class="row g-4 justify-content-center">
+            <div class="row g-3 g-lg-4 justify-content-center">
 
                 <?php if (empty($kategori)): ?>
 
                     <div class="col-12">
+
                         <div class="alert alert-info text-center">
+
                             Belum ada kategori peralatan.
+
                         </div>
+
                     </div>
 
                 <?php else: ?>
@@ -199,39 +248,23 @@
 
                         <div class="col-6 col-md-4 col-lg-2">
 
-                            <div class="card h-100 border-0
-                                        shadow-sm rounded-4">
+                            <div class="rentara-category-card">
 
-                                <div class="card-body
-                                            text-center py-4">
+                                <div class="rentara-category-icon">
 
-                                    <div class="rounded-circle
-                                                d-flex
-                                                align-items-center
-                                                justify-content-center
-                                                mx-auto mb-3"
-                                         style="width: 70px;
-                                                height: 70px;
-                                                background-color: #E8EFE8;">
-
-                                        <i class="bi <?= $ikon; ?> fs-2"
-                                           style="color: #234D35;">
-                                        </i>
-
-                                    </div>
-
-                                    <h6 class="fw-bold mb-2"
-                                        style="color: #234D35;">
-
-                                        <?= htmlspecialchars(
-                                            $item['nama_kategori'],
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ); ?>
-
-                                    </h6>
+                                    <i class="bi <?= $ikon; ?>"></i>
 
                                 </div>
+
+                                <h3 class="rentara-category-name">
+
+                                    <?= htmlspecialchars(
+                                        $item['nama_kategori'],
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    ); ?>
+
+                                </h3>
 
                             </div>
 
@@ -249,22 +282,22 @@
 
 
     <!-- Katalog Peralatan -->
-    <section id="katalog" class="py-5">
+    <section id="katalog"
+             class="rentara-catalog">
 
-        <div class="container py-4">
+        <div class="container">
 
-            <div class="text-center mb-5">
+            <div class="rentara-section-heading">
 
-                <p class="fw-semibold text-success mb-2">
+                <p class="rentara-section-label">
                     GEAR UP FOR YOUR ADVENTURE
                 </p>
 
-                <h2 class="fw-bold"
-                    style="color: #234D35;">
+                <h2 class="rentara-section-title">
                     Katalog Peralatan
                 </h2>
 
-                <p class="text-secondary">
+                <p class="rentara-section-description">
                     Pilih perlengkapan hiking sesuai
                     kebutuhan perjalananmu.
                 </p>
@@ -278,7 +311,9 @@
                     <div class="col-12">
 
                         <div class="alert alert-info text-center">
+
                             Belum ada peralatan yang ditampilkan.
+
                         </div>
 
                     </div>
@@ -304,64 +339,51 @@
                         $fotoTersedia = preg_match(
                             '/\Auploads\/peralatan\/[a-f0-9]{32}\.(jpg|png|webp)\z/',
                             $lokasiFoto
-                        ) === 1
-                        && is_file(
-                            __DIR__ . '/../../public/'
-                            . $lokasiFoto
+                        ) === 1 && is_file(
+                            __DIR__ . '/../../public/' . $lokasiFoto
                         );
                         ?>
 
                         <div class="col-12 col-md-6 col-lg-4">
 
-                            <div class="card h-100 border-0
-                                        shadow-sm rounded-4
-                                        overflow-hidden">
+                            <article class="rentara-product-card">
 
-                                <!-- Foto atau Ilustrasi Peralatan -->
+                                <!-- Foto Peralatan -->
+                                <div class="rentara-product-media">
 
-                                <?php if ($fotoTersedia): ?>
+                                    <?php if ($fotoTersedia): ?>
 
-                                    <img src="<?= htmlspecialchars(
-                                             $lokasiFoto,
-                                             ENT_QUOTES,
-                                             'UTF-8'
-                                         ); ?>"
-                                         alt="<?= htmlspecialchars(
-                                             $item['nama_peralatan'],
-                                             ENT_QUOTES,
-                                             'UTF-8'
-                                         ); ?>"
-                                         class="card-img-top"
-                                         style="height: 220px;
-                                                object-fit: contain;
-                                                background-color: #E8EFE8;"
-                                         loading="lazy">
+                                        <img
+                                            src="<?= htmlspecialchars(
+                                                $lokasiFoto,
+                                                ENT_QUOTES,
+                                                'UTF-8'
+                                            ); ?>"
+                                            alt="<?= htmlspecialchars(
+                                                $item['nama_peralatan'],
+                                                ENT_QUOTES,
+                                                'UTF-8'
+                                            ); ?>"
+                                            class="rentara-product-image"
+                                            loading="lazy"
+                                        >
 
-                                <?php else: ?>
+                                    <?php else: ?>
 
-                                    <div class="d-flex
-                                                align-items-center
-                                                justify-content-center"
-                                         style="height: 220px;
-                                                background-color: #E8EFE8;">
+                                        <div class="rentara-product-placeholder">
 
-                                        <i class="bi <?= $ikon; ?>"
-                                           style="font-size: 80px;
-                                                  color: #3F7250;">
-                                        </i>
+                                            <i class="bi <?= $ikon; ?>"></i>
 
-                                    </div>
+                                        </div>
 
-                                <?php endif; ?>
+                                    <?php endif; ?>
 
-                                <div class="card-body p-4
-                                            d-flex flex-column">
+                                </div>
 
-                                    <!-- Kategori -->
-                                    <span class="badge
-                                                 align-self-start mb-3"
-                                          style="background-color: #E8EFE8;
-                                                 color: #234D35;">
+                                <!-- Informasi Peralatan -->
+                                <div class="rentara-product-body">
+
+                                    <span class="rentara-product-category">
 
                                         <?= htmlspecialchars(
                                             $item['nama_kategori'],
@@ -371,9 +393,7 @@
 
                                     </span>
 
-                                    <!-- Nama Peralatan -->
-                                    <h5 class="fw-bold"
-                                        style="color: #234D35;">
+                                    <h3 class="rentara-product-name">
 
                                         <?= htmlspecialchars(
                                             $item['nama_peralatan'],
@@ -381,10 +401,9 @@
                                             'UTF-8'
                                         ); ?>
 
-                                    </h5>
+                                    </h3>
 
-                                    <!-- Merek -->
-                                    <p class="text-secondary mb-2">
+                                    <p class="rentara-product-brand">
 
                                         Merek:
                                         <?= htmlspecialchars(
@@ -395,8 +414,7 @@
 
                                     </p>
 
-                                    <!-- Deskripsi -->
-                                    <p class="text-secondary small">
+                                    <p class="rentara-product-description">
 
                                         <?= htmlspecialchars(
                                             $item['deskripsi']
@@ -407,20 +425,15 @@
 
                                     </p>
 
-                                    <div class="mt-auto">
+                                    <!-- Harga dan Tombol Detail -->
+                                    <div class="rentara-product-bottom">
 
-                                        <hr>
+                                        <div class="rentara-product-price">
 
-                                        <!-- Harga Sewa -->
-                                        <div class="mb-3">
-
-                                            <span class="fs-4 fw-bold"
-                                                  style="color: #234D35;">
+                                            <span class="rentara-price-value">
 
                                                 Rp<?= number_format(
-                                                    (float) $item[
-                                                        'harga_sewa_per_hari'
-                                                    ],
+                                                    (float) $item['harga_sewa_per_hari'],
                                                     0,
                                                     ',',
                                                     '.'
@@ -428,25 +441,28 @@
 
                                             </span>
 
-                                            <span class="text-secondary">
+                                            <span class="rentara-price-unit">
                                                 / hari
                                             </span>
 
                                         </div>
 
-                                        <!-- Tombol Penyewaan -->
                                         <a
-                                            href="index.php?page=katalog-detail&id=<?= (int) $item['id_peralatan'] ?>"
-                                            class="btn btn-outline-success w-100">
-                                            <i class="bi bi-eye me-1"></i>
-                                            Lihat Detail
+                                            href="index.php?page=katalog-detail&id=<?= (int) $item['id_peralatan']; ?>"
+                                            class="rentara-product-button"
+                                        >
+
+                                            <span>Lihat Detail</span>
+
+                                            <i class="bi bi-arrow-right"></i>
+
                                         </a>
 
                                     </div>
 
                                 </div>
 
-                            </div>
+                            </article>
 
                         </div>
 
@@ -455,15 +471,19 @@
                 <?php endif; ?>
 
             </div>
-            
-            <div class="text-center mt-4">
+
+            <!-- Tombol Lihat Semua Peralatan -->
+            <div class="rentara-catalog-action">
 
                 <a
                     href="index.php?page=katalog"
-                    class="btn btn-success px-4"
+                    class="rentara-catalog-button"
                 >
+
                     Lihat Semua Peralatan
-                    <i class="bi bi-arrow-right ms-2"></i>
+
+                    <i class="bi bi-arrow-right"></i>
+
                 </a>
 
             </div>
@@ -471,7 +491,6 @@
         </div>
 
     </section>
-
 
 </main>
 

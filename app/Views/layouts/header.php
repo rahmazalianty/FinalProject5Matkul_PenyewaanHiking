@@ -1,3 +1,4 @@
+
 <?php
 
 $isLoggedIn = Session::isLoggedIn();
@@ -15,11 +16,15 @@ $currentUser = Session::user();
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title><?= htmlspecialchars(
-        $pageTitle ?? 'Hiking Rental',
-        ENT_QUOTES,
-        'UTF-8'
-    ); ?></title>
+<title><?= htmlspecialchars(
+    str_replace(
+        'Hiking Rental',
+        'Rentara',
+        $pageTitle ?? 'Rentara'
+    ),
+    ENT_QUOTES,
+    'UTF-8'
+); ?></title>
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -27,6 +32,17 @@ $currentUser = Session::user();
 
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <!-- Rentara Typography -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
           rel="stylesheet">
 
     <!-- Custom CSS -->
@@ -37,18 +53,51 @@ $currentUser = Session::user();
 
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-dark"
-     style="background-color: #234D35;">
+
+<nav class="navbar navbar-expand-lg rentara-navbar"
+     data-bs-theme="light">
 
     <div class="container">
 
         <!-- Brand Website -->
-        <a class="navbar-brand fw-bold"
+        <a class="navbar-brand rentara-brand"
            href="index.php">
 
-            <i class="bi bi-tree-fill me-2"></i>
+            <svg class="rentara-brand-logo"
+                 width="44"
+                 height="44"
+                 viewBox="0 0 48 48"
+                 fill="none"
+                 aria-hidden="true">
 
-            Hiking Rental
+                <path d="M3 37 L21 9 L39 37 Z"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linejoin="round"/>
+
+                <path d="M23 25 L31 15 L45 37"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linejoin="round"/>
+
+                <path d="M15 19 L21 25 L27 19"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linejoin="round"/>
+
+            </svg>
+
+            <span class="rentara-brand-text">
+
+                <span class="rentara-brand-name">
+                    Rentara
+                </span>
+
+                <span class="rentara-brand-tagline">
+                    OUTDOOR EQUIPMENT RENTAL
+                </span>
+
+            </span>
 
         </a>
 
@@ -75,7 +124,7 @@ $currentUser = Session::user();
                 <!-- Beranda -->
                 <li class="nav-item">
 
-                    <a class="nav-link text-white"
+                    <a class="nav-link rentara-nav-link"
                        href="index.php">
 
                         Beranda
@@ -87,7 +136,7 @@ $currentUser = Session::user();
                 <!-- Katalog -->
                 <li class="nav-item">
 
-                    <a class="nav-link text-white"
+                    <a class="nav-link rentara-nav-link"
                        href="index.php?page=katalog">
 
                         Katalog
@@ -102,7 +151,7 @@ $currentUser = Session::user();
                     <li class="nav-item">
 
                         <a href="index.php?page=login"
-                           class="btn btn-outline-light">
+                           class="btn rentara-nav-outline">
 
                             <i class="bi bi-box-arrow-in-right me-1"></i>
 
@@ -116,9 +165,7 @@ $currentUser = Session::user();
                     <li class="nav-item">
 
                         <a href="index.php?page=register"
-                           class="btn fw-semibold"
-                           style="background-color: #D9A441;
-                                  color: #234D35;">
+                           class="btn rentara-nav-primary">
 
                             <i class="bi bi-person-plus me-1"></i>
 
@@ -134,9 +181,7 @@ $currentUser = Session::user();
                     <li class="nav-item">
 
                         <a href="index.php?page=dashboard"
-                           class="btn fw-semibold"
-                           style="background-color: #D9A441;
-                                  color: #234D35;">
+                           class="btn rentara-nav-primary">
 
                             <i class="bi bi-speedometer2 me-1"></i>
 
@@ -149,7 +194,7 @@ $currentUser = Session::user();
                     <!-- Menu Pengguna -->
                     <li class="nav-item dropdown">
 
-                        <button class="btn btn-outline-light
+                        <button class="btn rentara-nav-outline
                                        dropdown-toggle"
                                 type="button"
                                 data-bs-toggle="dropdown"
@@ -166,7 +211,8 @@ $currentUser = Session::user();
                         </button>
 
                         <ul class="dropdown-menu
-                                   dropdown-menu-end">
+                                   dropdown-menu-end
+                                   rentara-user-dropdown">
 
                             <!-- Informasi Peran -->
                             <li>

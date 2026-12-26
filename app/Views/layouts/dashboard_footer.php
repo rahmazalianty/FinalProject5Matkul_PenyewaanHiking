@@ -1,22 +1,26 @@
         </main>
 
+
         <!-- Dashboard Footer -->
         <footer class="dashboard-footer">
 
-            <div>
+            <div class="dashboard-footer-copyright">
 
-                &copy; <?= date('Y'); ?> Hiking Rental.
+                &copy; <?= date('Y'); ?> Rentara.
                 All rights reserved.
 
             </div>
 
-            <div>
+            <div class="dashboard-footer-signature">
 
-                Sistem Penyewaan Alat Hiking
+                <i class="bi bi-compass me-1"></i>
+
+                Explore More, Worry Less.
 
             </div>
 
         </footer>
+
 
     </div>
 
