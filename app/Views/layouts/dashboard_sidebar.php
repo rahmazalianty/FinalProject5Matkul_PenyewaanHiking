@@ -153,19 +153,46 @@ $roleMenus = $menus[$role] ?? [];
 <aside class="dashboard-sidebar"
        id="dashboardSidebar">
 
-    <!-- Brand Website -->
-    <div class="sidebar-brand">
+<!-- Brand Website -->
+<div class="sidebar-brand">
 
-        <a href="index.php"
-           class="text-decoration-none text-white">
+    <a href="index.php"
+       class="rentara-sidebar-brand">
 
-            <i class="bi bi-tree-fill me-2"></i>
+        <svg class="rentara-sidebar-logo"
+             width="44"
+             height="44"
+             viewBox="0 0 48 48"
+             fill="none"
+             aria-hidden="true">
 
-            Hiking Rental
+            <path d="M3 38L19 10L29 27L35 17L46 38H3Z"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
 
-        </a>
+            <path d="M13 21L19 10L25 21L19 18L13 21Z"
+                  fill="currentColor"/>
 
-    </div>
+        </svg>
+
+        <div class="rentara-sidebar-brand-text">
+
+            <span class="rentara-sidebar-brand-name">
+                Rentara
+            </span>
+
+            <span class="rentara-sidebar-brand-tagline">
+                MANAGEMENT SYSTEM
+            </span>
+
+        </div>
+
+    </a>
+
+</div>
+
 
     <!-- Informasi Peran -->
     <div class="sidebar-role">

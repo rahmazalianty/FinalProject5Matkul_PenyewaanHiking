@@ -1,16 +1,20 @@
 <?php require __DIR__ . '/../layouts/dashboard_header.php'; ?>
 
+
 <!-- Sambutan Pelanggan -->
-<div class="rounded-4 p-4 mb-4 text-white"
-     style="background: linear-gradient(
-         135deg, #234D35, #3F7250
-     );">
+<div class="rentara-dashboard-welcome mb-4">
 
     <div class="row align-items-center">
 
         <div class="col-md-9">
 
-            <h3 class="fw-bold mb-2">
+            <p class="rentara-welcome-label">
+
+                EXPLORE MORE, WORRY LESS
+
+            </p>
+
+            <h3 class="rentara-welcome-title">
 
                 Selamat datang,
                 <?= htmlspecialchars(
@@ -21,7 +25,7 @@
 
             </h3>
 
-            <p class="mb-3">
+            <p class="rentara-welcome-description">
 
                 Siap untuk petualangan berikutnya?
                 Temukan peralatan hiking yang kamu
@@ -31,13 +35,13 @@
             </p>
 
             <a href="index.php#katalog"
-               class="btn fw-semibold"
-               style="background-color: #D9A441;
-                      color: #234D35;">
+               class="rentara-welcome-button">
 
-                <i class="bi bi-backpack me-2"></i>
+                <i class="bi bi-backpack"></i>
 
                 Lihat Katalog
+
+                <i class="bi bi-arrow-right"></i>
 
             </a>
 
@@ -46,10 +50,11 @@
         <div class="col-md-3 text-center
                     d-none d-md-block">
 
-            <i class="bi bi-compass"
-               style="font-size: 80px;
-                      color: #D9A441;">
-            </i>
+            <div class="rentara-welcome-icon">
+
+                <i class="bi bi-compass"></i>
+
+            </div>
 
         </div>
 
