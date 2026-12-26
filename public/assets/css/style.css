@@ -1231,3 +1231,316 @@ footer a:hover {
         transform: none;
     }
 }
+
+/* ==================================================
+   RENTARA - FOOTER
+   ================================================== */
+
+.rentara-footer {
+    padding: 65px 0 24px;
+
+    background-color: #243746;
+    color: #FFFDF7;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Footer Branding */
+
+.rentara-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 24px;
+
+    color: #FFFDF7;
+    text-decoration: none;
+}
+
+.rentara-footer-brand:hover {
+    color: #FFFDF7;
+}
+
+.rentara-footer-logo {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    color: #C39A65;
+}
+
+.rentara-footer-brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.rentara-footer-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+
+    color: #FFFDF7;
+}
+
+.rentara-footer-brand-tagline {
+    margin-top: 6px;
+
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+
+    color: #C39A65;
+}
+
+/* Footer Description */
+
+.rentara-footer-description {
+    max-width: 380px;
+    margin-bottom: 22px;
+
+    font-size: 0.85rem;
+    line-height: 1.9;
+
+    color: #C5D0D6;
+}
+
+.rentara-footer-motto {
+    margin-bottom: 0;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-style: italic;
+    font-weight: 500;
+
+    color: #C39A65;
+}
+
+/* Footer Heading */
+
+.rentara-footer-heading {
+    position: relative;
+
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+
+    font-size: 1rem;
+    font-weight: 700;
+
+    color: #FFFDF7;
+}
+
+.rentara-footer-heading::after {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 32px;
+    height: 2px;
+
+    background-color: #C39A65;
+
+    content: '';
+}
+
+/* Footer Navigation */
+
+.rentara-footer-links,
+.rentara-footer-services {
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
+}
+
+.rentara-footer-links li,
+.rentara-footer-services li {
+    margin-bottom: 16px;
+}
+
+.rentara-footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #C5D0D6;
+    text-decoration: none;
+
+    font-size: 0.85rem;
+    line-height: 1.6;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.rentara-footer-links a i {
+    font-size: 0.7rem;
+    color: #C39A65;
+}
+
+.rentara-footer-links a:hover {
+    color: #C39A65;
+    transform: translateX(4px);
+}
+
+/* Footer Services */
+
+.rentara-footer-services li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 0.85rem;
+    line-height: 1.6;
+
+    color: #C5D0D6;
+}
+
+.rentara-footer-services li i {
+    flex-shrink: 0;
+
+    font-size: 0.95rem;
+    color: #C39A65;
+}
+
+/* Footer Bottom */
+
+.rentara-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 40px;
+    padding-top: 24px;
+
+    border-top: 1px solid rgba(255, 253, 247, 0.15);
+}
+
+.rentara-footer-copyright {
+    margin-bottom: 0;
+
+    font-size: 0.75rem;
+    line-height: 1.7;
+
+    color: #C5D0D6;
+}
+
+.rentara-footer-signature {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 0;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    color: #C39A65;
+}
+
+/* Keyboard Accessibility */
+
+.rentara-footer a:focus-visible {
+    outline: 2px solid #C39A65;
+    outline-offset: 5px;
+    border-radius: 3px;
+}
+
+/* ==================================================
+   RENTARA - FOOTER RESPONSIVE
+   ================================================== */
+
+@media (max-width: 767.98px) {
+
+    .rentara-footer {
+        padding: 45px 0 24px;
+    }
+
+    .rentara-footer-brand {
+        margin-bottom: 20px;
+    }
+
+    .rentara-footer-logo {
+        width: 42px;
+        height: 42px;
+    }
+
+    .rentara-footer-brand-name {
+        font-size: 1.8rem;
+    }
+
+    .rentara-footer-brand-tagline {
+        font-size: 0.5rem;
+        letter-spacing: 1.2px;
+    }
+
+    .rentara-footer-description {
+        max-width: 100%;
+        font-size: 0.82rem;
+    }
+
+    .rentara-footer-heading {
+        margin-bottom: 18px;
+        padding-bottom: 12px;
+    }
+
+    .rentara-footer-links li,
+    .rentara-footer-services li {
+        margin-bottom: 12px;
+    }
+
+    .rentara-footer-bottom {
+        flex-direction: column;
+        justify-content: center;
+
+        margin-top: 30px;
+        padding-top: 22px;
+
+        text-align: center;
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rentara-footer-links a {
+        transition: none;
+    }
+
+    .rentara-footer-links a:hover {
+        transform: none;
+    }
+}
+
+/* ==================================================
+   RENTARA - FOOTER MOBILE ALIGNMENT
+   ================================================== */
+
+@media (max-width: 767.98px) {
+
+    .rentara-footer {
+        text-align: center;
+    }
+
+    .rentara-footer-brand {
+        justify-content: center;
+    }
+
+    .rentara-footer-heading::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .rentara-footer-services li {
+        justify-content: center;
+    }
+
+    .rentara-footer-links a:hover {
+        transform: none;
+    }
+}
