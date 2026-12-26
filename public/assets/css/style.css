@@ -761,3 +761,132 @@ footer a:hover {
         transform: none;
     }
 }
+
+/* ==================================================
+   RENTARA - EQUIPMENT CATEGORIES
+   ================================================== */
+
+.rentara-categories {
+    padding: 75px 0;
+    background-color: #FFFDF7;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    scroll-margin-top: 24px;
+}
+
+/* Category Card */
+
+.rentara-category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    height: 100%;
+    min-height: 185px;
+    padding: 28px 16px;
+
+    background-color: #F6F2E9;
+    border: 1px solid rgba(36, 55, 70, 0.08);
+    border-radius: 16px;
+
+    text-align: center;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.rentara-category-card:hover {
+    transform: translateY(-5px);
+    border-color: #C39A65;
+    box-shadow: 0 10px 24px rgba(36, 55, 70, 0.08);
+}
+
+/* Category Icon */
+
+.rentara-category-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+
+    margin-bottom: 20px;
+
+    background-color: #EDE5D7;
+    border-radius: 50%;
+    color: #243746;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.rentara-category-icon i {
+    font-size: 30px;
+}
+
+.rentara-category-card:hover .rentara-category-icon {
+    background-color: #243746;
+    color: #FFFDF7;
+}
+
+/* Category Typography */
+
+.rentara-category-name {
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #243746;
+
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ==================================================
+   RENTARA - CATEGORIES RESPONSIVE
+   ================================================== */
+
+@media (max-width: 767.98px) {
+
+    .rentara-categories {
+        padding: 50px 0;
+    }
+
+    .rentara-category-card {
+        min-height: 150px;
+        padding: 22px 12px;
+        border-radius: 14px;
+    }
+
+    .rentara-category-icon {
+        width: 58px;
+        height: 58px;
+        margin-bottom: 14px;
+    }
+
+    .rentara-category-icon i {
+        font-size: 25px;
+    }
+
+    .rentara-category-name {
+        font-size: 0.82rem;
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rentara-category-card,
+    .rentara-category-icon {
+        transition: none;
+    }
+
+    .rentara-category-card:hover {
+        transform: none;
+    }
+}
