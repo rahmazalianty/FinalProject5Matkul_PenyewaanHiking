@@ -34,17 +34,11 @@ $fotoValid =
 
 ?>
 
-<main class="bg-light min-vh-100">
+<main class="rentara-detail-page min-vh-100">
 
     <!-- Judul halaman -->
     <section
-        class="text-white py-4"
-        style="background: linear-gradient(
-            135deg,
-            #234D35,
-            #3F7250
-        );"
-    >
+        class="rentara-detail-banner">
 
         <div class="container">
 
