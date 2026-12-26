@@ -890,3 +890,344 @@ footer a:hover {
         transform: none;
     }
 }
+
+/* ==================================================
+   RENTARA - EQUIPMENT CATALOG
+   ================================================== */
+
+.rentara-catalog {
+    padding: 75px 0;
+    background-color: #F6F2E9;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    scroll-margin-top: 24px;
+}
+
+/* Product Card */
+
+.rentara-product-card {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+
+    background-color: #FFFDF7;
+    border: 1px solid rgba(36, 55, 70, 0.08);
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 16px rgba(36, 55, 70, 0.04);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.rentara-product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(36, 55, 70, 0.10);
+}
+
+/* Product Media */
+
+.rentara-product-media {
+    position: relative;
+
+    width: 100%;
+    height: 250px;
+
+    background-color: #EDE5D7;
+    overflow: hidden;
+}
+
+.rentara-product-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 16px;
+    object-fit: contain;
+
+    transition: transform 0.35s ease;
+}
+
+.rentara-product-card:hover .rentara-product-image {
+    transform: scale(1.04);
+}
+
+/* Product Image Placeholder */
+
+.rentara-product-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: #EDE5D7;
+    color: #8299A8;
+}
+
+.rentara-product-placeholder i {
+    font-size: 76px;
+}
+
+/* Product Information */
+
+.rentara-product-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    padding: 26px;
+}
+
+/* Category Label */
+
+.rentara-product-category {
+    align-self: flex-start;
+
+    padding: 6px 12px;
+    margin-bottom: 14px;
+
+    background-color: #EDE5D7;
+    border-radius: 30px;
+
+    color: #8A6338;
+
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+/* Product Name */
+
+.rentara-product-name {
+    margin-bottom: 8px;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    font-weight: 600;
+    line-height: 1.4;
+
+    color: #243746;
+    overflow-wrap: anywhere;
+}
+
+/* Product Brand */
+
+.rentara-product-brand {
+    margin-bottom: 12px;
+
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #536775;
+
+    overflow-wrap: anywhere;
+}
+
+/* Product Description */
+
+.rentara-product-description {
+    margin-bottom: 24px;
+
+    font-size: 0.85rem;
+    line-height: 1.8;
+
+    color: #536775;
+    overflow-wrap: anywhere;
+}
+
+/* Product Bottom Section */
+
+.rentara-product-bottom {
+    margin-top: auto;
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(36, 55, 70, 0.12);
+}
+
+/* Rental Price */
+
+.rentara-product-price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 5px;
+
+    margin-bottom: 18px;
+}
+
+.rentara-price-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #243746;
+}
+
+.rentara-price-unit {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #536775;
+}
+
+/* Product Detail Button */
+
+.rentara-product-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    width: 100%;
+    padding: 13px 20px;
+
+    background-color: #243746;
+    border: 1px solid #243746;
+    border-radius: 30px;
+
+    color: #FFFDF7;
+    text-decoration: none;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.rentara-product-button:hover {
+    background-color: #354F60;
+    border-color: #354F60;
+    color: #FFFDF7;
+}
+
+.rentara-product-button i {
+    transition: transform 0.25s ease;
+}
+
+.rentara-product-button:hover i {
+    transform: translateX(4px);
+}
+
+/* View All Equipment */
+
+.rentara-catalog-action {
+    display: flex;
+    justify-content: center;
+
+    margin-top: 40px;
+}
+
+.rentara-catalog-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 14px 28px;
+
+    background-color: transparent;
+    border: 1px solid #243746;
+    border-radius: 30px;
+
+    color: #243746;
+    text-decoration: none;
+
+    font-size: 0.88rem;
+    font-weight: 700;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.rentara-catalog-button:hover {
+    background-color: #243746;
+    color: #FFFDF7;
+}
+
+/* Keyboard Accessibility */
+
+.rentara-product-button:focus-visible,
+.rentara-catalog-button:focus-visible {
+    outline: 3px solid #C39A65;
+    outline-offset: 4px;
+}
+
+/* ==================================================
+   RENTARA - CATALOG RESPONSIVE
+   ================================================== */
+
+@media (max-width: 991.98px) {
+
+    .rentara-product-media {
+        height: 230px;
+    }
+
+    .rentara-product-body {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 767.98px) {
+
+    .rentara-catalog {
+        padding: 50px 0;
+    }
+
+    .rentara-product-card {
+        border-radius: 16px;
+    }
+
+    .rentara-product-media {
+        height: 220px;
+    }
+
+    .rentara-product-body {
+        padding: 22px;
+    }
+
+    .rentara-product-name {
+        font-size: 1.3rem;
+    }
+
+    .rentara-price-value {
+        font-size: 1.35rem;
+    }
+
+    .rentara-product-description {
+        font-size: 0.82rem;
+    }
+
+    .rentara-catalog-action {
+        margin-top: 30px;
+    }
+
+    .rentara-catalog-button {
+        width: 100%;
+        padding: 14px 20px;
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rentara-product-card,
+    .rentara-product-image,
+    .rentara-product-button,
+    .rentara-product-button i,
+    .rentara-catalog-button {
+        transition: none;
+    }
+
+    .rentara-product-card:hover,
+    .rentara-product-card:hover .rentara-product-image,
+    .rentara-product-button:hover i {
+        transform: none;
+    }
+}
